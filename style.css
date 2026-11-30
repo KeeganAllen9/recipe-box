@@ -106,7 +106,22 @@ h3.sec { margin: 1.1rem 0 .2rem; font-size: .82rem; letter-spacing: .08em; text-
 .drop { position: relative; display: block !important; padding: 2rem 1rem; text-align: center; background: var(--card); border: 2px dashed var(--line); border-radius: var(--radius); font-weight: 400 !important; }
 .drop.over, .drop:hover { border-color: var(--red); }
 .drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-#picked { margin: -.4rem 0 0; padding-left: 1.2rem; color: var(--muted); font-size: .92rem; }
+.drop.small { padding: 1.1rem 1rem; }
+.drop.has-files { border-style: solid; border-color: #4f7d5b; background: #f1f7f0; }
+.drop .ok { color: #3d6b49; font-size: 1.1rem; }
+.picked { list-style: none; margin: -.4rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.picked:empty { display: none; }
+.picked li { display: flex; align-items: center; gap: .8rem; padding: .5rem .6rem; background: var(--card);
+  border: 1px solid #cfe0d2; border-radius: var(--radius); }
+.picked li.toobig { border-color: var(--red); }
+.picked li.toobig small { color: var(--red); }
+.picked img, .picked .filetype { width: 56px; height: 56px; flex: none; border-radius: 4px; object-fit: cover; }
+.picked .filetype { display: grid; place-items: center; background: #efe6d4; color: var(--muted); font-weight: 600; font-size: .8rem; }
+.picked .fname { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; font-size: .95rem; }
+.picked .fname small { display: block; font-weight: 400; }
+.picked .remove { flex: none; width: 2rem; height: 2rem; border: 1px solid var(--line); border-radius: 50%;
+  background: transparent; color: var(--muted); font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.picked .remove:hover { color: var(--red); border-color: var(--red); }
 #status { margin: 0; min-height: 1.5em; }
 #status.err { color: var(--red); }
 .hp { position: absolute; left: -9999px; }
@@ -117,4 +132,5 @@ h3.sec { margin: 1.1rem 0 .2rem; font-size: .82rem; letter-spacing: .08em; text-
   body { background: #fff; }
   .recipe { border: 0; padding: 0; }
   .steps li.done { color: inherit; }
-}
+}.chip.clear { border-style: dashed; }
+.chip[hidden] { display: none; }

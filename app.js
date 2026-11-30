@@ -1,6 +1,6 @@
 (() => {
   const app = document.getElementById('app');
-  const S = { all: [], q: '', f: { cuisine: '', type: '', uploaded_by: '' }, tag: '' };
+  const S = { all: [], q: '', f: { cuisine: '', type: '', uploaded_by: '' }, tags: new Set() };
   const DOT = ' \u00b7 ';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const uniq = k => [...new Set(S.all.map(r => r[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b));
@@ -35,7 +35,7 @@
         <input type="search" id="q" placeholder="Search recipes or ingredients" value="${esc(S.q)}">
         ${select('cuisine', 'All cuisines')}${select('type', 'All types')}${uniq('uploaded_by').length ? select('uploaded_by', 'Added by anyone') : ''}
       </div>
-      ${tags.length ? `<div class="tags" id="tags">${tags.map(t => `<button class="chip${t === S.tag ? ' on' : ''}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
+      ${tags.length ? `<div class="tags" id="tags">${tags.map(t => `<button class="chip${S.tags.has(t) ? ' on' : ''}" data-t="${esc(t)}" aria-pressed="${S.tags.has(t)}">${esc(t)}</button>`).join('')}<button class="chip clear" id="cleartags"${S.tags.size ? '' : ' hidden'}>clear tags</button></div>` : ''}
       <p class="count" id="count"></p>
       <div class="grid" id="grid"></div>`;
     app.querySelector('#q').addEventListener('input', e => { S.q = e.target.value; renderGrid(); });
@@ -43,8 +43,11 @@
     app.querySelector('#tags')?.addEventListener('click', e => {
       const b = e.target.closest('.chip');
       if (!b) return;
-      S.tag = S.tag === b.dataset.t ? '' : b.dataset.t;
-      app.querySelectorAll('#tags .chip').forEach(c => c.classList.toggle('on', c.dataset.t === S.tag));
+      if (b.id === 'cleartags') S.tags.clear();
+      else if (S.tags.has(b.dataset.t)) S.tags.delete(b.dataset.t);
+      else S.tags.add(b.dataset.t);
+      app.querySelectorAll('#tags .chip[data-t]').forEach(c => { const on = S.tags.has(c.dataset.t); c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
+      app.querySelector('#cleartags').hidden = !S.tags.size;
       renderGrid();
     });
     renderGrid();
@@ -54,7 +57,7 @@
     const words = S.q.toLowerCase().split(/\s+/).filter(Boolean);
     const list = S.all.filter(r =>
       Object.entries(S.f).every(([k, v]) => !v || r[k] === v) &&
-      (!S.tag || (r.tags || []).includes(S.tag)) &&
+      [...S.tags].every(t => (r.tags || []).includes(t)) &&
       words.every(w => (r.search || '').includes(w)));
     app.querySelector('#count').textContent = `${list.length} of ${S.all.length} recipe${S.all.length === 1 ? '' : 's'}`;
     app.querySelector('#grid').innerHTML = list.map(card).join('') || '<p class="none">Nothing matches that.</p>';

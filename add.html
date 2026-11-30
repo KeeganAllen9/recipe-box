@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header class="top">
@@ -21,11 +21,15 @@
     <form id="f">
       <label class="drop" id="drop">
         <input type="file" name="files" id="files" multiple accept="image/*,.heic,.heif,.pdf,.txt,.md">
-        <span><strong>Choose files</strong> or drop them here<br><small>Several photos of one recipe (like the front and back of a card) can go in together</small></span>
+        <span id="droptext"></span>
       </label>
-      <ul id="picked"></ul>
+      <ul class="picked" id="picked"></ul>
       <label>Or a link to a recipe online <small>(instead of files)</small><input type="url" name="link" id="link" maxlength="2000" placeholder="https://"></label>
-      <label>Photo of the finished dish <small>(optional, if you have one)</small><input type="file" name="dish" id="dish" accept="image/*,.heic,.heif"></label>
+      <label class="drop small" id="dishdrop">
+        <input type="file" name="dish" id="dish" accept="image/*,.heic,.heif">
+        <span id="dishtext"></span>
+      </label>
+      <ul class="picked" id="dishpicked"></ul>
       <label>Your name <small>(optional)</small><input name="name" maxlength="60" autocomplete="name"></label>
       <label>Anything to know about it? <small>(optional)</small><textarea name="note" rows="3" maxlength="500"></textarea></label>
       <label id="codewrap" hidden>Upload code<input name="code" autocomplete="off"></label>
@@ -46,10 +50,56 @@
   const say = (t, err) => { status.textContent = t; status.className = err ? 'err' : ''; };
   if (cfg.needsCode) document.getElementById('codewrap').hidden = false;
   if (!cfg.uploadUrl) { send.disabled = true; say('Uploads aren\'t switched on yet.', true); }
-  const list = () => { picked.innerHTML = [...files.files].map(f => `<li>${f.name.replace(/[<>&]/g, '')}</li>`).join(''); };
-  files.addEventListener('change', list);
-  ['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, () => drop.classList.add('over')));
-  ['dragleave', 'drop'].forEach(e => drop.addEventListener(e, () => drop.classList.remove('over')));
+  const esc = t => t.replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+  const size = n => n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
+  const kindOf = f => /\.pdf$/i.test(f.name) ? 'PDF' : /\.(txt|md)$/i.test(f.name) ? 'TXT' : 'IMG';
+  let urls = [];
+
+  // One upload box: shows what's attached, with a preview, and lets you take a file back out.
+  function box(input, zone, text, list, idle, many) {
+    const render = () => {
+      const fs = [...input.files];
+      zone.classList.toggle('has-files', fs.length > 0);
+      text.innerHTML = fs.length
+        ? `<strong class="ok">&#10003; ${fs.length === 1 ? '1 file' : fs.length + ' files'} attached</strong><br><small>Tap to ${many ? 'add or change files' : 'change it'}</small>`
+        : idle;
+      list.innerHTML = fs.map((f, k) => {
+        const big = f.size > MAX;
+        const thumb = kindOf(f) === 'IMG' && !/\.hei[cf]$/i.test(f.name)
+          ? `<img src="${URL.createObjectURL(f)}" alt="">` : `<span class="filetype">${kindOf(f)}</span>`;
+        return `<li class="${big ? 'toobig' : ''}">${thumb}<span class="fname">${esc(f.name)}<small>${big ? 'Over 10 MB, too big to send' : size(f.size)}</small></span>` +
+               `<button type="button" class="remove" data-k="${k}" aria-label="Remove ${esc(f.name)}">&times;</button></li>`;
+      }).join('');
+    };
+    let kept = [];
+    input.addEventListener('change', () => {
+      if (many) {  // picking again adds to what's already attached instead of replacing it
+        const dt = new DataTransfer(), seen = new Set();
+        [...kept, ...input.files].forEach(f => { const id = f.name + f.size; if (!seen.has(id)) { seen.add(id); dt.items.add(f); } });
+        input.files = dt.files;
+      }
+      kept = [...input.files];
+      render();
+    });
+    list.addEventListener('click', e => {
+      const b = e.target.closest('.remove');
+      if (!b) return;
+      const dt = new DataTransfer();
+      [...input.files].forEach((f, k) => { if (k !== +b.dataset.k) dt.items.add(f); });
+      input.files = dt.files;
+      kept = [...input.files];
+      render();
+    });
+    ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, () => zone.classList.add('over')));
+    ['dragleave', 'drop'].forEach(ev => zone.addEventListener(ev, () => zone.classList.remove('over')));
+    render();
+    return () => { kept = []; render(); };
+  }
+  const list = box(files, drop, document.getElementById('droptext'), picked,
+    '<strong>Choose files</strong> or drop them here<br><small>Several photos of one recipe (like the front and back of a card) can go in together</small>', true);
+  const dishInput = document.getElementById('dish');
+  const dishList = box(dishInput, document.getElementById('dishdrop'), document.getElementById('dishtext'), document.getElementById('dishpicked'),
+    '<strong>Add a photo of the finished dish</strong> <small>(optional, if you have one)</small>', false);
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const dish = [...document.getElementById('dish').files];
@@ -60,12 +110,12 @@
     if (fs.length > 8) return say('Up to 8 files at a time, counting the dish photo.', true);
     const big = fs.find(f => f.size > MAX);
     if (big) return say(`${big.name} is over 10 MB.`, true);
-    send.disabled = true; say('Sending...');
+    send.disabled = true; say(`Sending ${fs.length ? (fs.length === 1 ? '1 file' : fs.length + ' files') : 'the link'}...`);
     try {
       const res = await fetch(cfg.uploadUrl, { method: 'POST', body: new FormData(form) });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.ok) throw new Error(out.error || `Upload failed (${res.status})`);
-      form.reset(); list();
+      form.reset(); list(); dishList();
       say('Got it, thanks! It will show up in the box after it\'s been looked over.');
     } catch (err) {
       say(err.message || 'Upload failed.', true);
