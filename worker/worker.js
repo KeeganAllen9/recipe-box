@@ -29,7 +29,9 @@ export default {
     const isFile = f => f && typeof f === 'object' && f.size > 0;
     const files = form.getAll('files').filter(isFile);
     const dish = form.getAll('dish').filter(isFile).slice(0, 1);
-    if (!files.length) return json({ error: 'No files' }, 400);
+    const link = clip(form.get('link'), 2000);
+    if (link && !/^https?:\/\/[^\s]+$/i.test(link)) return json({ error: 'That link doesn\'t look right' }, 400);
+    if (!files.length && !link) return json({ error: 'Send a file or a link' }, 400);
     if (files.length + dish.length > MAX_FILES) return json({ error: `Up to ${MAX_FILES} files at a time` }, 400);
     for (const f of [...files, ...dish]) {
       if (f.size > MAX_BYTES) return json({ error: `${f.name} is over 10 MB` }, 400);
@@ -40,6 +42,7 @@ export default {
     const meta = {
       uploaded_by: clip(form.get('name'), 60),
       note: clip(form.get('note'), 500),
+      link: link || undefined,
       received: new Date().toISOString(),
       files: [],
     };

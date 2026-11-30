@@ -89,7 +89,8 @@
     }
     document.title = `${r.title} - Recipe Box`;
     const facts = [['Makes', r.yield], ['Prep', r.prep_time], ['Cook', r.cook_time], ['Total', r.total_time], ['Oven', r.oven],
-      ['Recipe by', r.author], ['Source', r.source], ['Added by', r.uploaded_by]].filter(([, v]) => v);
+      ['Recipe by', r.author], ['Source', r.source || (r.source_url ? new URL(r.source_url).hostname.replace(/^www\./, '') : ''), r.source_url], ['Added by', r.uploaded_by]].filter(([, v]) => v);
+    const link = u => /^https?:\/\//i.test(u || '') ? u : '';
     const PLURAL = new Set(['cup', 'stick', 'clove', 'can', 'package', 'slice', 'piece', 'pinch', 'dash']);
     const many = a => a && !/^(1|one|a|an|\d+\/\d+)$/i.test(a.trim());
     const unit = i => i.unit && PLURAL.has(i.unit) && many(i.amount) ? i.unit + (/(ch|sh)$/.test(i.unit) ? 'es' : 's') : i.unit;
@@ -112,7 +113,7 @@
           <h1>${esc(r.title)}</h1>
           ${r.description ? `<p class="desc">${esc(r.description)}</p>` : ''}
           ${(r.tags || []).length ? `<div class="tags">${r.tags.map(t => `<span class="chip static">${esc(t)}</span>`).join('')}</div>` : ''}
-          ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+          ${facts.length ? `<dl class="facts">${facts.map(([k, v, u]) => `<div><dt>${k}</dt><dd>${link(u) ? `<a href="${esc(link(u))}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)}</dd></div>`).join('')}</dl>` : ''}
           <div class="tools"><button class="btn" id="wake">Keep screen on</button><button class="btn" id="print">Print</button></div>
         </header>
         <div class="cols">

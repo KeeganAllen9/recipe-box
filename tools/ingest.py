@@ -5,21 +5,30 @@ Put photos, scans, PDFs or text files in the drop folder (one file per recipe,
 or a subfolder holding every page of one recipe), then run this. It also pulls
 anything people sent through the site's Add page.
 
-    python tools/ingest.py              review each recipe, then publish
+    python tools/ingest.py              read, check and publish everything in drop/ and the website inbox
+    python tools/ingest.py --review     look over each recipe yourself (and the ones held in drop/_review)
     python tools/ingest.py --by Mom     "added by" for local files
-    python tools/ingest.py --yes        accept everything without review
     python tools/ingest.py --no-push    save locally only
     python tools/ingest.py --reindex    just rebuild recipes/index.json
     python tools/ingest.py --photo apple-crisp C:/path/pie.jpg    give a recipe a dish photo
     python tools/ingest.py --find-photos    crop dish photos for recipes that don't have one
-    python tools/ingest.py -y               same as --yes
     python tools/ingest.py --tags "holiday, family"   add tags to every new recipe this run
     python tools/ingest.py --list           list recipe ids
     python tools/ingest.py --edit apple-crisp       edit a published recipe and publish the change
     python tools/ingest.py --touch-up [IDS]  AI touch-up for photos that haven't had it
     python tools/ingest.py --no-ai          skip the AI photo touch-up this run
+    python tools/ingest.py --url https://...   add a recipe from a web page (several links are fine)
 
-At review, t changes tags. Type a new list ("pie, holiday") or changes ("+holiday -easy").
+Links also work by dropping them into drop/: drag a link from the browser into the folder (it makes a
+.url shortcut), a .txt holding just the link, or a page saved with Ctrl+S (.html) for sites that block
+scripts. Pages with structured recipe data (most recipe sites) are read from that; others from the
+page text. The page's own photo becomes the dish photo.
+
+Every recipe is read once, then checked by a separate proofreading prompt against the original. If the
+check finds something wrong, it's read again with those problems pointed out and checked again. If it
+still doesn't pass, it's held in drop/_review with notes instead of being published.
+
+At review (--review), t changes tags. Type a new list ("pie, holiday") or changes ("+holiday -easy").
 
 A photo of the finished dish can go in a recipe's subfolder as dish.jpg. Without one, the
 model looks for a food photo on the recipe itself (magazine pages, printouts) and crops it.
@@ -27,7 +36,8 @@ The untouched source files are moved to originals/, named after the recipe.
 
 Model settings: RECIPE_OLLAMA (default http://ihatewindows:11434), RECIPE_MODEL (default qwen3.5:9b).
 """
-import argparse, base64, datetime, io, json, os, re, shutil, subprocess, sys, tempfile, unicodedata
+import argparse, base64, datetime, hashlib, html as htmllib, io, json, os, re, shutil, subprocess, sys, tempfile, unicodedata
+from urllib.parse import urljoin, urlparse
 from pathlib import Path
 
 import requests
@@ -56,7 +66,8 @@ MODEL = os.environ.get("RECIPE_MODEL", "qwen3.5:9b")
 IMG_EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".gif", ".bmp", ".tif", ".tiff"}
 TXT_EXT = {".txt", ".md"}
 PDF_EXT = {".pdf"}
-ALL_EXT = IMG_EXT | TXT_EXT | PDF_EXT
+PAGE_EXT = {".html", ".htm"}  # saved web pages: kept as originals, read through page.txt
+ALL_EXT = IMG_EXT | TXT_EXT | PDF_EXT | PAGE_EXT
 
 CUISINES = ["American", "Southern", "Cajun", "Tex-Mex", "Mexican", "Italian", "French", "Spanish", "German",
             "British", "Greek", "Mediterranean", "Middle Eastern", "Indian", "Chinese", "Japanese", "Korean",
@@ -210,13 +221,148 @@ def b64jpeg(im):
     return base64.b64encode(buf.getvalue()).decode()
 
 
-def extract(imgs, texts, note):
+def extract(imgs, texts, note, feedback=None):
     prompt = PROMPT
     if note:
         prompt += f"\n\nThe person who sent this added: {note}"
+    if feedback:
+        prompt += ("\n\nA checker compared an earlier attempt with the original and found these problems. "
+                   "Fix them, and still only write what is actually on the original:\n- " + "\n- ".join(feedback))
     if texts:
         prompt += "\n\nRecipe text:\n" + "\n\n".join(texts)[:20000]
     return ask(prompt, imgs, SCHEMA)
+
+
+CHECK_SCHEMA = {
+    "type": "object",
+    "properties": {k: {"type": "array", "items": STR} for k in (
+        "missing_ingredients", "invented_ingredients", "wrong_amounts", "missing_steps", "invented_steps", "other_problems")}
+    | {"verdict": {"type": "string", "enum": ["correct", "minor_issues", "wrong"]}},
+    "required": ["missing_ingredients", "invented_ingredients", "wrong_amounts", "missing_steps", "invented_steps",
+                 "other_problems", "verdict"],
+}
+CHECK_PROMPT = """You are proofreading someone else's transcription of a recipe. The ORIGINAL is attached (image or text).
+Compare the transcription against the original line by line, and report only real differences.
+
+TRANSCRIPTION:
+{card}
+
+- missing_ingredients: ingredients on the original that the transcription left out.
+- invented_ingredients: ingredients in the transcription that are not on the original.
+- wrong_amounts: amounts that don't match the original, as "item: original X, transcription Y".
+- missing_steps: instructions on the original that the transcription left out entirely.
+- invented_steps: steps that add actions, temperatures or times that are not on the original.
+- other_problems: a wrong title, oven temperature, time or yield, or notes that are not on the original.
+These are NOT problems: rewording, splitting a step into several, writing out abbreviations ("c." as cup,
+"w/" as with, "350" as 350\u00b0F), standardizing units (tablespoon as tbsp), lowercase ingredient names, and
+moving prep words like "chopped" into a note.
+verdict: "correct" if nothing is wrong, "minor_issues" for small things only, "wrong" if anything is missing or invented."""
+SERIOUS = ("missing_ingredients", "invented_ingredients", "wrong_amounts", "missing_steps", "invented_steps")
+
+
+def card_text(r):
+    lines = [f"Title: {r['title']}"]
+    for k, label in (("yield", "Makes"), ("prep_time", "Prep"), ("cook_time", "Cook"), ("total_time", "Total"),
+                     ("oven", "Oven")):
+        if r.get(k):
+            lines.append(f"{label}: {r[k]}")
+    lines.append("Ingredients:")
+    for sec in r["ingredients"]:
+        if sec["section"]:
+            lines.append(f"[{sec['section']}]")
+        for i in sec["items"]:
+            lines.append("- " + " ".join(x for x in (i["amount"], i["unit"], i["item"]) if x) + (f", {i['note']}" if i["note"] else ""))
+    lines.append("Instructions:")
+    n = 0
+    for sec in r["instructions"]:
+        if sec["section"]:
+            lines.append(f"[{sec['section']}]")
+        for st in sec["steps"]:
+            n += 1
+            lines.append(f"{n}. {st}")
+    if r["notes"]:
+        lines += ["Notes:"] + [f"- {x}" for x in r["notes"]]
+    return "\n".join(lines)
+
+
+def check(r, imgs, texts):
+    """Second, separate pass: the model proofreads the transcription against the original.
+    Returns (ok, problems). ok means nothing serious was found."""
+    prompt = CHECK_PROMPT.format(card=card_text(r))
+    if texts:
+        prompt += "\n\nORIGINAL (text):\n" + "\n\n".join(texts)[:20000]
+    try:
+        d = ask(prompt, imgs, CHECK_SCHEMA)
+    except Exception as e:
+        return False, [f"the check itself failed ({e})"]
+    d = filter_check(d, r, texts)
+    labels = {"missing_ingredients": "missing ingredient", "invented_ingredients": "ingredient not on the original",
+              "wrong_amounts": "wrong amount", "missing_steps": "missing step", "invented_steps": "step not on the original",
+              "other_problems": "other"}
+    problems, serious = [], False
+    for k, label in labels.items():
+        for x in d.get(k) or []:
+            if s(x):
+                problems.append(f"{label}: {s(x)}")
+                serious = serious or k in SERIOUS
+    if not r["ingredients"] or not r["instructions"]:
+        problems.insert(0, "the ingredients or the steps came back empty")
+        serious = True
+    return not serious, problems
+
+
+NOISE = set("""a an the of and or to for with into in on at as by from is are be it its this that your you about
+cup cups tbsp tablespoon tablespoons tsp teaspoon teaspoons oz ounce ounces lb lbs pound pounds gram grams kg ml
+pinch dash clove cloves can cans package packages stick sticks slice slices piece pieces small medium large
+chopped minced sliced diced shredded grated fresh divided optional original transcription says lists missing""".split())
+
+
+def keywords(t):
+    return {w.rstrip("s") for w in re.findall(r"[a-z]+", str(t).lower()) if len(w) > 2 and w not in NOISE}
+
+
+def covered(claim, pool, share=0.6):
+    w = keywords(claim)
+    return bool(w) and len(w & pool) / len(w) >= share
+
+
+def filter_check(d, r, texts):
+    """The proofreader sometimes reports things that aren't real (an ingredient written as "lb" instead of
+    "pound" called missing, or the yield called an invented ingredient). Drop claims the card itself disproves."""
+    ing = set().union(*[keywords(f"{i['item']} {i['note']}") for sec in r["ingredients"] for i in sec["items"]] or [set()])
+    steps = set().union(*[keywords(x) for sec in r["instructions"] for x in sec["steps"]] + [keywords(n) for n in r["notes"]] or [set()])
+    orig = keywords(" ".join(texts)) if texts else None
+    out = dict(d)
+    out["missing_ingredients"] = [c for c in d.get("missing_ingredients") or [] if not covered(c, ing)]
+    out["invented_ingredients"] = [c for c in d.get("invented_ingredients") or []
+                                   if covered(c, ing, 0.5) and not (orig and covered(c, orig, 0.8))]
+    out["missing_steps"] = [c for c in d.get("missing_steps") or [] if not covered(c, steps, 0.5)
+                            and not re.search(r"[?!]", c) and len(c.split()) <= 45]  # skip the story text above recipes
+    out["invented_steps"] = [c for c in d.get("invented_steps") or []
+                             if covered(c, steps, 0.5) and not (orig and covered(c, orig, 0.7))]
+    wrong = []
+    for c in d.get("wrong_amounts") or []:
+        nums = re.findall(r"\d+(?:[./]\d+)?", c)
+        half = len(nums) // 2
+        if not (nums and len(nums) % 2 == 0 and nums[:half] == nums[half:]):  # same numbers, only the units' spelling differs
+            wrong.append(c)
+    out["wrong_amounts"] = wrong
+    return out
+
+
+def hold(path, r, problems):
+    """Couldn't be verified: park it in drop/_review with the draft and what the check found."""
+    dest = DROP / "_review" / path.name
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.exists():
+        dest = dest.with_name(f"{dest.name}-{datetime.datetime.now():%H%M%S}")
+    shutil.move(str(path), str(dest))
+    folder = dest if dest.is_dir() else dest.parent
+    stem = "" if dest.is_dir() else dest.stem + "."
+    (folder / f"{stem}review-notes.log").write_text(
+        "The automatic check found these problems:\n- " + "\n- ".join(problems) + "\n\nDraft:\n" + card_text(r) + "\n",
+        encoding="utf-8")
+    print(f"  Held for review in drop/_review ({len(problems)} problem{'s' if len(problems) != 1 else ''}).")
 
 
 def ask(prompt, imgs, schema):
@@ -366,7 +512,7 @@ def show(r):
     if r.get("description"):
         print("  " + r["description"])
     for k, label in (("yield", "Makes"), ("prep_time", "Prep"), ("cook_time", "Cook"), ("total_time", "Total"),
-                     ("oven", "Oven"), ("author", "Recipe by"), ("source", "Source"), ("uploaded_by", "Added by")):
+                     ("oven", "Oven"), ("author", "Recipe by"), ("source", "Source"), ("source_url", "Link"), ("uploaded_by", "Added by")):
         if r.get(k):
             print(f"  {label}: {r[k]}")
     if r["tags"]:
@@ -477,11 +623,6 @@ def build_index():
     return len(items)
 
 
-def gh_env():
-    tok = subprocess.run(["gh", "auth", "token", "--user", GH_USER], capture_output=True, text=True)
-    return {**os.environ, "GH_TOKEN": tok.stdout.strip()} if tok.returncode == 0 else os.environ
-
-
 def pull_inbox():
     """Bring website uploads (inbox branch) into the drop folder, then clear them from the branch."""
     if git("fetch", "-q", "origin", "inbox", check=False).returncode != 0:
@@ -493,7 +634,7 @@ def pull_inbox():
         if len(parts) == 3:
             shas[path] = meta.split()[2]
             groups.setdefault(parts[1], []).append(path)
-    env, got = gh_env(), 0
+    got, done_paths = 0, []
     for gid, paths in sorted(groups.items()):
         if f"inbox/{gid}/meta.json" not in paths:
             continue  # still uploading
@@ -502,17 +643,252 @@ def pull_inbox():
         for p in paths:
             data = subprocess.run(["git", "show", f"origin/inbox:{p}"], cwd=ROOT, capture_output=True, check=True).stdout
             (dest / p.rsplit("/", 1)[1]).write_bytes(data)
-        for p in paths:
-            subprocess.run(["gh", "api", "-X", "DELETE", f"repos/{REPO}/contents/{p}", "-f", f"message=Pulled {gid}",
-                            "-f", f"sha={shas[p]}", "-f", "branch=inbox", "--silent"], cwd=ROOT, env=env, check=False)
+        done_paths += paths
         got += 1
+    if done_paths and not clear_inbox(done_paths, f"Pulled {got} upload{'s' if got > 1 else ''}"):
+        print("  Couldn't clear those from the website inbox, they may come through again next time.")
     return got
 
 
-def gather():
-    jobs = []
+def clear_inbox(paths, msg):
+    """Remove pulled uploads from the inbox branch with a plain git commit (works with any git login)."""
+    idx = ROOT / ".git" / "inbox-index"
+    env = {**os.environ, "GIT_INDEX_FILE": str(idx)}
+    for _ in range(3):
+        try:
+            run = lambda *a: subprocess.run(["git", *a], cwd=ROOT, env=env, capture_output=True, text=True,
+                                            check=True).stdout.strip()
+            run("read-tree", "origin/inbox")
+            run("rm", "--cached", "-q", "--ignore-unmatch", "--", *paths)
+            commit = run("commit-tree", run("write-tree"), "-p", "origin/inbox", "-m", msg)
+            run("push", "-q", "origin", f"{commit}:refs/heads/inbox")
+            return True
+        except subprocess.CalledProcessError:
+            git("fetch", "-q", "origin", "inbox", check=False)  # someone uploaded meanwhile, try on top of that
+        finally:
+            idx.unlink(missing_ok=True)
+    return False
+
+
+# ---------------------------------------------------------------- web pages
+
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+      "Chrome/131.0 Safari/537.36")
+
+
+def fetch(url):
+    r = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"}, timeout=25)
+    r.raise_for_status()
+    if "html" not in r.headers.get("Content-Type", "text/html"):
+        raise ValueError("that link isn't a web page")
+    return r.text, r.url
+
+
+def strip_tags(t):
+    return s(htmllib.unescape(re.sub(r"<[^>]+>", " ", str(t or ""))))
+
+
+def iso_duration(v):
+    m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:[\d.]+S)?", s(v).upper())
+    if not m or not any(m.groups()):
+        return s(v)
+    d, h, mins = (int(x or 0) for x in m.groups())
+    h += 24 * d
+    return " ".join(([f"{h} hr"] if h else []) + ([f"{mins} min"] if mins else []))
+
+
+def find_recipe_data(page):
+    """The schema.org Recipe most recipe sites embed for search engines, if there is one."""
+    for block in re.findall(r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", page, re.S | re.I):
+        try:
+            data = json.loads(block.strip())
+        except ValueError:
+            try:
+                data = json.loads(re.sub(r"[\x00-\x1f]", " ", block))
+            except ValueError:
+                continue
+        stack = [data]
+        while stack:
+            x = stack.pop()
+            if isinstance(x, list):
+                stack.extend(x)
+            elif isinstance(x, dict):
+                kind = x.get("@type")
+                if "Recipe" in (kind if isinstance(kind, list) else [kind]):
+                    return x
+                stack.extend(v for v in x.values() if isinstance(v, (list, dict)))
+    return None
+
+
+def _names(v):
+    if isinstance(v, str):
+        return [strip_tags(v)]
+    if isinstance(v, dict):
+        return [strip_tags(v.get("name") or v.get("text") or "")]
+    if isinstance(v, list):
+        return [n for i in v for n in _names(i)]
+    return []
+
+
+def _steps(v, out, section=""):
+    if isinstance(v, str):
+        for line in re.split(r"\n+|<br\s*/?>|</p>|</li>", v):
+            if strip_tags(line):
+                out.append(strip_tags(line))
+    elif isinstance(v, list):
+        for i in v:
+            _steps(i, out, section)
+    elif isinstance(v, dict):
+        if "itemListElement" in v:
+            out.append(f"[{strip_tags(v.get('name'))}]" if v.get("name") else "")
+            _steps(v["itemListElement"], out)
+        else:
+            _steps(v.get("text") or v.get("name") or "", out)
+
+
+def recipe_data_text(x):
+    lines = [f"Title: {strip_tags(x.get('name'))}"]
+    for label, key in (("Description", "description"), ("By", "author"), ("Cuisine", "recipeCuisine"),
+                       ("Category", "recipeCategory"), ("Yield", "recipeYield")):
+        vals = [n for n in _names(x.get(key)) if n]
+        if vals:
+            lines.append(f"{label}: {', '.join(dict.fromkeys(vals))}")
+    for label, key in (("Prep time", "prepTime"), ("Cook time", "cookTime"), ("Total time", "totalTime")):
+        if x.get(key):
+            lines.append(f"{label}: {iso_duration(x[key])}")
+    lines.append("\nIngredients:")
+    lines += [f"- {strip_tags(i)}" for i in x.get("recipeIngredient") or x.get("ingredients") or [] if strip_tags(i)]
+    steps = []
+    _steps(x.get("recipeInstructions") or [], steps)
+    lines.append("\nInstructions:")
+    n = 0
+    for st in steps:
+        if not st:
+            continue
+        if st.startswith("["):
+            lines.append(st)
+        else:
+            n += 1
+            lines.append(f"{n}. {st}")
+    return "\n".join(lines)
+
+
+def recipe_data_image(x):
+    v = x.get("image")
+    while isinstance(v, list) and v:
+        v = v[0]
+    if isinstance(v, dict):
+        v = v.get("url") or v.get("contentUrl")
+    return v if isinstance(v, str) else None
+
+
+def meta_tag(page, prop):
+    for pat in (rf'<meta[^>]+(?:property|name)=["\']{prop}["\'][^>]*content=["\']([^"\']+)',
+                rf'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\']{prop}["\']'):
+        m = re.search(pat, page, re.I)
+        if m:
+            return htmllib.unescape(m.group(1))
+    return None
+
+
+def page_text(page):
+    """Readable text of a page without structured recipe data, trimmed to around the recipe."""
+    h = re.sub(r"(?is)<(script|style|noscript|svg|nav|header|footer|form|aside|iframe)\b.*?</\1>", " ", page)
+    h = re.sub(r"(?i)<br\s*/?>|</(p|div|li|h\d|tr|section)>", "\n", h)
+    t = htmllib.unescape(re.sub(r"<[^>]+>", " ", h))
+    t = "\n".join(l for l in (re.sub(r"[ \t\xa0]+", " ", l).strip() for l in t.splitlines()) if l)
+    title = re.search(r"(?is)<title[^>]*>(.*?)</title>", page)
+    i = t.lower().find("ingredient")
+    if i > 3000:
+        t = t[i - 3000:]
+    return (f"Page title: {strip_tags(title.group(1))}\n\n" if title else "") + t[:18000]
+
+
+def link_folder(url):
+    u = urlparse(url)
+    name = slugify((u.netloc.replace("www.", "") + " " + u.path.strip("/").split("/")[-1])[:50]) or "link"
+    return DROP / f"link-{name}-{hashlib.sha1(url.encode()).hexdigest()[:6]}"
+
+
+def materialize(folder, url, page=None):
+    """Turn a link or saved page into a normal recipe folder. page.txt is what the model reads,
+    dish.jpg is the page's own photo. Returns False if the page couldn't be loaded."""
+    try:
+        if page is None:
+            page, url = fetch(url)
+    except Exception as e:
+        print(f"  Couldn't load {url} ({e}).")
+        print("  Some sites block scripts. Open it in your browser, save it (Ctrl+S, \"Webpage, HTML only\")")
+        print(f"  into {DROP}, and run this again.")
+        return False
+    data = find_recipe_data(page)
+    text = recipe_data_text(data) if data else page_text(page)
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "page.txt").write_text(f"Source: {url}\n\n{text}\n", encoding="utf-8")
+    img = (recipe_data_image(data) if data else None) or meta_tag(page, "og:image")
+    if img and not list(folder.glob("dish*")):
+        try:
+            r = requests.get(urljoin(url or "", img), headers={"User-Agent": UA}, timeout=25)
+            r.raise_for_status()
+            Image.open(io.BytesIO(r.content)).verify()
+            (folder / ("dish" + (Path(urlparse(r.url).path).suffix.lower() if Path(urlparse(r.url).path).suffix.lower() in IMG_EXT else ".jpg"))).write_bytes(r.content)
+        except Exception as e:
+            print(f"  Couldn't get the page's photo ({e}), carrying on without it.")
+    meta_file = folder / "meta.json"
+    meta = json.loads(meta_file.read_text("utf-8")) if meta_file.exists() else {}
+    meta.update({"link": url, "recipe_data": bool(data)})
+    meta_file.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    print(f"  Loaded {url or 'saved page'}" + (" (it has structured recipe data)" if data else " (no structured data, using the page text)"))
+    return True
+
+
+def url_in(f):
+    """The link in a .url shortcut, or in a .txt that holds nothing but a link."""
+    try:
+        t = f.read_text("utf-8", errors="replace").strip()
+    except OSError:
+        return None
+    if f.suffix.lower() == ".url":
+        m = re.search(r"(?im)^URL=(\S+)", t)
+        return m.group(1) if m else None
+    return t if re.fullmatch(r"https?://\S+", t) else None
+
+
+def prepare_links(urls=()):
+    """Turn links (--url, .url shortcuts, link-only .txt files, saved .html pages, links sent from the
+    website) into ordinary folders in drop/ before the normal run."""
+    for url in urls:
+        print(f"Loading {url}")
+        materialize(link_folder(url), url)
     for p in sorted(DROP.iterdir()):
         if p.name[0] in "_.":
+            continue
+        if p.is_file() and p.suffix.lower() in (".url", ".txt") and url_in(p):
+            url = url_in(p)
+            print(f"Loading {url}")
+            folder = link_folder(url)
+            if materialize(folder, url):
+                shutil.move(str(p), str(folder / (p.stem + p.suffix + ".link")))
+        elif p.is_file() and p.suffix.lower() in PAGE_EXT:
+            page = p.read_text("utf-8", errors="replace")
+            url = meta_tag(page, "og:url") or (re.search(r'<link[^>]+rel=["\']canonical["\'][^>]*href=["\']([^"\']+)', page, re.I) or [None, ""])[1]
+            folder = DROP / f"page-{slugify(p.stem)[:40] or 'saved'}"
+            print(f"Reading saved page {p.name}")
+            if materialize(folder, url, page):
+                shutil.move(str(p), str(folder / ("saved-page" + p.suffix.lower())))
+        elif p.is_dir() and (p / "meta.json").exists() and not (p / "page.txt").exists():
+            meta = json.loads((p / "meta.json").read_text("utf-8"))
+            saved = next((f for f in p.iterdir() if f.suffix.lower() in PAGE_EXT), None)
+            if meta.get("link") or saved:
+                print(f"Loading {meta.get('link') or saved.name}")
+                materialize(p, meta.get("link") or "", saved.read_text("utf-8", errors="replace") if saved else None)
+
+
+def gather(include_review=False):
+    jobs = []
+    held = sorted((DROP / "_review").iterdir()) if include_review and (DROP / "_review").exists() else []
+    for p in sorted(DROP.iterdir()) + held:
+        if p.name[0] in "_." or p.name.endswith("review-notes.log"):
             continue
         if p.is_dir():
             files = sorted(f for f in p.iterdir() if f.is_file() and f.suffix.lower() in ALL_EXT)
@@ -609,7 +985,7 @@ def touch_up(slugs, args):
             print(f"  {r['title']}: {out.get('error')}")
             continue
         ai = Image.open(io.BytesIO(base64.b64decode(out["image"]))).convert("RGB")
-        if not args.yes:
+        if not args.auto:
             compare(raw, ai)
             if input(f"  {r['title']} (original left, AI right): [Enter] use the AI one  [o]riginal > ").strip().lower() == "o":
                 continue
@@ -624,7 +1000,7 @@ def touch_up(slugs, args):
     return changed
 
 
-EDITABLE = ["title", "description", "cuisine", "type", "uploaded_by", "author", "source", "yield", "prep_time",
+EDITABLE = ["title", "description", "cuisine", "type", "uploaded_by", "author", "source", "source_url", "yield", "prep_time",
             "cook_time", "total_time", "oven", "tags", "ingredients", "instructions", "notes"]
 
 
@@ -652,10 +1028,10 @@ def edit_existing(slug):
     if new == part:
         print("No changes.")
         return False
-    by = s(new.get("uploaded_by")) or None
+    by, url = s(new.get("uploaded_by")) or None, s(new.get("source_url")) or None
     new = clean(new)
     new.pop("is_recipe", None)
-    new["uploaded_by"] = by
+    new["uploaded_by"], new["source_url"] = by, url
     for k in EDITABLE:
         r[k] = new.get(k)
     p.write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -683,10 +1059,15 @@ def handle(job, args):
     note = s(meta.get("note"))
     if note:
         print(f"  Sender's note: {note}")
+    for notes in ([*path.glob("*review-notes.log")] if path.is_dir() else [path.with_name(path.stem + ".review-notes.log")]):
+        if notes.exists():
+            print("  " + notes.read_text("utf-8").split("\n\nDraft:")[0].replace("\n", "\n  "))
+            notes.unlink()
     by = args.by or s(meta.get("uploaded_by"))
 
+    link = s(meta.get("link"))
     photo = open_image(dishes[0]) if dishes else None
-    where = "sent with it" if photo else ""
+    where = ("from the web page" if link else "sent with it") if photo else ""
     if not photo and pages:
         photo = find_photo(pages)
         where = "cropped from the recipe" if photo else ""
@@ -701,24 +1082,47 @@ def handle(job, args):
                     r = clean(extract(imgs, texts, note))
             except Exception as e:
                 print(f"  Model call failed: {e}")
-                if args.yes or input("  [r]etry or [s]kip > ").strip().lower() != "r":
+                if args.auto or input("  [r]etry or [s]kip > ").strip().lower() != "r":
                     return None
                 continue
         r["uploaded_by"] = by or None
+        r["source_url"] = link or None
+        if link and (not r["source"] or r["source"].lower() in ("handwritten card", "web page", "website")):
+            r["source"] = urlparse(link).netloc.replace("www.", "")
         if args.tags and not r.get("_tagged"):
             r["tags"] = change_tags(r["tags"], args.tags if args.tags.lstrip()[:1] in "+-" else
                                     ", ".join("+" + t.strip() for t in args.tags.split(",") if t.strip()))
             r["_tagged"] = True
         show(r)
         print(f"  Dish photo: {where}" if photo else "  Dish photo: none (the card gets a plain cover)")
-        if args.yes:
+        if args.auto:
             if not r["is_recipe"]:
+                print("  Doesn't look like a recipe, moved to drop/_skipped.")
                 file_away(path, "_skipped")
                 return None
-            if not (r["ingredients"] and r["instructions"]):
-                print("  Still missing ingredients or steps, leaving it in drop/ to review by hand.")
-                return None
-            break
+            print("  Checking it against the original...")
+            ok, problems = check(r, imgs, texts)
+            if ok:
+                print("  Check passed." + (f" (small notes: {'; '.join(problems)})" if problems else ""))
+                break
+            if not r.get("_retried"):
+                print("  The check found problems, reading it again with them in mind:")
+                for x in problems:
+                    print(f"   - {x}")
+                first, first_problems = r, problems
+                try:
+                    r = clean(extract(imgs, texts, note, feedback=problems))
+                    r["_retried"] = True
+                except Exception as e:
+                    print(f"  Model call failed: {e}")
+                    hold(path, first, first_problems)
+                    return None
+                continue
+            size = lambda x: sum(len(sec["items"]) for sec in x["ingredients"]) + sum(len(sec["steps"]) for sec in x["instructions"])
+            if size(first) > size(r):  # the second read lost content, keep the first one for review
+                r, problems = first, first_problems
+            hold(path, r, problems)
+            return None
         keys = "  [Enter] keep it  [t]ags  [e]dit  [b]y who  [r]etry  [s]kip"
         keys += "  [v]iew photo  [x] no photo" if photo else ""
         a = input(keys + " > ").strip().lower()
@@ -786,11 +1190,21 @@ def publish(msg):
         return False
 
 
+def waiting_note():
+    held = [p for p in (DROP / "_review").iterdir() if not p.name.endswith("review-notes.log")] if (DROP / "_review").exists() else []
+    if held:
+        print(f"{len(held)} waiting for a look in drop/_review (python tools/ingest.py --review).")
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Add recipes to Recipe Box.")
     ap.add_argument("--by", help='"added by" name for local files')
-    ap.add_argument("-y", "--yes", action="store_true", help="skip the review, keep everything (and AI photos)")
+    ap.add_argument("--review", action="store_true",
+                    help="review each recipe by hand instead of the automatic check (includes ones held in drop/_review)")
+    ap.add_argument("-y", "--yes", action="store_true", help="with --edit, publish without asking")
+    ap.add_argument("--quiet", action="store_true", help="print nothing when there's nothing to do (for the hourly run)")
+    ap.add_argument("--log", metavar="FILE", help="append output to FILE (kept under about 1 MB)")
     ap.add_argument("--tags", help='tags for every new recipe this run, e.g. "holiday, family" (or "+x -y")')
     ap.add_argument("--no-ai", action="store_true", help="don't send dish photos to the AI touch-up")
     ap.add_argument("--edit", metavar="RECIPE_ID", help="edit a published recipe, then publish the change")
@@ -798,11 +1212,19 @@ def main():
     ap.add_argument("--touch-up", nargs="*", metavar="RECIPE_ID",
                     help="run the AI touch-up on these recipes (no ids: every photo that hasn't had it)")
     ap.add_argument("--no-push", action="store_true", help="don't commit or push")
+    ap.add_argument("--url", nargs="+", metavar="LINK", help="add recipes from web pages")
     ap.add_argument("--reindex", action="store_true", help="only rebuild recipes/index.json")
     ap.add_argument("--photo", nargs=2, metavar=("RECIPE_ID", "FILE"),
                     help="give a recipe a dish photo; FILE can be 'auto' to crop one from its originals")
     ap.add_argument("--find-photos", action="store_true", help="look for dish photos for every recipe without one")
     args = ap.parse_args()
+    args.auto = not args.review
+    if args.log:
+        log = Path(args.log)
+        log.parent.mkdir(parents=True, exist_ok=True)
+        if log.exists() and log.stat().st_size > 1_000_000:
+            log.replace(log.with_suffix(log.suffix + ".old"))
+        sys.stdout = sys.stderr = open(log, "a", encoding="utf-8", buffering=1)
     for d in (DROP, RECIPES, IMAGES):
         d.mkdir(exist_ok=True)
 
@@ -860,13 +1282,21 @@ def main():
         return
     if not args.no_push:
         git("pull", "-q", "--rebase", check=False)
+    started = datetime.datetime.now()
     n = pull_inbox()
+    if n or args.url or (not args.quiet):
+        print(f"=== {started:%Y-%m-%d %H:%M}")
     if n:
         print(f"Pulled {n} upload{'s' if n > 1 else ''} from the website.")
-    jobs = gather()
+    prepare_links(args.url or [])
+    jobs = gather(include_review=args.review)
     if not jobs:
-        print(f"Nothing to add. Put recipe photos or files in {DROP}")
+        if not args.quiet:
+            print(f"Nothing to add. Put recipe photos or files in {DROP}")
+            waiting_note()
         return
+    if args.quiet and not n:
+        print(f"=== {started:%Y-%m-%d %H:%M}")
     try:
         requests.get(f"{OLLAMA}/api/tags", timeout=5).raise_for_status()
     except Exception:
@@ -883,6 +1313,7 @@ def main():
     touch_up(photos, args)  # all at once at the end, so the 9b only steps aside once
 
     total = build_index()
+    waiting_note()
     if not added:
         print("\nNothing new saved.")
         return
