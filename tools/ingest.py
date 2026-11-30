@@ -1659,7 +1659,7 @@ def handle(job, args):
             print("  " + notes.read_text("utf-8").split("\n\nDraft:")[0].replace("\n", "\n  "))
             notes.unlink()
     by = args.by or s(meta.get("uploaded_by"))
-    tag_spec = ", ".join(x for x in (tag_spec, ", ".join(s(t) for t in meta.get("tags") or [] if s(t))) if x)  # meta.json can carry tags
+    tag_spec = ", ".join(x for x in (args.tags, ", ".join(s(t) for t in meta.get("tags") or [] if s(t))) if x)  # meta.json can carry tags
 
     link = s(meta.get("link"))
     photo = open_image(dishes[0]) if dishes else None
