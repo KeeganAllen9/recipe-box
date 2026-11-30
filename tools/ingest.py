@@ -428,6 +428,9 @@ def handle(job, args):
         if r is None:
             try:
                 r = clean(extract(imgs, texts, note))
+                if r["is_recipe"] and not (r["ingredients"] and r["instructions"]):
+                    print("  Came back missing ingredients or steps, reading it again...")
+                    r = clean(extract(imgs, texts, note))
             except Exception as e:
                 print(f"  Model call failed: {e}")
                 if args.yes or input("  [r]etry or [s]kip > ").strip().lower() != "r":
@@ -438,6 +441,9 @@ def handle(job, args):
         if args.yes:
             if not r["is_recipe"]:
                 file_away(path, "_skipped")
+                return None
+            if not (r["ingredients"] and r["instructions"]):
+                print("  Still missing ingredients or steps, leaving it in drop/ to review by hand.")
                 return None
             break
         a = input("  [Enter] keep it  [e]dit  [b]y who  [r]etry  [s]kip > ").strip().lower()
