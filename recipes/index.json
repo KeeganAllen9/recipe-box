@@ -2,21 +2,23 @@
  {
   "id": "spicy-stir-fried-chicken-and-shredded-brussels-bowls",
   "title": "Spicy Stir-Fried Chicken and Shredded Brussels Bowls",
-  "description": "A low-carb stir-fry with shredded brussels sprouts, chicken, and vegetables.",
+  "description": "A low-carb stir-fry with shredded Brussels sprouts, chicken, and vegetables.",
   "cuisine": "Chinese",
   "type": "Main",
   "uploaded_by": "Kim",
   "tags": [
    "brussels sprouts",
    "chicken",
+   "dairy-free",
    "gluten-free",
    "low-carb",
+   "quick",
    "stir-fry"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-11-29",
-  "search": "spicy stir-fried chicken and shredded brussels bowls a low-carb stir-fry with shredded brussels sprouts, chicken, and vegetables. chinese main kim  brussels sprouts chicken gluten-free low-carb stir-fry grapeseed or canola oil 93% ground chicken reduced-sodium soy sauce* crushed red pepper flakes small onion garlic cloves grated fresh ginger (7 ounces) shredded brussels sprouts shredded carrots sliced red bell pepper sliced shiitake mushrooms shaoxing (chinese rice wine) toasted sesame oil medium scallion"
+  "search": "spicy stir-fried chicken and shredded brussels bowls a low-carb stir-fry with shredded brussels sprouts, chicken, and vegetables. chinese main kim  brussels sprouts chicken dairy-free gluten-free low-carb quick stir-fry grapeseed or canola oil 93% ground chicken reduced-sodium soy sauce crushed red pepper flakes small onion garlic cloves grated fresh ginger shredded brussels sprouts shredded carrots sliced red bell pepper sliced shiitake mushrooms shaoxing (chinese rice wine), mirin, or dry sherry toasted sesame oil medium scallion"
  },
  {
   "id": "chicken-pot-pie",
@@ -28,12 +30,11 @@
   "tags": [
    "chicken",
    "comfort food",
-   "family meal",
-   "make-ahead"
+   "family meal"
   ],
-  "total_time": "about 75 min",
+  "total_time": "",
   "photo": "images/chicken-pot-pie-dish.jpg",
   "added": "2026-11-29",
-  "search": "chicken pot pie a family-friendly chicken pot pie with a buttery puff pastry crust and tender chicken and vegetables in a velvety sauce. american pie kim  chicken comfort food family meal make-ahead sheet puff pastry all-purpose flour canola oil chopped fine minced salt and pepper unsalted chicken broth low-sodium soy sauce boneless peeled 1 percent low-fat milk frozen peas minced fresh parsley lemon juice"
+  "search": "chicken pot pie a family-friendly chicken pot pie with a buttery puff pastry crust and tender chicken and vegetables in a velvety sauce. american pie kim  chicken comfort food family meal sheet puff pastry all-purpose flour canola oil onion celery rib salt and pepper unsalted chicken broth low-sodium soy sauce boneless, skinless chicken breasts carrots 1 percent low-fat milk frozen peas minced fresh parsley lemon juice"
  }
 ]

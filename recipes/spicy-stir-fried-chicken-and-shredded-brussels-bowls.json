@@ -1,7 +1,7 @@
 {
   "id": "spicy-stir-fried-chicken-and-shredded-brussels-bowls",
   "title": "Spicy Stir-Fried Chicken and Shredded Brussels Bowls",
-  "description": "A low-carb stir-fry with shredded brussels sprouts, chicken, and vegetables.",
+  "description": "A low-carb stir-fry with shredded Brussels sprouts, chicken, and vegetables.",
   "cuisine": "Chinese",
   "type": "Main",
   "uploaded_by": "Kim",
@@ -16,8 +16,10 @@
   "tags": [
     "brussels sprouts",
     "chicken",
+    "dairy-free",
     "gluten-free",
     "low-carb",
+    "quick",
     "stir-fry"
   ],
   "ingredients": [
@@ -39,8 +41,8 @@
         {
           "amount": "3",
           "unit": "tbsp",
-          "item": "reduced-sodium soy sauce*",
-          "note": "*Read the label to be sure this product is gluten-free."
+          "item": "reduced-sodium soy sauce",
+          "note": "read the label to be sure it's gluten-free"
         },
         {
           "amount": "1/4",
@@ -69,8 +71,8 @@
         {
           "amount": "3",
           "unit": "cup",
-          "item": "(7 ounces) shredded brussels sprouts",
-          "note": ""
+          "item": "shredded Brussels sprouts",
+          "note": "about 7 ounces"
         },
         {
           "amount": "1/2",
@@ -93,8 +95,8 @@
         {
           "amount": "1/2",
           "unit": "tbsp",
-          "item": "shaoxing (chinese rice wine)",
-          "note": "mirin, or dry sherry"
+          "item": "Shaoxing (Chinese rice wine), mirin, or dry sherry",
+          "note": ""
         },
         {
           "amount": "1",
@@ -119,7 +121,7 @@
         "When the pan is hot and almost smoking, add the chicken, 1/2 tablespoon of the soy sauce, and the pepper flakes and brown the chicken, using a wooden spoon to break it into small pieces as it cooks, 3 to 4 minutes.",
         "Add the onion, garlic, and ginger and cook, stirring, until softened, 2 to 3 minutes.",
         "Transfer to a medium bowl.",
-        "To the pan, add the remaining 1/2 teaspoon grapeseed oil, the brussels sprouts, and carrots.",
+        "To the pan, add the remaining 1/2 teaspoon grapeseed oil, the Brussels sprouts, and carrots.",
         "Cook, stirring, until browned, about 5 minutes.",
         "Add the bell pepper and mushrooms.",
         "Pour in the remaining 2 1/2 tablespoons soy sauce, rice wine, and sesame oil.",
@@ -130,8 +132,8 @@
     }
   ],
   "notes": [
-    "Shred the sprouts very thinly with a sharp knife or buy them pre-shredded, and make sure your pan is really hot so that they brown a little on the edges—yum!",
-    "This low-carb dish is so loaded with veggies that you won’t even miss the rice."
+    "Shred the sprouts very thinly with a sharp knife or buy them pre-shredded, and make sure your pan is really hot so that they brown a little on the edges.",
+    "Have all your ingredients prepped and ready before you start."
   ],
   "photo": null,
   "images": [

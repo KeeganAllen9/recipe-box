@@ -120,7 +120,7 @@ Rules:
   amount: as written, with numerals and simple fractions ("1 1/2", "2-3").
   unit: one of cup, tbsp, tsp, oz, lb, g, kg, ml, l, qt, pt, pinch, dash, clove, can, package, stick, slice, piece,
   or "" when the item is just counted ("2 eggs" is amount "2", unit "", item "eggs").
-  item: the ingredient name in lowercase. note: prep or extra detail ("softened", "divided", "or to taste").
+  item: the ingredient name in lowercase, except proper nouns (Brussels sprouts, Dijon, Shaoxing). note: prep or extra detail ("softened", "divided", "or to taste").
 - instructions: sections only if the recipe has them. Each step is one or two clear sentences in imperative voice,
   in the original order. Split long paragraphs into separate steps. Keep temperatures, times and pan sizes exactly.
   Write shorthand out in plain words ("w/" is "with", "til" is "until", a bare "Bake 350" is "Bake at 350\u00b0F").
@@ -129,11 +129,12 @@ Rules:
 - prep_time, cook_time, total_time: as written, like "20 min" or "1 hr 15 min".
 - author: who the recipe is credited to on the page ("From the kitchen of Aunt May" gives "Aunt May"), else "".
 - source: where it came from if shown (cookbook, magazine, website), else the medium, like "Handwritten card".
-- tags: up to 5 short lowercase tags that are clearly true. Diet (vegetarian, vegan, gluten-free, dairy-free, only when the
+- tags: up to 5 short lowercase tags that are clearly true. Diet labels or badges printed on the page (like GF, DF, V, Q for quick) count. Diet (vegetarian, vegan, gluten-free, dairy-free, only when the
   ingredient list proves it), occasion (holiday, thanksgiving, christmas), method (no-bake, slow cooker, one-pan, make-ahead, grill),
   or a main ingredient (chicken, chocolate, apple). Don't repeat the type or cuisine as a tag, and don't tag
   serving suggestions or optional swaps.
-- notes: tips, variations, storage or substitutions actually written on the recipe, each a short sentence.
+- notes: tips, variations, storage or substitutions actually written on the recipe (boxed tips count), each a short
+  sentence. The story or intro paragraph above a recipe isn't a note, except for a concrete cooking tip inside it.
   Never add your own tips, and never comment on the recipe itself. Usually this is [].
 - is_recipe: false only if the input clearly isn't a recipe."""
 
@@ -297,6 +298,8 @@ def check(r, imgs, texts):
     except Exception as e:
         return False, [f"the check itself failed ({e})"]
     d = filter_check(d, r, texts)
+    if d.get("wrong_amounts"):
+        d["wrong_amounts"] = confirm_amounts(d["wrong_amounts"], r, imgs, texts)
     labels = {"missing_ingredients": "missing ingredient", "invented_ingredients": "ingredient not on the original",
               "wrong_amounts": "wrong amount", "missing_steps": "missing step", "invented_steps": "step not on the original",
               "other_problems": "other"}
@@ -325,6 +328,51 @@ def keywords(t):
 def covered(claim, pool, share=0.6):
     w = keywords(claim)
     return bool(w) and len(w & pool) / len(w) >= share
+
+
+FRACTIONS = {"\u00bd": "1/2", "\u2153": "1/3", "\u2154": "2/3", "\u00bc": "1/4", "\u00be": "3/4", "\u215b": "1/8"}
+
+
+def amount_value(t):
+    """Numbers in an amount, as one comparable value: "3\u00bd" and "3 1/2" both give 3.5."""
+    t = str(t or "")
+    for k, v in FRACTIONS.items():
+        t = re.sub(rf"(\d){k}", rf"\1 {v}", t).replace(k, v)
+    total = 0.0
+    for m in re.finditer(r"(\d+)\s*/\s*(\d+)|(\d+(?:\.\d+)?)", t.split("-")[0].split(" to ")[0]):
+        total += int(m.group(1)) / int(m.group(2)) if m.group(1) else float(m.group(3))
+    return round(total, 3)
+
+
+AMOUNT_SCHEMA = {"type": "object", "properties": {"found": {"type": "boolean"}, "amount_on_original": STR},
+                 "required": ["found", "amount_on_original"]}
+
+
+def confirm_amounts(claims, r, imgs, texts):
+    """The proofreader sometimes misreads amounts itself (3\u00bd read as 3/2). Before an amount counts as
+    wrong, ask one narrow question about just that ingredient and compare with the card."""
+    items = [i for sec in r["ingredients"] for i in sec["items"]]
+    kept = []
+    for c in claims:
+        words = keywords(c.split(":")[0])
+        match = max(items, key=lambda i: len(words & keywords(i["item"])), default=None)
+        if not match or not (words & keywords(match["item"])):
+            kept.append(c)
+            continue
+        q = (f'On the ORIGINAL recipe attached, what amount is listed in the ingredient list for "{match["item"]}"? '
+             "Copy the amount exactly as printed, with its unit (like \"3 1/2 cups\"). If the ingredient list gives no "
+             "amount for it, amount_on_original is \"\". Only look at the ingredient list, not the steps.")
+        if texts:
+            q += "\n\nORIGINAL (text):\n" + "\n\n".join(texts)[:20000]
+        try:
+            a = ask(q, imgs, AMOUNT_SCHEMA)
+        except Exception:
+            kept.append(c)
+            continue
+        if amount_value(a.get("amount_on_original")) == amount_value(match["amount"]):
+            continue  # the card was right
+        kept.append(f"{match['item']}: original {s(a.get('amount_on_original')) or '(no amount)'}, card {match['amount'] or '(no amount)'}")
+    return kept
 
 
 def filter_check(d, r, texts):
@@ -426,6 +474,18 @@ def unit_of(word):
     return UNITS.get(w) or UNITS.get(w.lower()) if w not in ("T", "T.", "t", "t.") else UNITS[w]
 
 
+PREP = re.compile(r"^(?:finely |coarsely |thinly |roughly |very |lightly |well |freshly |cut |at |for |plus |about |to |or |if |optional|"
+                  r"(?:chopped|minced|sliced|diced|peeled|thawed|softened|melted|divided|drained|trimmed|halved|quartered|"
+                  r"beaten|grated|shredded|crushed|rinsed|cubed|julienned|toasted|cooled|packed|sifted|room|cooked|"
+                  r"seeded|cored|zested|juiced|torn|whisked|warmed|chilled|frozen|defrosted|separated)\b)", re.I)
+DESCRIBERS = {"boneless", "skinless", "fresh", "dried", "large", "small", "medium", "unsalted", "salted", "plain",
+              "whole", "low-fat", "low-sodium", "reduced-sodium", "extra-virgin", "ripe", "firm", "soft"}
+
+
+def is_prep(t):
+    return bool(PREP.match(s(t)))
+
+
 def tidy_ingredient(i):
     """Make amount/unit/item/note consistent even when the model lumps them together."""
     if not i["unit"] and i["amount"] and not re.search(r"\d", i["amount"]) and unit_of(i["amount"]):
@@ -447,8 +507,24 @@ def tidy_ingredient(i):
         m = re.match(r"^(.*?[\d\u00bc-\u00be\u2150-\u215e])\s*([A-Za-z]+\.?)$", i["amount"])
         if m and unit_of(m.group(2)) == i["unit"]:
             i["amount"] = m.group(1).strip()
+    # an ingredient name that ended up in the amount ("1 onion" / "chopped fine")
+    m = re.match(r"^([\d\s/.\-\u00bc-\u00be\u2150-\u215e]+?)\s+([A-Za-z][A-Za-z \-]*)$", i["amount"])
+    if m and not unit_of(m.group(2).split()[0]):
+        i["amount"], name = m.group(1).strip(), m.group(2).strip()
+        if is_prep(i["item"]):
+            i["note"] = ", ".join(x for x in (i["item"], i["note"]) if x)
+            i["item"] = name
+        else:
+            i["item"] = f"{name} {i['item']}".strip()
+    # a name that got split at a comma ("boneless" / "skinless chicken breasts, trimmed")
+    if i["note"] and not is_prep(i["note"]) and len(i["item"].split()) == 1 and i["item"].lower() in DESCRIBERS:
+        rest, _, prep = i["note"].partition(", ")
+        i["item"], i["note"] = f"{i['item']}, {rest}", prep
+    # "onion, chopped fine" -> item + note, but only when what follows the comma is prep
     if not i["note"] and ", " in i["item"]:
-        i["item"], i["note"] = (x.strip() for x in i["item"].split(", ", 1))
+        head, tail = i["item"].split(", ", 1)
+        if is_prep(tail):
+            i["item"], i["note"] = head.strip(), tail.strip()
     if i["item"] and not i["item"].isupper():
         i["item"] = i["item"][0].lower() + i["item"][1:]
     return i

@@ -8,15 +8,14 @@
   "author": "",
   "source": "Cookbook page",
   "yield": "Serves 8",
-  "prep_time": "30 min to 1 hr",
-  "cook_time": "about 45 min",
-  "total_time": "about 75 min",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
   "oven": "425°F",
   "tags": [
     "chicken",
     "comfort food",
-    "family meal",
-    "make-ahead"
+    "family meal"
   ],
   "ingredients": [
     {
@@ -41,16 +40,16 @@
           "note": ""
         },
         {
-          "amount": "1 onion",
+          "amount": "1",
           "unit": "",
-          "item": "chopped fine",
-          "note": ""
+          "item": "onion",
+          "note": "chopped fine"
         },
         {
-          "amount": "1 celery rib",
+          "amount": "1",
           "unit": "",
-          "item": "minced",
-          "note": ""
+          "item": "celery rib",
+          "note": "minced"
         },
         {
           "amount": "",
@@ -73,14 +72,14 @@
         {
           "amount": "2",
           "unit": "lb",
-          "item": "boneless",
-          "note": "skinless chicken breasts, trimmed of all visible fat"
+          "item": "boneless, skinless chicken breasts",
+          "note": "trimmed of all visible fat"
         },
         {
-          "amount": "3 carrots",
+          "amount": "3",
           "unit": "",
-          "item": "peeled",
-          "note": "halved lengthwise, and sliced ¼ inch thick"
+          "item": "carrots",
+          "note": "peeled, halved lengthwise, and sliced ¼ inch thick"
         },
         {
           "amount": "1",
@@ -122,8 +121,7 @@
     }
   ],
   "notes": [
-    "To thaw frozen puff pastry, allow it to sit either in the refrigerator for 24 hours or on the counter for 30 minutes to 1 hour.",
-    "Frozen puff pastry makes an easy flaky topping for family-pleasing chicken pot pie."
+    "To thaw frozen puff pastry, allow it to sit either in the refrigerator for 24 hours or on the counter for 30 minutes to 1 hour."
   ],
   "photo": "images/chicken-pot-pie-dish.jpg",
   "images": [
