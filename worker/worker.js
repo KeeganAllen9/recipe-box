@@ -26,10 +26,12 @@ export default {
     if (form.get('website')) return json({ ok: true }); // honeypot, bots fill it in
     if (env.UPLOAD_CODE && form.get('code') !== env.UPLOAD_CODE) return json({ error: 'Wrong upload code' }, 403);
 
-    const files = form.getAll('files').filter(f => f && typeof f === 'object' && f.size > 0);
+    const isFile = f => f && typeof f === 'object' && f.size > 0;
+    const files = form.getAll('files').filter(isFile);
+    const dish = form.getAll('dish').filter(isFile).slice(0, 1);
     if (!files.length) return json({ error: 'No files' }, 400);
-    if (files.length > MAX_FILES) return json({ error: `Up to ${MAX_FILES} files at a time` }, 400);
-    for (const f of files) {
+    if (files.length + dish.length > MAX_FILES) return json({ error: `Up to ${MAX_FILES} files at a time` }, 400);
+    for (const f of [...files, ...dish]) {
       if (f.size > MAX_BYTES) return json({ error: `${f.name} is over 10 MB` }, 400);
       if (!TYPES.test(f.type || '') && !EXTS.test(f.name || '')) return json({ error: `${f.name} isn't a photo, PDF or text file` }, 400);
     }
@@ -44,6 +46,12 @@ export default {
     try {
       for (const [i, f] of files.entries()) {
         const name = `${String(i + 1).padStart(2, '0')}-${safeName(f.name)}`;
+        await put(env, `inbox/${id}/${name}`, await f.arrayBuffer(), `Upload ${id}`);
+        meta.files.push(name);
+      }
+      for (const f of dish) {
+        // "dish-" tells the ingest script this is a photo of the finished food, not a recipe page
+        const name = `dish-${safeName(f.name)}`;
         await put(env, `inbox/${id}/${name}`, await f.arrayBuffer(), `Upload ${id}`);
         meta.files.push(name);
       }

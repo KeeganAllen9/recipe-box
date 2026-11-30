@@ -10,6 +10,12 @@ anything people sent through the site's Add page.
     python tools/ingest.py --yes        accept everything without review
     python tools/ingest.py --no-push    save locally only
     python tools/ingest.py --reindex    just rebuild recipes/index.json
+    python tools/ingest.py --photo apple-crisp C:/path/pie.jpg    give a recipe a dish photo
+    python tools/ingest.py --find-photos    crop dish photos for recipes that don't have one
+
+A photo of the finished dish can go in a recipe's subfolder as dish.jpg. Without one, the
+model looks for a food photo on the recipe itself (magazine pages, printouts) and crops it.
+The untouched source files are moved to originals/, named after the recipe.
 
 Model settings: RECIPE_OLLAMA (default http://ihatewindows:11434), RECIPE_MODEL (default qwen3.5:9b).
 """
@@ -30,6 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DROP = ROOT / "drop"
 RECIPES = ROOT / "recipes"
 IMAGES = ROOT / "images"
+ORIGINALS = ROOT / "originals"
 REPO = "KeeganAllen9/recipe-box"
 GH_USER = "KeeganAllen9"
 OLLAMA = os.environ.get("RECIPE_OLLAMA", "http://ihatewindows:11434").rstrip("/")
@@ -138,41 +145,49 @@ def read_pdf(f):
             import fitz
         doc = fitz.open(f)
         text = "\n".join(p.get_text() for p in doc)
-        if len(text.strip()) > 200:  # a real text PDF, the text is more reliable than a render
-            return [], [text]
-        imgs = []
+        pages = []
         for page in list(doc)[:6]:
             pix = page.get_pixmap(dpi=150)
-            imgs.append(Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB"))
-        return imgs, []
+            pages.append(Image.open(io.BytesIO(pix.tobytes("png"))).convert("RGB"))
+        if len(text.strip()) > 200:  # a real text PDF, the text is more reliable than a render
+            return [], [text], pages
+        return pages, [], pages
     except ImportError:
         pass
     try:
         from pypdf import PdfReader
         text = "\n".join((p.extract_text() or "") for p in PdfReader(f).pages[:6])
         if text.strip():
-            return [], [text]
+            return [], [text], []
     except ImportError:
         pass
     print(f"  Can't read {f.name}: PDFs need  pip install pymupdf")
-    return [], []
+    return [], [], []
 
 
 def load_inputs(files):
-    imgs, texts = [], []
+    """Returns (images for the model, texts, every page image, for finding a dish photo)."""
+    imgs, texts, pages = [], [], []
     for f in files:
         ext = f.suffix.lower()
         if ext in IMG_EXT:
             im = open_image(f)
             if im:
                 imgs.append(im)
+                pages.append(im)
         elif ext in TXT_EXT:
             texts.append(f.read_text("utf-8", errors="replace"))
         elif ext in PDF_EXT:
-            i, t = read_pdf(f)
+            i, t, p = read_pdf(f)
             imgs += i
             texts += t
-    return imgs, texts
+            pages += p
+    return imgs, texts, pages
+
+
+def is_dish(f):
+    """A photo of the finished food, sent alongside the recipe (dish.jpg, or dish-... from the website)."""
+    return f.stem.lower().startswith("dish") and f.suffix.lower() in IMG_EXT
 
 
 def b64jpeg(im):
@@ -187,14 +202,49 @@ def extract(imgs, texts, note):
         prompt += f"\n\nThe person who sent this added: {note}"
     if texts:
         prompt += "\n\nRecipe text:\n" + "\n\n".join(texts)[:20000]
+    return ask(prompt, imgs, SCHEMA)
+
+
+def ask(prompt, imgs, schema):
     msg = {"role": "user", "content": prompt}
     if imgs:
         msg["images"] = [b64jpeg(im) for im in imgs]
-    body = {"model": MODEL, "messages": [msg], "stream": False, "think": False, "format": SCHEMA,
+    body = {"model": MODEL, "messages": [msg], "stream": False, "think": False, "format": schema,
             "options": {"temperature": 0, "num_ctx": 16384}}
     r = requests.post(f"{OLLAMA}/api/chat", json=body, timeout=900)
     r.raise_for_status()
     return json.loads(r.json()["message"]["content"])
+
+
+PHOTO_SCHEMA = {"type": "object", "properties": {"has_photo": {"type": "boolean"},
+                "box": {"type": "array", "items": {"type": "integer"}}}, "required": ["has_photo", "box"]}
+PHOTO_PROMPT = ("Is there a photograph of the finished food or dish in this image? Handwriting, printed text, "
+                "drawings and icons don't count. If there is, give the bounding box of the whole photograph as "
+                "[x1, y1, x2, y2], normalized 0-1000 relative to the image width and height. "
+                "If there isn't, has_photo is false and box is [].")
+
+
+def find_photo(pages):
+    """Crop a photo of the finished dish out of the recipe pages, if there is one."""
+    for im in pages[:4]:
+        try:
+            r = ask(PHOTO_PROMPT, [im], PHOTO_SCHEMA)
+        except Exception as e:
+            print(f"  Couldn't look for a dish photo: {e}")
+            return None
+        b = r.get("box") or []
+        if not r.get("has_photo") or len(b) != 4:
+            continue
+        x1, y1, x2, y2 = (max(0, min(1000, int(v))) for v in b)
+        if x2 - x1 < 150 or y2 - y1 < 100:
+            continue  # too small to be the dish photo
+        if (x2 - x1) * (y2 - y1) > 950000:
+            return im  # the whole image is the food
+        W, H = im.size
+        px, py = 0.04 * (x2 - x1) * W / 1000, 0.04 * (y2 - y1) * H / 1000  # the model's boxes run a little tight
+        return im.crop((int(max(0, x1 * W / 1000 - px)), int(max(0, y1 * H / 1000 - py)),
+                        int(min(W, x2 * W / 1000 + px)), int(min(H, y2 * H / 1000 + py))))
+    return None
 
 
 UNITS = {
@@ -323,11 +373,35 @@ def slugify(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:60].strip("-")
 
 
-def save(r, imgs):
-    base = slugify(r["title"]) or "recipe"
+def new_slug(title):
+    base = slugify(title) or "recipe"
     slug, n = base, 2
     while (RECIPES / f"{slug}.json").exists():
         slug, n = f"{base}-{n}", n + 1
+    return slug
+
+
+def save_photo(slug, photo):
+    name = f"{slug}-dish.jpg"
+    fit(photo, 1400).save(IMAGES / name, "JPEG", quality=84, optimize=True)
+    return f"images/{name}"
+
+
+def keep_originals(slug, sources, dishes):
+    """Move the untouched source files into originals/, named after the recipe."""
+    ORIGINALS.mkdir(exist_ok=True)
+    kept = []
+    named = [(f, "" if len(sources) == 1 else f"-page{k}") for k, f in enumerate(sources, 1)]
+    named += [(f, "-dish" if len(dishes) == 1 else f"-dish{k}") for k, f in enumerate(dishes, 1)]
+    for f, suffix in named:
+        target = ORIGINALS / f"{slug}{suffix}{f.suffix.lower()}"
+        shutil.move(str(f), str(target))
+        kept.append(f"originals/{target.name}")
+    return kept
+
+
+def save(r, imgs, photo, sources, dishes):
+    slug = new_slug(r["title"])
     paths = []
     for k, im in enumerate(imgs, 1):
         name = f"{slug}.jpg" if k == 1 else f"{slug}-{k}.jpg"
@@ -335,7 +409,11 @@ def save(r, imgs):
         paths.append(f"images/{name}")
     keys = ["title", "description", "cuisine", "type", "uploaded_by", "author", "source", "yield", "prep_time",
             "cook_time", "total_time", "oven", "tags", "ingredients", "instructions", "notes"]
-    out = {"id": slug, **{k: r.get(k) for k in keys}, "images": paths, "added": datetime.date.today().isoformat()}
+    out = {"id": slug, **{k: r.get(k) for k in keys},
+           "photo": save_photo(slug, photo) if photo else None,
+           "images": paths,
+           "originals": keep_originals(slug, sources, dishes),
+           "added": datetime.date.today().isoformat()}
     (RECIPES / f"{slug}.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return slug
 
@@ -350,7 +428,7 @@ def build_index():
         words += r.get("tags") or []
         words += [i.get("item", "") for sec in r.get("ingredients") or [] for i in sec.get("items") or []]
         items.append({k: r.get(k) for k in ("id", "title", "description", "cuisine", "type", "uploaded_by",
-                                             "tags", "total_time", "added")} | {"search": " ".join(words).lower()})
+                                             "tags", "total_time", "photo", "added")} | {"search": " ".join(words).lower()})
     items.sort(key=lambda x: (x.get("added") or "", x["title"]), reverse=True)
     (RECIPES / "index.json").write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return len(items)
@@ -413,9 +491,20 @@ def file_away(path, where):
     shutil.move(str(path), str(target))
 
 
+def view(photo):
+    path = Path(tempfile.gettempdir()) / "recipe-box-dish.jpg"
+    fit(photo, 1400).save(path, "JPEG", quality=88)
+    if os.name == "nt":
+        os.startfile(path)
+    else:
+        subprocess.run(["xdg-open", str(path)])
+
+
 def handle(job, args):
     path, files, meta = job
-    imgs, texts = load_inputs(files)
+    dishes = [f for f in files if is_dish(f)] if path.is_dir() else []
+    sources = [f for f in files if f not in dishes]
+    imgs, texts, pages = load_inputs(sources)
     if not imgs and not texts:
         print("  Nothing readable here, leaving it.")
         return None
@@ -423,6 +512,13 @@ def handle(job, args):
     if note:
         print(f"  Sender's note: {note}")
     by = args.by or s(meta.get("uploaded_by"))
+
+    photo = open_image(dishes[0]) if dishes else None
+    where = "sent with it" if photo else ""
+    if not photo and pages:
+        photo = find_photo(pages)
+        where = "cropped from the recipe" if photo else ""
+
     r = None
     while True:
         if r is None:
@@ -438,6 +534,7 @@ def handle(job, args):
                 continue
         r["uploaded_by"] = by or None
         show(r)
+        print(f"  Dish photo: {where}" if photo else "  Dish photo: none (the card gets a plain cover)")
         if args.yes:
             if not r["is_recipe"]:
                 file_away(path, "_skipped")
@@ -446,7 +543,9 @@ def handle(job, args):
                 print("  Still missing ingredients or steps, leaving it in drop/ to review by hand.")
                 return None
             break
-        a = input("  [Enter] keep it  [e]dit  [b]y who  [r]etry  [s]kip > ").strip().lower()
+        keys = "  [Enter] keep it  [e]dit  [b]y who  [r]etry  [s]kip"
+        keys += "  [v]iew photo  [x] no photo" if photo else ""
+        a = input(keys + " > ").strip().lower()
         if a in ("", "a", "y"):
             break
         if a == "s":
@@ -458,10 +557,52 @@ def handle(job, args):
             r = edit(r)
         elif a == "r":
             r = None
-    slug = save(r, imgs)
-    file_away(path, "_done")
-    print(f"  Saved as recipes/{slug}.json")
+        elif a == "v" and photo:
+            view(photo)
+        elif a == "x":
+            photo, where = None, ""
+    slug = save(r, imgs, photo, sources, dishes)
+    if path.is_dir():
+        shutil.rmtree(path, ignore_errors=True)  # only meta.json is left
+    print(f"  Saved as recipes/{slug}.json, originals kept in originals/")
     return r["title"]
+
+
+def set_photo(slug, file):
+    """Give an existing recipe a photo: a file, or 'auto' to look for one in its originals."""
+    p = RECIPES / f"{slug}.json"
+    r = json.loads(p.read_text("utf-8"))
+    if file == "auto":
+        srcs = [ROOT / o for o in r.get("originals") or [] if not is_dish(ROOT / o)]
+        srcs = srcs or [ROOT / i for i in r.get("images") or []]
+        photo = find_photo(load_inputs(srcs)[2])
+        if not photo:
+            print(f"  {slug}: no dish photo found")
+            return False
+    else:
+        src = Path(file)
+        photo = open_image(src)
+        if not photo:
+            return False
+        ORIGINALS.mkdir(exist_ok=True)
+        target = ORIGINALS / f"{slug}-dish{src.suffix.lower()}"
+        shutil.copy2(src, target)
+        r["originals"] = sorted(set((r.get("originals") or []) + [f"originals/{target.name}"]))
+    r["photo"] = save_photo(slug, photo)
+    p.write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"  {slug}: photo saved")
+    return True
+
+
+def publish(msg):
+    try:
+        git("add", "recipes", "images", "originals")
+        git("commit", "-q", "-m", msg)
+        git("push", "-q")
+        return True
+    except subprocess.CalledProcessError as e:
+        print(f"\nSaved locally, but git failed: {e.stderr.strip()}")
+        return False
 
 
 def main():
@@ -471,12 +612,27 @@ def main():
     ap.add_argument("--yes", action="store_true", help="accept without review")
     ap.add_argument("--no-push", action="store_true", help="don't commit or push")
     ap.add_argument("--reindex", action="store_true", help="only rebuild recipes/index.json")
+    ap.add_argument("--photo", nargs=2, metavar=("RECIPE_ID", "FILE"),
+                    help="give a recipe a dish photo; FILE can be 'auto' to crop one from its originals")
+    ap.add_argument("--find-photos", action="store_true", help="look for dish photos for every recipe without one")
     args = ap.parse_args()
     for d in (DROP, RECIPES, IMAGES):
         d.mkdir(exist_ok=True)
 
     if args.reindex:
         print(f"Index rebuilt with {build_index()} recipes.")
+        return
+    if args.photo or args.find_photos:
+        if args.photo:
+            slugs = [(args.photo[0], args.photo[1])]
+        else:
+            slugs = [(p.stem, "auto") for p in sorted(RECIPES.glob("*.json"))
+                     if p.name != "index.json" and not json.loads(p.read_text("utf-8")).get("photo")]
+        done = sum(set_photo(slug, f) for slug, f in slugs)
+        build_index()
+        if done and not args.no_push:
+            publish(f"Add dish photo{'s' if done > 1 else ''}")
+            print("Published.")
         return
     if not args.no_push:
         git("pull", "-q", "--rebase", check=False)
@@ -507,14 +663,9 @@ def main():
     if args.no_push:
         print(f"\nSaved {len(added)} locally ({total} in the box). Not pushed.")
         return
-    try:
-        git("add", "recipes", "images")
-        msg = "Add " + ", ".join(added) if len(added) <= 3 else f"Add {len(added)} recipes"
-        git("commit", "-q", "-m", msg)
-        git("push", "-q")
+    msg = "Add " + ", ".join(added) if len(added) <= 3 else f"Add {len(added)} recipes"
+    if publish(msg):
         print(f"\nPublished {len(added)} recipe{'s' if len(added) > 1 else ''} ({total} in the box). The site updates in a minute or two.")
-    except subprocess.CalledProcessError as e:
-        print(f"\nSaved locally, but git failed: {e.stderr.strip()}")
 
 
 if __name__ == "__main__":

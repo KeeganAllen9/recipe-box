@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -24,6 +24,7 @@
         <span><strong>Choose files</strong> or drop them here<br><small>Several photos of one recipe (like the front and back of a card) can go in together</small></span>
       </label>
       <ul id="picked"></ul>
+      <label>Photo of the finished dish <small>(optional, if you have one)</small><input type="file" name="dish" id="dish" accept="image/*,.heic,.heif"></label>
       <label>Your name <small>(optional)</small><input name="name" maxlength="60" autocomplete="name"></label>
       <label>Anything to know about it? <small>(optional)</small><textarea name="note" rows="3" maxlength="500"></textarea></label>
       <label id="codewrap" hidden>Upload code<input name="code" autocomplete="off"></label>
@@ -33,7 +34,7 @@
     </form>
   </div>
 </main>
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <script>
 (() => {
   const cfg = window.RECIPE_BOX || {};
@@ -50,9 +51,10 @@
   ['dragleave', 'drop'].forEach(e => drop.addEventListener(e, () => drop.classList.remove('over')));
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const fs = [...files.files];
+    const dish = [...document.getElementById('dish').files];
+    const fs = [...files.files, ...dish];
     if (!fs.length) return say('Pick at least one file.', true);
-    if (fs.length > 8) return say('Up to 8 files at a time.', true);
+    if (fs.length > 8) return say('Up to 8 files at a time, counting the dish photo.', true);
     const big = fs.find(f => f.size > MAX);
     if (big) return say(`${big.name} is over 10 MB.`, true);
     send.disabled = true; say('Sending...');

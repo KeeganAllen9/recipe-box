@@ -16,7 +16,14 @@ is on the original. The original photo stays attached.
 Options are `--by NAME`, `--yes` (no review), `--no-push`, `--reindex`. The model lives at
 `RECIPE_OLLAMA` (default `http://ihatewindows:11434`) and is set by `RECIPE_MODEL`.
 
-Done files move to `drop/_done/`, skipped ones to `drop/_skipped/`.
+Each recipe gets a dish photo for its card. A photo of the finished food can go in the
+recipe's subfolder as `dish.jpg` (or the Add page's dish photo box). Without one, the model
+looks for a food photo on the recipe itself, like a magazine page, and crops it out. Later you can
+run `--photo RECIPE_ID FILE` to set one, or `--find-photos` to look again for any recipe without one.
+
+The untouched source files are moved to `originals/`, named after the recipe
+(`apple-crisp.jpg`, or `apple-crisp-page1.jpg`, `-page2`, and `-dish` for a dish photo).
+Skipped ones go to `drop/_skipped/`.
 
 ## Uploads from other people
 

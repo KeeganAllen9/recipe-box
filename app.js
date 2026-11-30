@@ -62,11 +62,17 @@
 
   function card(r) {
     const meta = [r.cuisine, r.type].filter(Boolean).join(DOT);
+    const cover = r.photo
+      ? `<img src="${esc(r.photo)}" alt="" loading="lazy">`
+      : `<span>${esc(r.type || 'Recipe')}</span>`;
     return `<a class="card" href="#/r/${esc(r.id)}">
-      <div class="meta">${esc(meta)}</div>
-      <h3>${esc(r.title)}</h3>
-      <p>${esc(r.description || '')}</p>
-      ${r.uploaded_by ? `<span class="by">from ${esc(r.uploaded_by)}</span>` : ''}
+      <div class="cover${r.photo ? '' : ' blank'}">${cover}</div>
+      <div class="body">
+        <div class="meta">${esc(meta)}</div>
+        <h3>${esc(r.title)}</h3>
+        <p>${esc(r.description || '')}</p>
+        ${r.uploaded_by ? `<span class="by">from ${esc(r.uploaded_by)}</span>` : ''}
+      </div>
     </a>`;
   }
 
@@ -99,7 +105,8 @@
     app.innerHTML = `
       <a class="back" href="#/">&larr; All recipes</a>
       <article class="recipe">
-        <header>
+        <header${r.photo ? ' class="has-photo"' : ''}>
+          ${r.photo ? `<img class="hero" src="${esc(r.photo)}" alt="${esc(r.title)}">` : ''}
           <p class="kicker">${esc([r.cuisine, r.type].filter(Boolean).join(DOT))}</p>
           <h1>${esc(r.title)}</h1>
           ${r.description ? `<p class="desc">${esc(r.description)}</p>` : ''}
