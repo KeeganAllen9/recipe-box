@@ -62,6 +62,7 @@ IMAGE_SERVER = os.environ.get("RECIPE_IMAGES", OLLAMA).rstrip("/")  # the GPU ga
 # how much the AI touch-up may change a photo (0-1). Above ~0.35 it starts changing the food itself.
 AI_STRENGTH = float(os.environ.get("RECIPE_AI_STRENGTH", "0.25"))
 MODEL = os.environ.get("RECIPE_MODEL", "qwen3.5:9b")
+NUM_CTX = int(os.environ.get("RECIPE_NUM_CTX", "32768"))  # match how the 9b is normally loaded, so it never has to reload
 
 IMG_EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".gif", ".bmp", ".tif", ".tiff"}
 TXT_EXT = {".txt", ".md"}
@@ -370,7 +371,7 @@ def ask(prompt, imgs, schema):
     if imgs:
         msg["images"] = [b64jpeg(im) for im in imgs]
     body = {"model": MODEL, "messages": [msg], "stream": False, "think": False, "format": schema,
-            "options": {"temperature": 0, "num_ctx": 16384}}
+            "options": {"temperature": 0, "num_ctx": NUM_CTX}}
     r = requests.post(f"{OLLAMA}/api/chat", json=body, timeout=900)
     r.raise_for_status()
     return json.loads(r.json()["message"]["content"])

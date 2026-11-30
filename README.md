@@ -41,6 +41,18 @@ Dish photos get cleaned up by SDXL-Turbo on the desktop, through the GPU gate in
 untouched crop stays as `images/<id>-dish-raw.jpg` and shows under "See the originals".
 Until the gate is set up, this step is skipped. `RECIPE_AI_STRENGTH` (default 0.25) sets how much it may change\na photo. Around 0.4 it starts changing the food itself.
 
+## Hourly run on the desktop
+
+The desktop (`~/recipe-box`) runs `tools/ingest.py --quiet` at 23 minutes past every hour from cron,
+using its own deploy key to push. Each run pulls the latest code first, then handles anything in the
+website inbox or the desktop's `drop/` folder. Nothing is printed or logged when there's nothing to do;
+otherwise it goes to `~/recipe-box/logs/ingest.log`. Running `Add Recipes.bat` on the laptop still works
+for things dropped there.
+
+Nothing waits for a manual OK. Each recipe is read, then proofread against the original by a separate
+prompt. Problems get one more read with the problems pointed out. Anything that still doesn't pass is held
+in `drop/_review` with notes (`--review` goes through those by hand).
+
 ## Uploads from other people
 
 `add.html` lets anyone send files without logging in. They go through a small Cloudflare Worker
