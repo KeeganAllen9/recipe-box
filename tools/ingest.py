@@ -49,6 +49,8 @@ REPO = "KeeganAllen9/recipe-box"
 GH_USER = "KeeganAllen9"
 OLLAMA = os.environ.get("RECIPE_OLLAMA", "http://ihatewindows:11434").rstrip("/")
 IMAGE_SERVER = os.environ.get("RECIPE_IMAGES", OLLAMA).rstrip("/")  # the GPU gate on the desktop
+# how much the AI touch-up may change a photo (0-1). Above ~0.35 it starts changing the food itself.
+AI_STRENGTH = float(os.environ.get("RECIPE_AI_STRENGTH", "0.25"))
 MODEL = os.environ.get("RECIPE_MODEL", "qwen3.5:9b")
 
 IMG_EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".gif", ".bmp", ".tif", ".tiff"}
@@ -91,7 +93,9 @@ PROMPT = f"""Transcribe this recipe into a standard recipe card as JSON. The inp
 (all pages of the SAME recipe) and/or text.
 
 Rules:
-- Transcribe faithfully. Never invent ingredients, amounts, times or steps. If something isn't shown, use "".
+- Transcribe faithfully. Never invent ingredients, amounts, times, steps or notes. Only write what is actually
+  printed or written on the recipe. If something isn't shown, use "" (or [] for lists). If the steps aren't
+  visible, instructions is [], even though every recipe normally has steps. Don't fill gaps with typical steps.
 - If handwriting is unclear, give your best reading. If a word is unreadable, write [?].
 - title: the recipe's name in Title Case. If none is written, a short plain name for the dish.
 - description: one short plain sentence saying what the dish is. No hype.
@@ -113,11 +117,12 @@ Rules:
 - prep_time, cook_time, total_time: as written, like "20 min" or "1 hr 15 min".
 - author: who the recipe is credited to on the page ("From the kitchen of Aunt May" gives "Aunt May"), else "".
 - source: where it came from if shown (cookbook, magazine, website), else the medium, like "Handwritten card".
-- tags: up to 5 short lowercase tags that are clearly true. Diet (vegetarian, vegan, gluten-free, dairy-free),
-  occasion (holiday, thanksgiving, christmas), method (no-bake, slow cooker, one-pan, make-ahead, grill),
+- tags: up to 5 short lowercase tags that are clearly true. Diet (vegetarian, vegan, gluten-free, dairy-free, only when the
+  ingredient list proves it), occasion (holiday, thanksgiving, christmas), method (no-bake, slow cooker, one-pan, make-ahead, grill),
   or a main ingredient (chicken, chocolate, apple). Don't repeat the type or cuisine as a tag, and don't tag
   serving suggestions or optional swaps.
-- notes: tips, variations, storage or substitutions written on the recipe, each a short sentence. Don't add your own.
+- notes: tips, variations, storage or substitutions actually written on the recipe, each a short sentence.
+  Never add your own tips, and never comment on the recipe itself. Usually this is [].
 - is_recipe: false only if the input clearly isn't a recipe."""
 
 
@@ -292,11 +297,40 @@ def tidy_ingredient(i):
                     i["unit"], i["item"] = unit_of(first), rest
     elif unit_of(i["unit"]):
         i["unit"] = unit_of(i["unit"])
+        m = re.match(r"^(.*?[\d\u00bc-\u00be\u2150-\u215e])\s*([A-Za-z]+\.?)$", i["amount"])
+        if m and unit_of(m.group(2)) == i["unit"]:
+            i["amount"] = m.group(1).strip()
     if not i["note"] and ", " in i["item"]:
         i["item"], i["note"] = (x.strip() for x in i["item"].split(", ", 1))
     if i["item"] and not i["item"].isupper():
         i["item"] = i["item"][0].lower() + i["item"][1:]
     return i
+
+
+DIET_CONFLICTS = {
+    "dairy-free": r"butter|milk|cream|cheese|parmesan|yogurt|ghee|whey",
+    "gluten-free": r"(?<!almond )(?<!rice )(?<!coconut )flour|noodle|pasta|bread|cracker|barley|wheat|couscous|biscuit",
+    "vegetarian": r"pork|beef|chicken|bacon|sausage|ham\b|turkey|lamb|fish|salmon|tuna|shrimp|anchov|gelatin|broth|stock",
+    "vegan": r"butter|milk|cream|cheese|parmesan|yogurt|egg|honey|pork|beef|chicken|bacon|sausage|ham\b|turkey|lamb|fish|shrimp|gelatin",
+}
+
+
+def drop_wrong_diet_tags(r):
+    words = " ".join(i["item"] for sec in r["ingredients"] for i in sec["items"]).lower()
+    r["tags"] = [t for t in r["tags"] if not (t in DIET_CONFLICTS and re.search(DIET_CONFLICTS[t], words))]
+
+
+SHORTHAND = [
+    (r"\bw/o\b", "without"), (r"\bw/\s*", "with "), (r"\btil\b", "until"), (r"(?<![\d/.])\b1\s*min\b(?!ute)", "1 minute"), (r"\b(\d+)\s*min\b(?!ute)", r"\1 minutes"),
+    (r"(?i)\b(bake|roast)\s+(?:at\s+)?(\d{3})\b(?!\s*(?:\u00b0|degrees|F\b))", r"\1 at \2" + "\u00b0F"),
+    (r"(?i)\b(preheat(?:\s+(?:the\s+)?oven)?\s+to)\s+(\d{3})\b(?!\s*(?:\u00b0|degrees|F\b))", r"\1 \2" + "\u00b0F"),
+]
+
+
+def expand(step):
+    for pat, rep_ in SHORTHAND:
+        step = re.sub(pat, rep_, step)
+    return step[0].upper() + step[1:] if step else step
 
 
 def clean(d):
@@ -315,10 +349,11 @@ def clean(d):
             r["ingredients"].append({"section": s(sec.get("section")), "items": items})
     r["instructions"] = []
     for sec in d.get("instructions") or []:
-        steps = [s(t) for t in sec.get("steps") or [] if s(t)]
+        steps = [expand(s(t)) for t in sec.get("steps") or [] if s(t)]
         if steps:
             r["instructions"].append({"section": s(sec.get("section")), "steps": steps})
     r["notes"] = [s(n) for n in d.get("notes") or [] if s(n)]
+    drop_wrong_diet_tags(r)
     r["is_recipe"] = d.get("is_recipe", True) is not False
     return r
 
@@ -556,7 +591,7 @@ def touch_up(slugs, args):
         im = open_image(ROOT / src) if src else None
         if im:
             recs[slug] = (r, im)
-            jobs.append({"image": b64jpeg(im), "prompt": photo_prompt(r)})
+            jobs.append({"image": b64jpeg(im), "prompt": photo_prompt(r), "strength": AI_STRENGTH})
     if not jobs:
         return 0
     print(f"\nTouching up {len(jobs)} dish photo{'s' if len(jobs) > 1 else ''} on the desktop "

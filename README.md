@@ -39,7 +39,7 @@ Skipped ones go to `drop/_skipped/`.
 Dish photos get cleaned up by SDXL-Turbo on the desktop, through the GPU gate in `desktop/`
 (setup in `desktop/SETUP_DESKTOP.md`). All of a run's photos go in one batch at the end. The
 untouched crop stays as `images/<id>-dish-raw.jpg` and shows under "See the originals".
-Until the gate is set up, this step is skipped.
+Until the gate is set up, this step is skipped. `RECIPE_AI_STRENGTH` (default 0.25) sets how much it may change\na photo. Around 0.4 it starts changing the food itself.
 
 ## Uploads from other people
 
