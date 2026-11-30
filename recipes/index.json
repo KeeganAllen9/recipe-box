@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "id": "chicken-pot-pie",
+  "title": "Chicken Pot Pie",
+  "description": "A family-friendly chicken pot pie with a buttery puff pastry crust and tender chicken and vegetables in a velvety sauce.",
+  "cuisine": "American",
+  "type": "Pie",
+  "uploaded_by": "Kim",
+  "tags": [
+   "chicken",
+   "comfort food",
+   "family meal",
+   "make-ahead"
+  ],
+  "total_time": "about 75 min",
+  "photo": "images/chicken-pot-pie-dish.jpg",
+  "added": "2026-11-29",
+  "search": "chicken pot pie a family-friendly chicken pot pie with a buttery puff pastry crust and tender chicken and vegetables in a velvety sauce. american pie kim  chicken comfort food family meal make-ahead sheet puff pastry all-purpose flour canola oil chopped fine minced salt and pepper unsalted chicken broth low-sodium soy sauce boneless peeled 1 percent low-fat milk frozen peas minced fresh parsley lemon juice"
+ }
+]

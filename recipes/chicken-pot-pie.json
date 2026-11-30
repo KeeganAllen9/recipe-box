@@ -1,0 +1,136 @@
+{
+  "id": "chicken-pot-pie",
+  "title": "Chicken Pot Pie",
+  "description": "A family-friendly chicken pot pie with a buttery puff pastry crust and tender chicken and vegetables in a velvety sauce.",
+  "cuisine": "American",
+  "type": "Pie",
+  "uploaded_by": "Kim",
+  "author": "",
+  "source": "Cookbook page",
+  "yield": "Serves 8",
+  "prep_time": "30 min to 1 hr",
+  "cook_time": "about 45 min",
+  "total_time": "about 75 min",
+  "oven": "425°F",
+  "tags": [
+    "chicken",
+    "comfort food",
+    "family meal",
+    "make-ahead"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1 (9½ by 9-inch)",
+          "unit": "",
+          "item": "sheet puff pastry",
+          "note": "thawed"
+        },
+        {
+          "amount": "½",
+          "unit": "cup",
+          "item": "all-purpose flour",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "canola oil",
+          "note": ""
+        },
+        {
+          "amount": "1 onion",
+          "unit": "",
+          "item": "chopped fine",
+          "note": ""
+        },
+        {
+          "amount": "1 celery rib",
+          "unit": "",
+          "item": "minced",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "salt and pepper",
+          "note": ""
+        },
+        {
+          "amount": "3½",
+          "unit": "cup",
+          "item": "unsalted chicken broth",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "low-sodium soy sauce",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "lb",
+          "item": "boneless",
+          "note": "skinless chicken breasts, trimmed of all visible fat"
+        },
+        {
+          "amount": "3 carrots",
+          "unit": "",
+          "item": "peeled",
+          "note": "halved lengthwise, and sliced ¼ inch thick"
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "1 percent low-fat milk",
+          "note": ""
+        },
+        {
+          "amount": "¾",
+          "unit": "cup",
+          "item": "frozen peas",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "minced fresh parsley",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tsp",
+          "item": "lemon juice",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Adjust oven rack to middle position and heat oven to 425 degrees. Roll puff pastry into 13 by 9-inch rectangle on lightly floured counter and transfer to parchment paper–lined rimmed baking sheet. Using tip of paring knife, lightly score pastry in half lengthwise, then into quarters widthwise to create 8 segments, making sure not to cut through pastry completely. Bake pastry until puffed and lightly browned, about 8 minutes; let cool on sheet.",
+        "Toast flour in 12-inch nonstick skillet over medium-high heat, stirring often, until fragrant and lightly golden, about 5 minutes; transfer to medium bowl and let cool.",
+        "Meanwhile, heat oil in Dutch oven over medium heat until shimmering. Add onion, celery, and ½ teaspoon salt and cook until softened and lightly browned, 5 to 7 minutes. Stir in broth and soy sauce, scraping up any browned bits. Add chicken and carrots and bring to simmer. Reduce heat to medium-low, cover, and cook until chicken registers 160 degrees, 10 to 15 minutes. Transfer chicken to carving board, let cool slightly, then shred into bite-size pieces using 2 forks.",
+        "Whisk milk into toasted flour until smooth, then whisk into cooking liquid in Dutch oven. Bring to simmer and cook, whisking constantly, until sauce thickens, about 2 minutes. Off heat, stir in chicken, peas, parsley, and lemon juice. Season with pepper to taste.",
+        "Transfer mixture to 13 by 9-inch baking dish. Place baked pastry on top and cut four 1-inch steam vents along center. Bake until pastry is deep golden and sauce is bubbling around edges, about 15 minutes. Let cool for 10 minutes before serving."
+      ]
+    }
+  ],
+  "notes": [
+    "To thaw frozen puff pastry, allow it to sit either in the refrigerator for 24 hours or on the counter for 30 minutes to 1 hour.",
+    "Frozen puff pastry makes an easy flaky topping for family-pleasing chicken pot pie."
+  ],
+  "photo": "images/chicken-pot-pie-dish.jpg",
+  "images": [
+    "images/chicken-pot-pie.jpg"
+  ],
+  "originals": [
+    "originals/chicken-pot-pie.jpg"
+  ],
+  "added": "2026-11-29"
+}
