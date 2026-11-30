@@ -1,0 +1,134 @@
+(() => {
+  const app = document.getElementById('app');
+  const S = { all: [], q: '', f: { cuisine: '', type: '', uploaded_by: '' }, tag: '' };
+  const DOT = ' \u00b7 ';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const uniq = k => [...new Set(S.all.map(r => r[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  let wakeLock = null;
+
+  async function init() {
+    try {
+      const r = await fetch('recipes/index.json', { cache: 'no-cache' });
+      S.all = r.ok ? await r.json() : [];
+    } catch { S.all = []; }
+    addEventListener('hashchange', route);
+    route();
+  }
+
+  function route() {
+    releaseWake();
+    const m = location.hash.match(/^#\/r\/([\w-]+)/);
+    if (m) showRecipe(m[1]); else showList();
+    scrollTo(0, 0);
+  }
+
+  function showList() {
+    document.title = 'Recipe Box';
+    if (!S.all.length) {
+      app.innerHTML = '<div class="empty"><h1>The box is empty</h1><p>No recipes yet. <a href="add.html">Send one in</a>.</p></div>';
+      return;
+    }
+    const select = (k, label) => `<select data-k="${k}" aria-label="${label}"><option value="">${label}</option>${uniq(k).map(v => `<option value="${esc(v)}"${v === S.f[k] ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+    const tags = [...new Set(S.all.flatMap(r => r.tags || []))].sort();
+    app.innerHTML = `
+      <div class="controls">
+        <input type="search" id="q" placeholder="Search recipes or ingredients" value="${esc(S.q)}">
+        ${select('cuisine', 'All cuisines')}${select('type', 'All types')}${uniq('uploaded_by').length ? select('uploaded_by', 'Added by anyone') : ''}
+      </div>
+      ${tags.length ? `<div class="tags" id="tags">${tags.map(t => `<button class="chip${t === S.tag ? ' on' : ''}" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>` : ''}
+      <p class="count" id="count"></p>
+      <div class="grid" id="grid"></div>`;
+    app.querySelector('#q').addEventListener('input', e => { S.q = e.target.value; renderGrid(); });
+    app.querySelectorAll('select').forEach(s => s.addEventListener('change', () => { S.f[s.dataset.k] = s.value; renderGrid(); }));
+    app.querySelector('#tags')?.addEventListener('click', e => {
+      const b = e.target.closest('.chip');
+      if (!b) return;
+      S.tag = S.tag === b.dataset.t ? '' : b.dataset.t;
+      app.querySelectorAll('#tags .chip').forEach(c => c.classList.toggle('on', c.dataset.t === S.tag));
+      renderGrid();
+    });
+    renderGrid();
+  }
+
+  function renderGrid() {
+    const words = S.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const list = S.all.filter(r =>
+      Object.entries(S.f).every(([k, v]) => !v || r[k] === v) &&
+      (!S.tag || (r.tags || []).includes(S.tag)) &&
+      words.every(w => (r.search || '').includes(w)));
+    app.querySelector('#count').textContent = `${list.length} of ${S.all.length} recipe${S.all.length === 1 ? '' : 's'}`;
+    app.querySelector('#grid').innerHTML = list.map(card).join('') || '<p class="none">Nothing matches that.</p>';
+  }
+
+  function card(r) {
+    const meta = [r.cuisine, r.type].filter(Boolean).join(DOT);
+    return `<a class="card" href="#/r/${esc(r.id)}">
+      <div class="meta">${esc(meta)}</div>
+      <h3>${esc(r.title)}</h3>
+      <p>${esc(r.description || '')}</p>
+      ${r.uploaded_by ? `<span class="by">from ${esc(r.uploaded_by)}</span>` : ''}
+    </a>`;
+  }
+
+  async function showRecipe(id) {
+    app.innerHTML = '<p class="loading">Loading&hellip;</p>';
+    let r;
+    try {
+      const res = await fetch(`recipes/${id}.json`, { cache: 'no-cache' });
+      if (!res.ok) throw new Error();
+      r = await res.json();
+    } catch {
+      app.innerHTML = '<a class="back" href="#/">&larr; All recipes</a><p>Couldn\'t find that recipe.</p>';
+      return;
+    }
+    document.title = `${r.title} - Recipe Box`;
+    const facts = [['Makes', r.yield], ['Prep', r.prep_time], ['Cook', r.cook_time], ['Total', r.total_time], ['Oven', r.oven],
+      ['Recipe by', r.author], ['Source', r.source], ['Added by', r.uploaded_by]].filter(([, v]) => v);
+    const PLURAL = new Set(['cup', 'stick', 'clove', 'can', 'package', 'slice', 'piece', 'pinch', 'dash']);
+    const many = a => a && !/^(1|one|a|an|\d+\/\d+)$/i.test(a.trim());
+    const unit = i => i.unit && PLURAL.has(i.unit) && many(i.amount) ? i.unit + (/(ch|sh)$/.test(i.unit) ? 'es' : 's') : i.unit;
+    const amt = i => [i.amount, unit(i)].filter(Boolean).join(' ');
+    const ing = (r.ingredients || []).map(s => `
+      ${s.section ? `<h3 class="sec">${esc(s.section)}</h3>` : ''}
+      <ul>${s.items.map(i => `<li><label><input type="checkbox"><span>${amt(i) ? `<span class="amt">${esc(amt(i))}</span> ` : ''}${esc(i.item)}${i.note ? `<span class="note">, ${esc(i.note)}</span>` : ''}</span></label></li>`).join('')}</ul>`).join('');
+    const steps = (r.instructions || []).map(s => `
+      ${s.section ? `<h3 class="sec">${esc(s.section)}</h3>` : ''}
+      <ol>${s.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol>`).join('');
+    const notes = (r.notes || []).length ? `<aside class="notes"><h2>Notes</h2><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></aside>` : '';
+    const imgs = (r.images || []).length ? `<details class="original"><summary>See the original ${r.images.length > 1 ? 'pages' : 'photo'}</summary>${r.images.map(src => `<img src="${esc(src)}" alt="Original of ${esc(r.title)}" loading="lazy">`).join('')}</details>` : '';
+    app.innerHTML = `
+      <a class="back" href="#/">&larr; All recipes</a>
+      <article class="recipe">
+        <header>
+          <p class="kicker">${esc([r.cuisine, r.type].filter(Boolean).join(DOT))}</p>
+          <h1>${esc(r.title)}</h1>
+          ${r.description ? `<p class="desc">${esc(r.description)}</p>` : ''}
+          ${(r.tags || []).length ? `<div class="tags">${r.tags.map(t => `<span class="chip static">${esc(t)}</span>`).join('')}</div>` : ''}
+          ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+          <div class="tools"><button class="btn" id="wake">Keep screen on</button><button class="btn" id="print">Print</button></div>
+        </header>
+        <div class="cols">
+          <section class="ing"><h2>Ingredients</h2>${ing}</section>
+          <section class="steps"><h2>Instructions</h2>${steps}</section>
+        </div>
+        ${notes}${imgs}
+      </article>`;
+    app.querySelector('#print').onclick = () => print();
+    const wb = app.querySelector('#wake');
+    const wakeOff = () => { wb.classList.remove('primary'); wb.textContent = 'Keep screen on'; };
+    if (!('wakeLock' in navigator)) wb.remove();
+    else wb.onclick = async () => {
+      if (wakeLock) { releaseWake(); wakeOff(); return; }
+      try {
+        wakeLock = await navigator.wakeLock.request('screen');
+        wb.classList.add('primary'); wb.textContent = 'Screen staying on';
+        wakeLock.addEventListener('release', () => { wakeLock = null; wakeOff(); });
+      } catch { /* not allowed right now */ }
+    };
+    app.querySelector('.steps').addEventListener('click', e => e.target.closest('li')?.classList.toggle('done'));
+  }
+
+  function releaseWake() { if (wakeLock) { wakeLock.release(); wakeLock = null; } }
+
+  init();
+})();

@@ -1,0 +1,12 @@
+name = "recipe-box-upload"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+REPO = "KeeganAllen9/recipe-box"
+BRANCH = "inbox"
+ALLOWED_ORIGIN = "https://keeganallen9.github.io"
+
+# Secrets (set with `npx wrangler secret put NAME`, never put them here):
+#   GITHUB_TOKEN  fine-grained token, only the recipe-box repo, Contents: Read and write
+#   UPLOAD_CODE   optional; if set, the Add page needs this code (also set needsCode: true in config.js)
