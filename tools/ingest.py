@@ -1184,7 +1184,9 @@ def publish(msg):
     try:
         git("add", "recipes", "images", "originals")
         git("commit", "-q", "-m", msg)
-        git("push", "-q")
+        if git("push", "-q", check=False).returncode != 0:  # the other machine pushed meanwhile
+            git("pull", "-q", "--rebase")
+            git("push", "-q")
         return True
     except subprocess.CalledProcessError as e:
         print(f"\nSaved locally, but git failed: {e.stderr.strip()}")
