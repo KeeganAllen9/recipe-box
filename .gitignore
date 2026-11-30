@@ -2,3 +2,5 @@ drop/
 __pycache__/
 worker/node_modules/
 worker/.wrangler/
+.venv/
+logs/
