@@ -1,5 +1,152 @@
 [
  {
+  "id": "watermelon-rind-stir-fry",
+  "title": "Watermelon Rind Stir-Fry",
+  "description": "A stir-fried side dish made with watermelon rind, carrots, and herbs in a savory-sweet sauce.",
+  "cuisine": "American",
+  "type": "Side",
+  "uploaded_by": null,
+  "tags": [
+   "asian-inspired",
+   "side-dish",
+   "summer"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-11-30",
+  "search": "watermelon rind stir-fry a stir-fried side dish made with watermelon rind, carrots, and herbs in a savory-sweet sauce. american side   asian-inspired side-dish summer watermelon rind julienned carrots inch piece of ginger garlic chives honey soy sauce fish sauce sesame oil fresh basil leaves mint leaves cilantro leaves serving crushed red pepper flakes"
+ },
+ {
+  "id": "lemon-poppy-seed-muffins",
+  "title": "Lemon Poppy Seed Muffins",
+  "description": "Moist lemon poppy seed muffins with a simple syrup glaze.",
+  "cuisine": "American",
+  "type": "Muffin",
+  "uploaded_by": null,
+  "tags": [
+   "baking",
+   "breakfast",
+   "lemon",
+   "poppy seed",
+   "sea level"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-11-30",
+  "search": "lemon poppy seed muffins moist lemon poppy seed muffins with a simple syrup glaze. american muffin   baking breakfast lemon poppy seed sea level all purpose flour granulated sugar baking powder baking soda salt poppy seeds unsalted butter vegetable oil large eggs sour cream vanilla extract almond extract lemon zest lemon juice milk fresh lemon juice granulated sugar lemon peel"
+ },
+ {
+  "id": "cinnamon-sugar-biscuit-balls",
+  "title": "Cinnamon Sugar Biscuit Balls",
+  "description": "Baked biscuit balls coated in cinnamon sugar and topped with a vanilla glaze.",
+  "cuisine": "American",
+  "type": "Dessert",
+  "uploaded_by": null,
+  "tags": [
+   "baked",
+   "cinnamon",
+   "sea level",
+   "snack",
+   "sweet"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-11-30",
+  "search": "cinnamon sugar biscuit balls baked biscuit balls coated in cinnamon sugar and topped with a vanilla glaze. american dessert   baked cinnamon sea level snack sweet sugar cinnamon biscuits melted butter powdered sugar milk vanilla"
+ },
+ {
+  "id": "chocolate-peanut-butter-pie",
+  "title": "Chocolate Peanut Butter Pie",
+  "description": "Super Easy No Bake Chocolate Peanut Butter Pie with Oreo Cookie Crust, peanut butter filling, and chocolate ganache.",
+  "cuisine": "American",
+  "type": "Pie",
+  "uploaded_by": null,
+  "tags": [
+   "chocolate",
+   "dessert",
+   "no-bake",
+   "peanut butter",
+   "sea level"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-11-30",
+  "search": "chocolate peanut butter pie super easy no bake chocolate peanut butter pie with oreo cookie crust, peanut butter filling, and chocolate ganache. american pie   chocolate dessert no-bake peanut butter sea level oreos about 3/4 of a full package unsalted butter melted creamy peanut butter 1 stick unsalted butter powdered sugar vanilla extract semi sweet chocolate chips creamy peanut butter heavy whipping cream"
+ },
+ {
+  "id": "chicken-parmesan",
+  "title": "Chicken Parmesan",
+  "description": "A heart-healthy chicken parmesan with pasta sauce and broccoli.",
+  "cuisine": "American",
+  "type": "Main",
+  "uploaded_by": null,
+  "tags": [
+   "broccoli",
+   "chicken",
+   "heart-healthy",
+   "italian-seasoning",
+   "pasta"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-11-30",
+  "search": "chicken parmesan a heart-healthy chicken parmesan with pasta sauce and broccoli. american main  michele magner broccoli chicken heart-healthy italian-seasoning pasta boneless skinless chicken breast spaghetti (i love smart taste ronzoni for the added fiber and protein) pasta sauce (i use ragu 'lite') plain panko breadcrumbs italian seasoning (more if you'd like) egg butter olive oil grated parmesan (i like the stuff in the bag or fresh grated)"
+ },
+ {
+  "id": "butter-chicken",
+  "title": "Butter Chicken",
+  "description": "Creamy and easy to make right at home in one pan with simple ingredients.",
+  "cuisine": "Indian",
+  "type": "Main",
+  "uploaded_by": null,
+  "tags": [
+   "chicken",
+   "dinner",
+   "one-pan"
+  ],
+  "total_time": "45 mins",
+  "photo": "images/butter-chicken-dish.jpg",
+  "added": "2026-11-30",
+  "search": "butter chicken creamy and easy to make right at home in one pan with simple ingredients. indian main  karina chicken dinner one-pan boneless and skinless chicken thighs or breasts cut into bite-sized pieces plain yogurt minced garlic minced ginger garam masala turmeric ground cumin red chili powder salt olive oil ghee large onion garlic ginger ground cumin garam masala ground coriander crushed tomatoes red chili powder salt heavy or thickened cream sugar kasoori methi"
+ },
+ {
+  "id": "brown-butter-snickerdoodle-cookies",
+  "title": "Brown Butter Snickerdoodle Cookies",
+  "description": "These brown butter snickerdoodle cookies are easy to make and are a no chill recipe.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": null,
+  "tags": [
+   "brown butter",
+   "chewy",
+   "crisp edges",
+   "no chill",
+   "sea level",
+   "snickerdoodle"
+  ],
+  "total_time": "44 mins",
+  "photo": null,
+  "added": "2026-11-30",
+  "search": "brown butter snickerdoodle cookies these brown butter snickerdoodle cookies are easy to make and are a no chill recipe. american cookie   brown butter chewy crisp edges no chill sea level snickerdoodle all-purpose flour cream of tartar cornstarch baking soda baking powder salt unsalted butter browned white granulated sugar large eggs room temperature pure vanilla extract white granulated sugar ground cinnamon"
+ },
+ {
+  "id": "beef-with-broccoli",
+  "title": "Beef With Broccoli",
+  "description": "A traditional Chinese stir-fry with beef and broccoli.",
+  "cuisine": "Chinese",
+  "type": "Main",
+  "uploaded_by": null,
+  "tags": [
+   "beef",
+   "broccoli",
+   "stir-fry"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-11-30",
+  "search": "beef with broccoli a traditional chinese stir-fry with beef and broccoli. chinese main   beef broccoli stir-fry rump steak, partially frozen dark soy sauce cornstarch dry sherry sugar fresh broccoli piece ginger oil salt and pepper"
+ },
+ {
   "id": "spicy-stir-fried-chicken-and-shredded-brussels-bowls",
   "title": "Spicy Stir-Fried Chicken and Shredded Brussels Bowls",
   "description": "A low-carb stir-fry with shredded Brussels sprouts, chicken, and vegetables.",

@@ -1,0 +1,100 @@
+{
+  "id": "cinnamon-sugar-biscuit-balls",
+  "title": "Cinnamon Sugar Biscuit Balls",
+  "description": "Baked biscuit balls coated in cinnamon sugar and topped with a vanilla glaze.",
+  "cuisine": "American",
+  "type": "Dessert",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Handwritten card",
+  "source_url": null,
+  "yield": "",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "350°F",
+  "tags": [
+    "baked",
+    "cinnamon",
+    "sea level",
+    "snack",
+    "sweet"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "sugar",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "cinnamon",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "can",
+          "item": "biscuits",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "stick",
+          "item": "melted butter",
+          "note": ""
+        },
+        {
+          "amount": "3",
+          "unit": "cup",
+          "item": "powdered sugar",
+          "note": ""
+        },
+        {
+          "amount": "4",
+          "unit": "tbsp",
+          "item": "milk",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "vanilla",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Mix the sugar and cinnamon.",
+        "Cut biscuits into 1/4.",
+        "Roll into balls.",
+        "Set aside.",
+        "Spray pan with oil.",
+        "Dip biscuits in butter.",
+        "Roll in cinnamon and sugar mixture.",
+        "Lay in pan.",
+        "Bake in oven for 18 minutes @350.",
+        "Mix powder sugar, milk, vanilla.",
+        "Let balls cool for 5 minutes.",
+        "Add glaze and enjoy."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": null,
+  "images": [
+    "images/cinnamon-sugar-biscuit-balls.jpg"
+  ],
+  "originals": [
+    "originals/cinnamon-sugar-biscuit-balls.png"
+  ],
+  "added": "2026-11-30"
+}

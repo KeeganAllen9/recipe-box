@@ -1,0 +1,128 @@
+{
+  "id": "watermelon-rind-stir-fry",
+  "title": "Watermelon Rind Stir-Fry",
+  "description": "A stir-fried side dish made with watermelon rind, carrots, and herbs in a savory-sweet sauce.",
+  "cuisine": "American",
+  "type": "Side",
+  "uploaded_by": null,
+  "author": "",
+  "source": "watermelon.org",
+  "source_url": null,
+  "yield": "",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "",
+  "tags": [
+    "asian-inspired",
+    "side-dish",
+    "summer"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "2",
+          "unit": "cup",
+          "item": "watermelon rind",
+          "note": "julienned (white part only, from about 1/2 of a seedless watermelon)"
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "julienned carrots",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "inch piece of ginger",
+          "note": "minced"
+        },
+        {
+          "amount": "1",
+          "unit": "clove",
+          "item": "garlic",
+          "note": "minced"
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "chives",
+          "note": "cut into 3 inch pieces"
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "honey",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "soy sauce",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "fish sauce",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tsp",
+          "item": "sesame oil",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "fresh basil leaves",
+          "note": "torn"
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "mint leaves",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "cilantro leaves",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "serving crushed red pepper flakes",
+          "note": "(optional)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Heat sesame oil in a wok over high heat. Add the watermelon rind and carrots and stir fry, stirring constantly, for 1-2 minutes. Let sit over high heat for 1 additional minute without stirring.",
+        "Add the chives and stir to combine.",
+        "In a small bowl, whisk together the honey, soy sauce, fish sauce, garlic and ginger.",
+        "Pour the sauce over the watermelon rind and cook, stirring, 30 seconds to 1 minute until fragrant.",
+        "Transfer to a serving dish. Add the basil, cilantro, and mint, tossing to combine.",
+        "Sprinkle with red pepper flakes, if desired, and serve as a side dish."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": null,
+  "images": [
+    "images/watermelon-rind-stir-fry.jpg"
+  ],
+  "originals": [
+    "originals/watermelon-rind-stir-fry.png"
+  ],
+  "added": "2026-11-30"
+}

@@ -1,0 +1,105 @@
+{
+  "id": "chicken-parmesan",
+  "title": "Chicken Parmesan",
+  "description": "A heart-healthy chicken parmesan with pasta sauce and broccoli.",
+  "cuisine": "American",
+  "type": "Main",
+  "uploaded_by": null,
+  "author": "Michele Magner",
+  "source": "Cooking Light, February 8, 2012",
+  "source_url": null,
+  "yield": "",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "",
+  "tags": [
+    "broccoli",
+    "chicken",
+    "heart-healthy",
+    "italian-seasoning",
+    "pasta"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "4",
+          "unit": "",
+          "item": "boneless skinless chicken breast",
+          "note": "thawed and I usually cut each piece in 1/2 to get 8 pieces"
+        },
+        {
+          "amount": "1",
+          "unit": "box",
+          "item": "spaghetti (I love Smart Taste Ronzoni for the added fiber and protein)",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "jar",
+          "item": "pasta sauce (I use Ragu 'lite')",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "plain panko breadcrumbs",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "italian seasoning (more if you'd like)",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "egg",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "butter",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "olive oil",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "grated parmesan (I like the stuff in the bag or fresh grated)",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Melt butter and olive oil in a skillet.",
+        "Cut each chicken breast in half so you have 8 pieces. Mix breadcrumbs and seasoning in a bowl. Scramble egg in a separate bowl. Dredge chicken in egg and cover with breadcrumbs. Place in skillet until browned then flip to brown other side. Sometimes I throw in a little extra butter and olive oil.",
+        "Pour sauce over chicken and cover letting simmer for about 20 minutes or until chicken is cooked through. Sprinkle parmesan and lightly cover so the cheese can melt.",
+        "While chicken is cooking, cook pasta according to package directions.",
+        "Plate the dish and serve with broccoli. Yum!!"
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": null,
+  "images": [
+    "images/chicken-parmesan.jpg"
+  ],
+  "originals": [
+    "originals/chicken-parmesan.pdf"
+  ],
+  "added": "2026-11-30"
+}

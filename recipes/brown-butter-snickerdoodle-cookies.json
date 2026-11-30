@@ -1,0 +1,137 @@
+{
+  "id": "brown-butter-snickerdoodle-cookies",
+  "title": "Brown Butter Snickerdoodle Cookies",
+  "description": "These brown butter snickerdoodle cookies are easy to make and are a no chill recipe.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Handwritten card",
+  "source_url": null,
+  "yield": "16 Large cookies",
+  "prep_time": "10 mins",
+  "cook_time": "14 mins",
+  "total_time": "44 mins",
+  "oven": "350F",
+  "tags": [
+    "brown butter",
+    "chewy",
+    "crisp edges",
+    "no chill",
+    "sea level",
+    "snickerdoodle"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "2 2/3",
+          "unit": "cup",
+          "item": "all-purpose flour",
+          "note": ""
+        },
+        {
+          "amount": "1 1/2",
+          "unit": "tsp",
+          "item": "cream of tartar",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "cornstarch",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "tsp",
+          "item": "baking soda",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "tsp",
+          "item": "baking powder",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "salt",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "unsalted butter browned",
+          "note": ""
+        },
+        {
+          "amount": "1 1/2",
+          "unit": "cup",
+          "item": "white granulated sugar",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "",
+          "item": "large eggs room temperature",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tsp",
+          "item": "pure vanilla extract",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Cinnamon Sugar",
+      "items": [
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "white granulated sugar",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "ground cinnamon",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Preheat oven to 350F and place parchment paper on 2 cookie sheets.",
+        "In a large frying pan over medium heat, melt the butter. Use a rubber spatula to continuously stir until butter turn amber in color and the milk deposits separate on the bottom and turn brown. Take off the heat immediately. Cool for 15 minutes.",
+        "In a medium sized bowl, sift together the flour, baking soda, baking powder, salt, cream of tartar, and cornstarch. Set aside.",
+        "In a large bowl, mix the browned butter and sugar. Add in the vanilla and eggs. Stir until combined. Fold in the dry ingredients.",
+        "In a small bowl, mix the sugar and cinnamon. Use a large cookie scoop (2 oz) and scoop large cookie dough balls. Roll the balls in the cinnamon sugar. Place 6 cookie dough balls per cookie sheet.",
+        "Bake the cookies for 12-14 minutes (one tray at a time). The cookies are done when edges are slightly golden brown. Leave on cookie sheet for 5 minutes before transferring to cookie sheet."
+      ]
+    }
+  ],
+  "notes": [
+    "The butter needs to be room temperature before using. If it is even slightly warm it will lead to the cookies spreading more in the oven and causing the cookie dough consistency to be more soft.",
+    "If the butter is not cooled after 15 minutes, place in the freezer for 10 minutes to rapidly cool it.",
+    "Make sure flour is spooned and leveled or use a kitchen scale. Compacted flour can dry out the cookies and cause them not to spread.",
+    "Add an extra 2 TBSP of flour for high altitude baking.",
+    "Pull out dairy ingredients 2 hours before baking.",
+    "If you don't want to brown the butter, use 1 cup of melted butter. Follow the rest of the instructions."
+  ],
+  "photo": null,
+  "images": [
+    "images/brown-butter-snickerdoodle-cookies.jpg"
+  ],
+  "originals": [
+    "originals/brown-butter-snickerdoodle-cookies.jpeg"
+  ],
+  "added": "2026-11-30"
+}

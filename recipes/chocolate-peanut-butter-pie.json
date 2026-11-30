@@ -1,0 +1,130 @@
+{
+  "id": "chocolate-peanut-butter-pie",
+  "title": "Chocolate Peanut Butter Pie",
+  "description": "Super Easy No Bake Chocolate Peanut Butter Pie with Oreo Cookie Crust, peanut butter filling, and chocolate ganache.",
+  "cuisine": "American",
+  "type": "Pie",
+  "uploaded_by": null,
+  "author": "",
+  "source": "https://chefsavvy.com/chocolate-peanut-butter-pie/",
+  "source_url": null,
+  "yield": "1 PIE",
+  "prep_time": "20 MINUTES",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "",
+  "tags": [
+    "chocolate",
+    "dessert",
+    "no-bake",
+    "peanut butter",
+    "sea level"
+  ],
+  "ingredients": [
+    {
+      "section": "Oreo Crust",
+      "items": [
+        {
+          "amount": "20",
+          "unit": "",
+          "item": "oreos about 3/4 of a full package",
+          "note": ""
+        },
+        {
+          "amount": "5",
+          "unit": "tbsp",
+          "item": "unsalted butter melted",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Peanut Butter Filling",
+      "items": [
+        {
+          "amount": "1 1/2",
+          "unit": "cup",
+          "item": "creamy peanut butter",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "1 stick unsalted butter",
+          "note": "softened"
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "powdered sugar",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "tsp",
+          "item": "vanilla extract",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Chocolate Ganache",
+      "items": [
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "semi sweet chocolate chips",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "creamy peanut butter",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "heavy whipping cream",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "Oreo Crust",
+      "steps": [
+        "Add Oreos to a food processor and pulse until you have fine crumbs.",
+        "Add the melted butter to the food processor and pulse a couple more times to combine. (If your food processor is not big enough you can do this in two batches or mix in a small bowl)",
+        "Press into a 9 inch pie pan and place crust in the freezer for 10 minutes to set."
+      ]
+    },
+    {
+      "section": "Peanut Butter Filling",
+      "steps": [
+        "In a stand mixer fitted with the paddle attachment cream butter and peanut butter until smooth.",
+        "Add in powdered sugar and vanilla and beat on low speed until incorporated.",
+        "Spoon the peanut butter mixture into the crust. Place in the refrigerator while you are working on your ganache."
+      ]
+    },
+    {
+      "section": "Chocolate Ganache",
+      "steps": [
+        "Add chocolate chips, peanut butter and heavy cream to a microwave safe bowl. Heat in 15 second intervals until fully melted.",
+        "Allow the ganache to cool for about 2-3 minutes. Pour and spread ontop of the peanut butter layer.",
+        "Place back in the refrigerator for at least 1 hours to set."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": null,
+  "images": [
+    "images/chocolate-peanut-butter-pie.jpg",
+    "images/chocolate-peanut-butter-pie-2.jpg"
+  ],
+  "originals": [
+    "originals/chocolate-peanut-butter-pie.pdf"
+  ],
+  "added": "2026-11-30"
+}
