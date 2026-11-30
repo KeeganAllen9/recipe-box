@@ -624,7 +624,7 @@ def own_reading(i, text):
 
 def names_next(w, after):
     """The item's word comes right after an amount: within its first three words, before the next number."""
-    after = re.split(r"\d", after, 1)[0]
+    after = re.split(r"\d", after, maxsplit=1)[0]
     words = re.findall(r"[A-Za-z][A-Za-z\-]*", after)[:3]
     return any(word_in(w, x) for x in words) or (len(w) >= 6 and w in despace(after))
 
@@ -1659,6 +1659,7 @@ def handle(job, args):
             print("  " + notes.read_text("utf-8").split("\n\nDraft:")[0].replace("\n", "\n  "))
             notes.unlink()
     by = args.by or s(meta.get("uploaded_by"))
+    tag_spec = ", ".join(x for x in (tag_spec, ", ".join(s(t) for t in meta.get("tags") or [] if s(t))) if x)  # meta.json can carry tags
 
     link = s(meta.get("link"))
     photo = open_image(dishes[0]) if dishes else None
@@ -1684,9 +1685,9 @@ def handle(job, args):
         r["source_url"] = link or None
         if link and (not r["source"] or r["source"].lower() in ("handwritten card", "web page", "website")):
             r["source"] = urlparse(link).netloc.replace("www.", "")
-        if args.tags and not r.get("_tagged"):
-            r["tags"] = change_tags(r["tags"], args.tags if args.tags.lstrip()[:1] in "+-" else
-                                    ", ".join("+" + t.strip() for t in args.tags.split(",") if t.strip()))
+        if tag_spec and not r.get("_tagged"):
+            r["tags"] = change_tags(r["tags"], tag_spec if tag_spec.lstrip()[:1] in "+-" else
+                                    ", ".join("+" + t.strip() for t in tag_spec.split(",") if t.strip()))
             r["_tagged"] = True
         show(r)
         print(f"  Dish photo: {where}" if photo else "  Dish photo: none (the card gets a plain cover)")
@@ -1699,9 +1700,9 @@ def handle(job, args):
             r["uploaded_by"], r["source_url"] = by or None, link or None
             if link and (not r["source"] or r["source"].lower() in ("handwritten card", "web page", "website")):
                 r["source"] = urlparse(link).netloc.replace("www.", "")
-            if args.tags:
-                r["tags"] = change_tags(r["tags"], args.tags if args.tags.lstrip()[:1] in "+-" else
-                                        ", ".join("+" + t.strip() for t in args.tags.split(",") if t.strip()))
+            if tag_spec:
+                r["tags"] = change_tags(r["tags"], tag_spec if tag_spec.lstrip()[:1] in "+-" else
+                                        ", ".join("+" + t.strip() for t in tag_spec.split(",") if t.strip()))
             if not ok:
                 hold(path, r, problems)
                 return None
