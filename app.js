@@ -101,7 +101,8 @@
       ${s.section ? `<h3 class="sec">${esc(s.section)}</h3>` : ''}
       <ol>${s.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol>`).join('');
     const notes = (r.notes || []).length ? `<aside class="notes"><h2>Notes</h2><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></aside>` : '';
-    const imgs = (r.images || []).length ? `<details class="original"><summary>See the original ${r.images.length > 1 ? 'pages' : 'photo'}</summary>${r.images.map(src => `<img src="${esc(src)}" alt="Original of ${esc(r.title)}" loading="lazy">`).join('')}</details>` : '';
+    const orig = [r.photo_raw, ...(r.images || [])].filter(Boolean);
+    const imgs = orig.length ? `<details class="original"><summary>See the original${orig.length > 1 ? 's' : ''}</summary>${orig.map(src => `<img src="${esc(src)}" alt="Original of ${esc(r.title)}" loading="lazy">`).join('')}</details>` : '';
     app.innerHTML = `
       <a class="back" href="#/">&larr; All recipes</a>
       <article class="recipe">

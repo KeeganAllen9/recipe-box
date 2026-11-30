@@ -12,6 +12,14 @@ anything people sent through the site's Add page.
     python tools/ingest.py --reindex    just rebuild recipes/index.json
     python tools/ingest.py --photo apple-crisp C:/path/pie.jpg    give a recipe a dish photo
     python tools/ingest.py --find-photos    crop dish photos for recipes that don't have one
+    python tools/ingest.py -y               same as --yes
+    python tools/ingest.py --tags "holiday, family"   add tags to every new recipe this run
+    python tools/ingest.py --list           list recipe ids
+    python tools/ingest.py --edit apple-crisp       edit a published recipe and publish the change
+    python tools/ingest.py --touch-up [IDS]  AI touch-up for photos that haven't had it
+    python tools/ingest.py --no-ai          skip the AI photo touch-up this run
+
+At review, t changes tags. Type a new list ("pie, holiday") or changes ("+holiday -easy").
 
 A photo of the finished dish can go in a recipe's subfolder as dish.jpg. Without one, the
 model looks for a food photo on the recipe itself (magazine pages, printouts) and crops it.
@@ -40,6 +48,7 @@ ORIGINALS = ROOT / "originals"
 REPO = "KeeganAllen9/recipe-box"
 GH_USER = "KeeganAllen9"
 OLLAMA = os.environ.get("RECIPE_OLLAMA", "http://ihatewindows:11434").rstrip("/")
+IMAGE_SERVER = os.environ.get("RECIPE_IMAGES", OLLAMA).rstrip("/")  # the GPU gate on the desktop
 MODEL = os.environ.get("RECIPE_MODEL", "qwen3.5:9b")
 
 IMG_EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".gif", ".bmp", ".tif", ".tiff"}
@@ -407,8 +416,7 @@ def save(r, imgs, photo, sources, dishes):
         name = f"{slug}.jpg" if k == 1 else f"{slug}-{k}.jpg"
         fit(im, 1800).save(IMAGES / name, "JPEG", quality=82, optimize=True)
         paths.append(f"images/{name}")
-    keys = ["title", "description", "cuisine", "type", "uploaded_by", "author", "source", "yield", "prep_time",
-            "cook_time", "total_time", "oven", "tags", "ingredients", "instructions", "notes"]
+    keys = EDITABLE
     out = {"id": slug, **{k: r.get(k) for k in keys},
            "photo": save_photo(slug, photo) if photo else None,
            "images": paths,
@@ -491,9 +499,138 @@ def file_away(path, where):
     shutil.move(str(path), str(target))
 
 
-def view(photo):
+def change_tags(tags, text):
+    """'a, b' replaces the tags; '+a -b' adds and removes."""
+    tags = list(tags)
+    parts = [t.strip() for t in re.split(r"[,\n]|\s+(?=[+-])", text) if t.strip()]
+    if parts and all(p[0] in "+-" for p in parts):
+        for p in parts:
+            t = p[1:].strip().lower()
+            if p[0] == "+" and t and t not in tags:
+                tags.append(t)
+            elif p[0] == "-" and t in tags:
+                tags.remove(t)
+    else:
+        tags = [p.lower() for p in parts]
+    return sorted(dict.fromkeys(tags))
+
+
+def ask_tags(r):
+    print(f"  Tags now: {', '.join(r['tags']) or '(none)'}")
+    text = input("  New tags, comma separated (or +add -remove, blank keeps them): ").strip()
+    if text:
+        r["tags"] = change_tags(r["tags"], text)
+
+
+def photo_prompt(r):
+    desc = (r.get("description") or "").rstrip(".")
+    return (f"professional food photograph of {r['title']}" + (f", {desc}" if desc else "")
+            + ", appetizing, natural window light, sharp focus, high detail")
+
+
+def compare(a, b):
+    """Show two photos side by side (original left, AI right)."""
+    h = 600
+    a, b = (im.resize((max(1, im.width * h // im.height), h)) for im in (a, b))
+    sheet = Image.new("RGB", (a.width + b.width + 20, h), (255, 255, 255))
+    sheet.paste(a, (0, 0))
+    sheet.paste(b, (a.width + 20, 0))
+    view(sheet, size=2000)
+
+
+def touch_up(slugs, args):
+    """Send dish photos to the desktop's image model in one batch. Keeps the untouched crop as
+    images/<id>-dish-raw.jpg and makes the AI version the card photo. Returns how many changed."""
+    slugs = [x for x in slugs if x]
+    if args.no_ai or not slugs:
+        return 0
+    try:
+        requests.get(f"{IMAGE_SERVER}/gate/status", timeout=5).raise_for_status()
+    except Exception:
+        print("\nAI photo touch-up isn't set up on the desktop yet, keeping the photos as they are.")
+        return 0
+    recs, jobs = {}, []
+    for slug in slugs:
+        r = json.loads((RECIPES / f"{slug}.json").read_text("utf-8"))
+        src = r.get("photo_raw") or r.get("photo")
+        im = open_image(ROOT / src) if src else None
+        if im:
+            recs[slug] = (r, im)
+            jobs.append({"image": b64jpeg(im), "prompt": photo_prompt(r)})
+    if not jobs:
+        return 0
+    print(f"\nTouching up {len(jobs)} dish photo{'s' if len(jobs) > 1 else ''} on the desktop "
+          f"(the 9b steps aside meanwhile, anything asking it waits)...")
+    try:
+        res = requests.post(f"{IMAGE_SERVER}/image/render", json={"images": jobs}, timeout=3600)
+        res.raise_for_status()
+        res = res.json()["images"]
+    except Exception as e:
+        print(f"  Touch-up failed ({e}), keeping the photos as they are.")
+        return 0
+    changed = 0
+    for (slug, (r, raw)), out in zip(recs.items(), res):
+        if "image" not in out:
+            print(f"  {r['title']}: {out.get('error')}")
+            continue
+        ai = Image.open(io.BytesIO(base64.b64decode(out["image"]))).convert("RGB")
+        if not args.yes:
+            compare(raw, ai)
+            if input(f"  {r['title']} (original left, AI right): [Enter] use the AI one  [o]riginal > ").strip().lower() == "o":
+                continue
+        raw_rel = f"images/{slug}-dish-raw.jpg"
+        if not r.get("photo_raw"):
+            fit(raw, 1400).save(ROOT / raw_rel, "JPEG", quality=84, optimize=True)
+        fit(ai, 1400).save(IMAGES / f"{slug}-dish.jpg", "JPEG", quality=86, optimize=True)
+        r["photo"], r["photo_raw"] = f"images/{slug}-dish.jpg", raw_rel
+        (RECIPES / f"{slug}.json").write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        changed += 1
+    print(f"  {changed} photo{'s' if changed != 1 else ''} updated.")
+    return changed
+
+
+EDITABLE = ["title", "description", "cuisine", "type", "uploaded_by", "author", "source", "yield", "prep_time",
+            "cook_time", "total_time", "oven", "tags", "ingredients", "instructions", "notes"]
+
+
+def edit_existing(slug):
+    """Open a published recipe in the editor, then save it back. Its id (and URL) stays the same."""
+    p = RECIPES / f"{slug}.json"
+    if not p.exists():
+        print(f"No recipe called {slug}. Run with --list to see them.")
+        return False
+    r = json.loads(p.read_text("utf-8"))
+    part = {k: r.get(k) for k in EDITABLE}
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as t:
+        json.dump(part, t, indent=2, ensure_ascii=False)
+        path = t.name
+    editor = os.environ.get("EDITOR") or ("notepad.exe" if os.name == "nt" else "nano")
+    print(f"Opened {slug} in {editor}. Save and close it to continue.")
+    subprocess.run([editor, path])
+    try:
+        new = json.loads(Path(path).read_text("utf-8"))
+    except Exception as e:
+        print(f"That edit didn't parse ({e}), nothing changed.")
+        return False
+    finally:
+        os.unlink(path)
+    if new == part:
+        print("No changes.")
+        return False
+    by = s(new.get("uploaded_by")) or None
+    new = clean(new)
+    new.pop("is_recipe", None)
+    new["uploaded_by"] = by
+    for k in EDITABLE:
+        r[k] = new.get(k)
+    p.write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    show(r | {"is_recipe": True})
+    return True
+
+
+def view(photo, size=1400):
     path = Path(tempfile.gettempdir()) / "recipe-box-dish.jpg"
-    fit(photo, 1400).save(path, "JPEG", quality=88)
+    fit(photo, size).save(path, "JPEG", quality=88)
     if os.name == "nt":
         os.startfile(path)
     else:
@@ -533,6 +670,10 @@ def handle(job, args):
                     return None
                 continue
         r["uploaded_by"] = by or None
+        if args.tags and not r.get("_tagged"):
+            r["tags"] = change_tags(r["tags"], args.tags if args.tags.lstrip()[:1] in "+-" else
+                                    ", ".join("+" + t.strip() for t in args.tags.split(",") if t.strip()))
+            r["_tagged"] = True
         show(r)
         print(f"  Dish photo: {where}" if photo else "  Dish photo: none (the card gets a plain cover)")
         if args.yes:
@@ -543,7 +684,7 @@ def handle(job, args):
                 print("  Still missing ingredients or steps, leaving it in drop/ to review by hand.")
                 return None
             break
-        keys = "  [Enter] keep it  [e]dit  [b]y who  [r]etry  [s]kip"
+        keys = "  [Enter] keep it  [t]ags  [e]dit  [b]y who  [r]etry  [s]kip"
         keys += "  [v]iew photo  [x] no photo" if photo else ""
         a = input(keys + " > ").strip().lower()
         if a in ("", "a", "y"):
@@ -553,6 +694,8 @@ def handle(job, args):
             return None
         if a == "b":
             by = input("  Added by (blank for none): ").strip()
+        elif a == "t":
+            ask_tags(r)
         elif a == "e":
             r = edit(r)
         elif a == "r":
@@ -565,7 +708,7 @@ def handle(job, args):
     if path.is_dir():
         shutil.rmtree(path, ignore_errors=True)  # only meta.json is left
     print(f"  Saved as recipes/{slug}.json, originals kept in originals/")
-    return r["title"]
+    return r["title"], (slug if photo else None)
 
 
 def set_photo(slug, file):
@@ -589,6 +732,9 @@ def set_photo(slug, file):
         shutil.copy2(src, target)
         r["originals"] = sorted(set((r.get("originals") or []) + [f"originals/{target.name}"]))
     r["photo"] = save_photo(slug, photo)
+    old_raw = r.pop("photo_raw", None)
+    if old_raw and (ROOT / old_raw).exists():
+        (ROOT / old_raw).unlink()
     p.write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"  {slug}: photo saved")
     return True
@@ -609,7 +755,13 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Add recipes to Recipe Box.")
     ap.add_argument("--by", help='"added by" name for local files')
-    ap.add_argument("--yes", action="store_true", help="accept without review")
+    ap.add_argument("-y", "--yes", action="store_true", help="skip the review, keep everything (and AI photos)")
+    ap.add_argument("--tags", help='tags for every new recipe this run, e.g. "holiday, family" (or "+x -y")')
+    ap.add_argument("--no-ai", action="store_true", help="don't send dish photos to the AI touch-up")
+    ap.add_argument("--edit", metavar="RECIPE_ID", help="edit a published recipe, then publish the change")
+    ap.add_argument("--list", action="store_true", help="list recipe ids")
+    ap.add_argument("--touch-up", nargs="*", metavar="RECIPE_ID",
+                    help="run the AI touch-up on these recipes (no ids: every photo that hasn't had it)")
     ap.add_argument("--no-push", action="store_true", help="don't commit or push")
     ap.add_argument("--reindex", action="store_true", help="only rebuild recipes/index.json")
     ap.add_argument("--photo", nargs=2, metavar=("RECIPE_ID", "FILE"),
@@ -622,13 +774,50 @@ def main():
     if args.reindex:
         print(f"Index rebuilt with {build_index()} recipes.")
         return
+    if args.list:
+        for p in sorted(RECIPES.glob("*.json")):
+            if p.name != "index.json":
+                r = json.loads(p.read_text("utf-8"))
+                print(f"{p.stem:42} {r.get('title')}  [{', '.join(r.get('tags') or [])}]")
+        return
+    if args.edit or args.touch_up is not None:
+        if not args.no_push:
+            git("pull", "-q", "--rebase", check=False)
+        if args.edit:
+            changed = edit_existing(args.edit)
+            if changed and not args.yes:
+                while (a := input("  [Enter] publish it  [t]ags  [e]dit again  [q]uit without publishing > ").strip().lower()) in ("t", "e"):
+                    if a == "t":
+                        p = RECIPES / f"{args.edit}.json"
+                        r = json.loads(p.read_text("utf-8"))
+                        ask_tags(r)
+                        p.write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                        print(f"  Tags: {', '.join(r['tags'])}")
+                    else:
+                        edit_existing(args.edit)
+                if a == "q":
+                    git("checkout", "--", f"recipes/{args.edit}.json", check=False)
+                    print("Left it as it was.")
+                    return
+            msg = f"Edit {args.edit}"
+        else:
+            slugs = args.touch_up or [p.stem for p in sorted(RECIPES.glob("*.json")) if p.name != "index.json"
+                                      and (lambda r: r.get("photo") and not r.get("photo_raw"))(json.loads(p.read_text("utf-8")))]
+            changed = touch_up(slugs, args)
+            msg = "Touch up dish photos"
+        build_index()
+        if changed and not args.no_push and publish(msg):
+            print("Published. The site updates in a minute or two.")
+        return
     if args.photo or args.find_photos:
         if args.photo:
             slugs = [(args.photo[0], args.photo[1])]
         else:
             slugs = [(p.stem, "auto") for p in sorted(RECIPES.glob("*.json"))
                      if p.name != "index.json" and not json.loads(p.read_text("utf-8")).get("photo")]
-        done = sum(set_photo(slug, f) for slug, f in slugs)
+        got = [slug for slug, f in slugs if set_photo(slug, f)]
+        done = len(got)
+        touch_up(got, args)
         build_index()
         if done and not args.no_push:
             publish(f"Add dish photo{'s' if done > 1 else ''}")
@@ -649,12 +838,14 @@ def main():
         print(f"Can't reach Ollama at {OLLAMA}. Is the desktop on and Tailscale connected?")
         sys.exit(1)
 
-    added = []
+    added, photos = [], []
     for k, job in enumerate(jobs, 1):
         print(f"\n[{k}/{len(jobs)}] {job[0].name}: reading with {MODEL}...")
-        title = handle(job, args)
-        if title:
-            added.append(title)
+        got = handle(job, args)
+        if got:
+            added.append(got[0])
+            photos.append(got[1])
+    touch_up(photos, args)  # all at once at the end, so the 9b only steps aside once
 
     total = build_index()
     if not added:

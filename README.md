@@ -13,7 +13,16 @@ is on the original. The original photo stays attached.
    Keys at the prompt are Enter to keep, e to edit the JSON in Notepad, b to set who added it,
    r to re-read, s to skip.
 
-Options are `--by NAME`, `--yes` (no review), `--no-push`, `--reindex`. The model lives at
+Keys at review also include t to change tags (a new list like `pie, holiday`, or changes like
+`+holiday -easy`).
+
+Options
+- `-y` / `--yes` skips review and keeps everything
+- `--tags "holiday, family"` adds tags to every new recipe in the run
+- `--by NAME` sets who added local files
+- `--list` lists recipe ids, and `--edit ID` opens a published recipe in Notepad and publishes the change
+- `--no-ai` skips the photo touch-up, `--touch-up [IDS]` runs it on existing recipes
+- `--no-push`, `--reindex` The model lives at
 `RECIPE_OLLAMA` (default `http://ihatewindows:11434`) and is set by `RECIPE_MODEL`.
 
 Each recipe gets a dish photo for its card. A photo of the finished food can go in the
@@ -24,6 +33,13 @@ run `--photo RECIPE_ID FILE` to set one, or `--find-photos` to look again for an
 The untouched source files are moved to `originals/`, named after the recipe
 (`apple-crisp.jpg`, or `apple-crisp-page1.jpg`, `-page2`, and `-dish` for a dish photo).
 Skipped ones go to `drop/_skipped/`.
+
+## AI photo touch-up
+
+Dish photos get cleaned up by SDXL-Turbo on the desktop, through the GPU gate in `desktop/`
+(setup in `desktop/SETUP_DESKTOP.md`). All of a run's photos go in one batch at the end. The
+untouched crop stays as `images/<id>-dish-raw.jpg` and shows under "See the originals".
+Until the gate is set up, this step is skipped.
 
 ## Uploads from other people
 
