@@ -82,7 +82,9 @@ Rules:
 - cuisine: one of {", ".join(CUISINES)}, or another single cuisine name if clearly none fit.
   Use American for everyday US home cooking and baking unless something says otherwise.
 - type: the closest one of {", ".join(TYPES)}.
-- ingredients: use sections only if the recipe does (like "Crust" and "Filling"), otherwise one section with section "".
+- ingredients: every line that lists a food with an amount is an ingredient, even when there's no "Ingredients"
+  heading. ingredients must never be empty if the recipe lists any food.
+  Use sections only if the recipe does (like "Crust" and "Filling"), otherwise one section with section "".
   amount: as written, with numerals and simple fractions ("1 1/2", "2-3").
   unit: one of cup, tbsp, tsp, oz, lb, g, kg, ml, l, qt, pt, pinch, dash, clove, can, package, stick, slice, piece,
   or "" when the item is just counted ("2 eggs" is amount "2", unit "", item "eggs").
