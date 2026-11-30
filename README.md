@@ -49,9 +49,19 @@ website inbox or the desktop's `drop/` folder. Nothing is printed or logged when
 otherwise it goes to `~/recipe-box/logs/ingest.log`. Running `Add Recipes.bat` on the laptop still works
 for things dropped there.
 
-Nothing waits for a manual OK. Each recipe is read, then proofread against the original by a separate
-prompt. Problems get one more read with the problems pointed out. Anything that still doesn't pass is held
-in `drop/_review` with notes (`--review` goes through those by hand).
+Nothing waits for a manual OK, and nothing is published unless it's been backed up independently:
+
+1. The model reads the recipe into a card.
+2. A separate proofreading prompt compares the card with the original.
+3. An OCR engine (RapidOCR, not the language model) reads the original on its own. Every ingredient amount
+   and unit, oven temperature, time and number in the steps has to match what OCR reads; lines OCR misreads get
+   re-read enlarged. Times only stay if the recipe labels them, diet tags only if it states them, notes only if
+   they're on the page, and every tip or note box on the page has to be on the card.
+4. If anything fails, it's read once more with the problems pointed out and checked again. Anything that still
+   can't be verified is held in `drop/_review` with notes (`--review` goes through those by hand).
+
+On a benchmark of 20 recipes (handwriting, magazine pages, websites, text, two real photos) this published
+nothing wrong; about 1 in 5 correct recipes get held, mostly handwriting OCR can't read.
 
 ## Uploads from other people
 

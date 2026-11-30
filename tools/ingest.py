@@ -41,7 +41,7 @@ from urllib.parse import urljoin, urlparse
 from pathlib import Path
 
 import requests
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 
 try:
     import pillow_heif
@@ -327,7 +327,7 @@ def keywords(t):
 
 def covered(claim, pool, share=0.6):
     w = keywords(claim)
-    return bool(w) and len(w & pool) / len(w) >= share
+    return not w or len(w & pool) / len(w) >= share  # a claim with no real words in it ("cloves") isn't evidence of anything
 
 
 FRACTIONS = {"\u00bd": "1/2", "\u2153": "1/3", "\u2154": "2/3", "\u00bc": "1/4", "\u00be": "3/4", "\u215b": "1/8"}
@@ -381,6 +381,7 @@ def filter_check(d, r, texts):
     ing = set().union(*[keywords(f"{i['item']} {i['note']}") for sec in r["ingredients"] for i in sec["items"]] or [set()])
     steps = set().union(*[keywords(x) for sec in r["instructions"] for x in sec["steps"]] + [keywords(n) for n in r["notes"]] or [set()])
     orig = keywords(" ".join(texts)) if texts else None
+    d = {k: ([c for c in v if keywords(c)] if isinstance(v, list) else v) for k, v in d.items()}
     out = dict(d)
     out["missing_ingredients"] = [c for c in d.get("missing_ingredients") or [] if not covered(c, ing)]
     out["invented_ingredients"] = [c for c in d.get("invented_ingredients") or []
@@ -391,12 +392,510 @@ def filter_check(d, r, texts):
                              if covered(c, steps, 0.5) and not (orig and covered(c, orig, 0.7))]
     wrong = []
     for c in d.get("wrong_amounts") or []:
+        if not covered(c, ing, 0.3) or not keywords(c) & ing:
+            continue  # about a time or the yield, not an ingredient
         nums = re.findall(r"\d+(?:[./]\d+)?", c)
         half = len(nums) // 2
         if not (nums and len(nums) % 2 == 0 and nums[:half] == nums[half:]):  # same numbers, only the units' spelling differs
             wrong.append(c)
     out["wrong_amounts"] = wrong
     return out
+
+
+# ---------------------------------------------------------------- independent second reader (OCR)
+_OCR = None
+
+
+def ocr_lines(im):
+    """Lines of text with their positions, from RapidOCR (a separate OCR engine, not the language model)."""
+    global _OCR
+    try:
+        import numpy as np
+        from rapidocr_onnxruntime import RapidOCR
+    except ImportError:
+        return None
+    if _OCR is None:
+        _OCR = RapidOCR()
+    big = fit(im, max(3200, max(im.size)) if max(im.size) <= 5200 else 5200)
+    res, _ = _OCR(np.asarray(big))
+    lines = [{"text": t, "box": b, "image": big} for b, t, c in (res or [])]
+    for ln in lines:
+        ln["parts"] = [id(ln)]
+    # an ingredient that wraps onto a second line ("1 teaspoon grapeseed or" / "canola oil") gets a joined copy too
+    joined = []
+    for a in lines:
+        ax, ay = min(p[0] for p in a["box"]), max(p[1] for p in a["box"])
+        ah = ay - min(p[1] for p in a["box"])
+        for b in lines:
+            bx, by = min(p[0] for p in b["box"]), min(p[1] for p in b["box"])
+            if b is not a and abs(bx - ax) < 2.5 * ah and 0 <= by - ay < 0.9 * ah and not line_amount(b["text"]):
+                box = a["box"] + b["box"]
+                joined.append({"text": a["text"] + " " + b["text"], "box": box, "image": big, "joined": True, "parts": [id(a), id(b)]})
+    return lines + joined
+
+
+_ALT = {}
+
+
+def ocr_text(im):
+    """Plain OCR of an image, for re-reading a crop."""
+    global _OCR
+    try:
+        import numpy as np
+        from rapidocr_onnxruntime import RapidOCR
+    except ImportError:
+        return ""
+    if _OCR is None:
+        _OCR = RapidOCR()
+    res, _ = _OCR(np.asarray(im.convert("RGB")))
+    return " ".join(t for b, t, c in (res or []))
+
+
+def crop_line(ln, scale_to=120):
+    xs = [p[0] for p in ln["box"]]
+    ys = [p[1] for p in ln["box"]]
+    h = max(1, max(ys) - min(ys))
+    im = ln["image"]
+    crop = im.crop((max(0, min(xs) - h), max(0, min(ys) - 0.4 * h), min(im.width, max(xs) + h), min(im.height, max(ys) + 0.4 * h)))
+    if crop.height < scale_to:
+        crop = crop.resize((int(crop.width * scale_to / crop.height), scale_to), Image.LANCZOS)
+    return crop
+
+
+def alt_lines(im):
+    """More OCR passes for lines the first one missed: a sharpened grayscale copy, then the page cut into
+    overlapping strips and enlarged, so small print gets more pixels."""
+    if id(im) not in _ALT:
+        g2 = ImageOps.autocontrast(im.convert("L"), cutoff=2).filter(ImageFilter.SHARPEN).convert("RGB")
+        out = ocr_lines(g2) or []
+        big = fit(im, 3200)
+        n = 4
+        step = big.height / n
+        for k in range(n):
+            top, bottom = int(max(0, k * step - 0.15 * step)), int(min(big.height, (k + 1) * step + 0.15 * step))
+            strip = big.crop((0, top, big.width, bottom))
+            strip = strip.resize((int(strip.width * 1.6), int(strip.height * 1.6)), Image.LANCZOS)
+            got = ocr_lines(strip) or []
+            out += [ln for ln in got if not ln.get("joined")]
+        _ALT[id(im)] = out
+    return _ALT[id(im)]
+
+
+def ocr_fix(t):
+    """Common OCR slips in numbers: 4oo -> 400, V2 or /2 -> 1/2, a lone I or l -> 1, 11/2 -> 1 1/2."""
+    t = re.sub(r"(\d)[Vv]([2348])(?!\d)", r"\1 1/\2", t)
+    # "1½ teaspoons" read as "112 teaspoons": three-digit spoon or cup amounts don't happen
+    t = re.sub(r"(?<!\d)(\d)(12|14|34|13|23)(?=\s*(?:t\.|T\.|tsp|tbsp|teaspoon|tablespoon|cup|c\.))",
+               lambda m: f"{m.group(1)} {m.group(2)[0]}/{m.group(2)[1]}", t)
+    t = re.sub(r"(?<![A-Za-z0-9])[Vv]([2348])(?!\d)", r"1/\1", t)
+    t = re.sub(r"(?<![\w/])/([2348])(?!\d)", r"1/\1", t)
+    t = re.sub(r"(?<=\d)[oO]{1,2}(?![A-Za-z])", lambda m: "0" * len(m.group(0)), t)
+    t = re.sub(r"(^|\s)[Il](?=\s)", r"\g<1>1", t)
+    t = re.sub(r"(?<!\d)(\d)(\d)/(\d)(?!\d)", lambda m: f"{m.group(1)} {m.group(2)}/{m.group(3)}" if int(m.group(2)) < int(m.group(3)) else m.group(0), t)
+    for k, v in FRACTIONS.items():
+        t = re.sub(rf"(\d){k}", rf"\1 {v}", t).replace(k, v)
+    # improper fractions don't happen in recipes: "2/2" or "3/2" is how OCR reads 2½ or 3½
+    t = re.sub(r"(?<![\d/])(\d)\s*/\s*([2348])(?![\d/])", lambda m: f"{m.group(1)} 1/{m.group(2)}" if int(m.group(1)) >= int(m.group(2)) else m.group(0), t)
+    return t
+
+
+def despace(t):
+    return re.sub(r"[^a-z0-9]", "", t.lower())
+
+
+def amount_parts(t):
+    """'2 3/4' -> (2.75,), '6 to 8' -> (6.0, 8.0), '1 (28 oz)' -> (1.0,)."""
+    t = re.sub(r"\(.*?\)", " ", ocr_fix(str(t or ""))).lower()
+    out = []
+    for p in re.split(r"\s*(?:-|–|\bto\b|(?<=\d)to(?=\d)|\bor\b)\s*", t):
+        v = 0.0
+        for m in re.finditer(r"(\d+)\s*/\s*(\d+)|(\d+(?:\.\d+)?)", p):
+            v += int(m.group(1)) / int(m.group(2)) if m.group(1) and int(m.group(2)) else float(m.group(3) or 0)
+        if v:
+            out.append(round(v, 3))
+    return tuple(out)
+
+
+def numbers_in(text):
+    t = re.sub(r"(\d+)\s+(\d+/\d+)", r"\1+\2", ocr_fix(str(text)))
+    out = set()
+    for tok in re.findall(r"\d+\+\d+/\d+|\d+/\d+|\d+(?:\.\d+)?", t):
+        if "+" in tok:
+            a, b = tok.split("+")
+            n, d = b.split("/")
+            out.add(round(int(a) + int(n) / max(1, int(d)), 3))
+        elif "/" in tok:
+            n, d = tok.split("/")
+            out.add(round(int(n) / max(1, int(d)), 3))
+        else:
+            out.add(round(float(tok), 3))
+    return out
+
+
+QTY = r"(?:\d+\s+\d+\s*/\s*\d+|\d+\s*/\s*\d+|\d+(?:\.\d+)?(?:\s*(?:-|–|to)\s*\d+(?:\s*/\s*\d+)?)?)"
+UNIT_WORDS = (r"c\.|cups?|tbsps?\.?|tablespoons?|tsps?\.?|teaspoons?|t\.|T\.|lbs?\.?|pounds?|oz\.?|ounces?|cans?|cloves?|"
+              r"g|grams?|kg|ml|l|qts?|quarts?|pints?|pinch|dash|sticks?|packages?|slices?|pieces?")
+
+
+STEP_START = re.compile(r"^\s*\d{1,2}\s*[.)]\s+[A-Za-z]|^\s*\d{1,2}\s{2,}[A-Z]")
+
+
+def line_amount(text):
+    if STEP_START.match(text):  # "3. Top with garlic" is a numbered step, not an amount
+        return ""
+    m = re.match(rf"^[\s•\-\*·□▢o]*({QTY})", ocr_fix(text))
+    return m.group(1) if m else ""
+
+
+def item_words(item):
+    return [w for w in re.findall(r"[a-z]+", item.lower()) if len(w) > 2 and w not in NOISE] or re.findall(r"[a-z]+", item.lower())
+
+
+def word_in(w, text):
+    """w appears in text as a word start (so "salt" doesn't match "unsalted"), allowing small OCR typos."""
+    low = text.lower()
+    w = w.rstrip("s")
+    if re.search(rf"(?<![a-z]){re.escape(w)}", low):
+        return True
+    if (" " not in low.strip() or len(w) >= 6) and w in despace(low):  # OCR ran the words together
+        return True
+    import difflib
+    return any(difflib.SequenceMatcher(None, w, x.rstrip("s")).ratio() >= 0.84 for x in re.findall(r"[a-z]{4,}", low)) if len(w) >= 5 else False
+
+
+def line_score(item, ln):
+    words = item_words(item)
+    t = ln["text"]
+    if STEP_START.match(t) or len(t) > 110:
+        return 0.0
+    sc = sum(1 for w in words if word_in(w, t)) / max(1, len(words))
+    if sc and line_amount(t):
+        sc += 0.3
+    if len(t) > 60:
+        sc -= 0.2
+    return sc
+
+
+def match_lines(items, lines):
+    """Pair each ingredient with its own line on the original (best matches first). A physical line backs at most
+    one ingredient, so two card lines can't both lean on the same printed line."""
+    def sc(i, ln):
+        v = line_score(i["item"], ln)
+        if v <= 0:
+            return v
+        if agrees(i, ln["text"]):
+            v += 0.5
+        if ln.get("joined"):
+            v -= 0.15
+        return v
+    pairs = sorted(((sc(i, ln), k, n) for k, i in enumerate(items) for n, ln in enumerate(lines)), reverse=True)
+    got, taken, spans = {}, set(), set()
+    for v, k, n in pairs:
+        if v < 0.6:
+            break
+        if k in got:
+            continue
+        parts = lines[n].get("parts") or [id(lines[n])]
+        own = own_reading(items[k], lines[n]["text"])  # an amount written right before this item's own name
+        if own is not None and own[0] not in spans:
+            got[k] = lines[n]
+            spans.add(own[0])
+            taken |= set(parts)
+        elif not taken & set(parts):
+            got[k] = lines[n]
+            taken |= set(parts)
+    return got
+
+
+def own_reading(i, text):
+    """Where in the line the card's amount sits right before this item's name ((line, position), amount), or None."""
+    t = ocr_fix(text)
+    w = item_words(i["item"])[:1]
+    card, cu = amount_parts(i["amount"]), unit_of(i["unit"]) or i["unit"]
+    if not w or not card:
+        return None
+    for m in re.finditer(rf"({QTY})\s*(?:\([^)]*\)\s*)?((?:{UNIT_WORDS})(?:(?<=\.)|(?![a-z])))?\s*(?:of\s+)?", t):
+        u = m.group(2) or ""
+        u = unit_of(u) or unit_of(u.rstrip(".")) or u.lower().rstrip(".")
+        if amount_parts(m.group(1)) == card and (not u or not cu or u == cu) and names_next(w[0], t[m.end():]):
+            return ((t, m.start()), card)
+    return None
+
+
+def names_next(w, after):
+    """The item's word comes right after an amount: within its first three words, before the next number."""
+    after = re.split(r"\d", after, 1)[0]
+    words = re.findall(r"[A-Za-z][A-Za-z\-]*", after)[:3]
+    return any(word_in(w, x) for x in words) or (len(w) >= 6 and w in despace(after))
+
+
+def readings(item, text):
+    """Every (amount, unit) pair written in a line: the one at its start, and any sitting right before the
+    item's name ("For rolling: 2 T. sugar + 2 t. cinnamon")."""
+    t = ocr_fix(text)
+    out = set()
+    w = item_words(item)[0] if item_words(item) else ""
+    for m in re.finditer(rf"({QTY})\s*(?:\([^)]*\)\s*)?((?:{UNIT_WORDS})(?:(?<=\.)|(?![a-z])))?\s*(?:of\s+)?", t):
+        at_start = m.start() == len(t) - len(t.lstrip(" •-*·□▢")) and not STEP_START.match(t)
+        if at_start or (w and names_next(w, t[m.end():])):
+            u = m.group(2) or ""
+            out.add((amount_parts(m.group(1)), unit_of(u) or unit_of(u.rstrip(".")) or u.lower().rstrip(".")))
+    return out
+
+
+def agrees(i, text):
+    """The card's amount and unit match something written in this line."""
+    card, cu = amount_parts(i["amount"]), unit_of(i["unit"]) or i["unit"]
+    for amt, u in readings(i["item"], text):
+        if amt == card and (not u or not cu or u == cu or u.rstrip("s") == cu):
+            return True
+    if not card:  # no amount on the card: fine as long as no amount is written right before this item
+        w = item_words(i["item"])[:1]
+        return not any(names_next(w[0], ocr_fix(text)[m.end():]) for m in re.finditer(QTY, ocr_fix(text))) if w else True
+    return False
+
+
+def amounts_before(item, text):
+    return {a for a, u in readings(item, text)}
+
+
+ZOOM_SCHEMA = {"type": "object", "properties": {"text": STR}, "required": ["text"]}
+YESNO_SCHEMA = {"type": "object", "properties": {"answer": {"type": "boolean"}}, "required": ["answer"]}
+
+
+def zoom_read(ln):
+    """Have the model re-read one line, cropped out and enlarged."""
+    if not ln.get("box"):
+        return None
+    crop = crop_line(ln, 90)
+    try:
+        t = s(ask("This is one line cut out of a recipe. Copy exactly what it says, every number and fraction "
+                  "included (write fractions like 1/2 and 1 1/2, as plain text).", [crop], ZOOM_SCHEMA).get("text"))
+        return re.sub(r"(\d)?\s*\\d?frac\{(\d+)\}\{(\d+)\}", lambda m: (m.group(1) + " " if m.group(1) else "") + f"{m.group(2)}/{m.group(3)}", t)
+    except Exception:
+        return None
+
+
+NOTE_SCHEMA = {"type": "object", "properties": {"keep": {"type": "array", "items": {"type": "integer"}}}, "required": ["keep"]}
+
+DIET_EVIDENCE = {"gluten-free": r"gluten[\s-]*free|\bGF\b", "dairy-free": r"dairy[\s-]*free|\bDF\b",
+                 "vegan": r"\bvegan\b|\bVG\b", "vegetarian": r"\bvegetarian\b"}
+
+
+def crosscheck(r, imgs, texts, log=print):
+    """Back every number and claim on the card with an independent reading of the original (OCR for photos, the
+    text itself for text). Fixes what it can prove and returns problems for anything it can't."""
+    lines = []
+    for im in imgs:
+        got = ocr_lines(im)
+        if got is None:
+            return ["the OCR engine isn't installed, so nothing could be double-checked (pip install rapidocr_onnxruntime)"]
+        lines += got
+    for t in texts:
+        lines += [{"text": x} for x in t.splitlines() if x.strip()]
+    if imgs and len(lines) < 4:
+        return ["the original is too hard to read to double-check it"]
+    src = "\n".join(ocr_fix(ln["text"]) for ln in lines)
+    src_d = despace(src)
+    src_nums = numbers_in(src)
+    problems = []
+
+    # times only when the recipe labels them; oven temperature must be printed
+    labels = {"prep_time": r"(?i:\b(prep|active|hands[- ]?on)\s*(time)?\s*[:|]\s*\d)|(?i:\bprep\s*time)|(PREP|ACTIVE)\s*(TIME)?\s*\d",
+              "cook_time": r"(?i:\b(cook|bake|baking|roast)(ing)?\s*(time)?\s*[:|]\s*\d)|(?i:\b(cook|bake|baking)\s*time)|(COOK|BAKE)\s*(TIME)?\s*\d",
+              "total_time": r"(?i:\btotal\s*(time)?\s*[:|]\s*\d)|(?i:\btotal\s*time|ready\s*in)|TOTAL\s*(TIME)?\s*\d"}
+    for k, pat in labels.items():
+        if r.get(k):
+            if not re.search(pat, src):
+                log(f"  Removed {k.replace('_', ' ')} '{r[k]}' (the recipe doesn't state it).")
+                r[k] = ""
+            elif not numbers_in(r[k]) <= src_nums:
+                problems.append(f"{k.replace('_', ' ')} '{r[k]}' doesn't match the original")
+    card_nums = numbers_in(r.get("oven", "")) | numbers_in(" ".join(x for sec in r["instructions"] for x in sec["steps"]))
+    if imgs and not card_nums <= src_nums | {1.0}:
+        for im in imgs:
+            src += "\n" + "\n".join(ocr_fix(ln["text"]) for ln in alt_lines(im))
+        src_nums = numbers_in(src)
+    if r.get("oven") and not (numbers_in(r["oven"]) & src_nums):
+        problems.append(f"oven temperature '{r['oven']}' isn't on the original")
+
+    # diet tags only when the recipe says so
+    for t in list(r["tags"]):
+        if t in DIET_EVIDENCE and not re.search(DIET_EVIDENCE[t], src, re.I):
+            yes = False
+            if imgs:
+                try:
+                    yes = ask(f"Does this recipe page explicitly label the recipe {t}, in words or with a badge or icon "
+                              f"(like {'GF' if t == 'gluten-free' else 'DF' if t == 'dairy-free' else 'V'})? Only say yes if it is printed on the page.",
+                              imgs, YESNO_SCHEMA).get("answer") is True
+                except Exception:
+                    pass
+            if not yes:
+                r["tags"].remove(t)
+
+    # every ingredient amount backed by the independent reading, or by a close-up re-read
+    items = [i for sec in r["ingredients"] for i in sec["items"]]
+    matched = match_lines(items, lines)
+    used = {id(ln) for ln in matched.values()}
+    for k, i in enumerate(items):
+        ln = matched.get(k)
+        if ln is None and imgs:
+            for im in imgs:
+                ln = match_lines([i], alt_lines(im)).get(0)
+                if ln:
+                    break
+        card = amount_parts(i["amount"])
+        if ln is None:
+            if card or not all(word_in(w, src) for w in item_words(i["item"])[:2]):
+                problems.append("couldn't find '" + " ".join(x for x in (i["amount"], i["unit"], i["item"]) if x) + "' on the original to check it")
+            continue
+        used |= set(ln.get("parts") or [id(ln)])
+        if agrees(i, ln["text"]):
+            continue
+        rereads = [ocr_text(crop_line(ln, h)) for h in (120, 220)] if ln.get("box") else []
+        if ln.get("box"):
+            rereads.append(ocr_text(ImageOps.autocontrast(crop_line(ln, 160).convert("L"), cutoff=2)))
+            rereads.append(ocr_text(crop_line(ln, 220).convert("L").point(lambda v: 0 if v < 140 else 255)))
+        if any(agrees(i, x) for x in rereads if x):
+            continue  # the OCR engine reads the card's number once the line is enlarged
+        z = zoom_read(ln)
+        ocr_vals = {a for x in [ln["text"]] + rereads for a in amounts_before(i["item"], x) if a}
+        zoom = amount_parts(line_amount(z)) if z else ()
+        if zoom and zoom in ocr_vals and z and readings(i["item"], z) and all(word_in(w, z) for w in item_words(i["item"])[:1]):
+            log(f"  Fixed the amount for {i['item']}: '{i['amount']}' -> '{line_amount(z)}' (OCR and a close-up agree).")
+            i["amount"] = line_amount(z)
+            continue
+        problems.append(f"amount for {i['item']}: card '{i['amount']} {i['unit']}', OCR '{line_amount(ln['text'])}' "
+                        f"(line '{ln['text'][:50]}'), close-up '{(z or '')[:40]}'")
+
+    # lines that look like ingredients but aren't on the card
+    for ln in lines:
+        if ln.get("joined") or set(ln.get("parts") or [id(ln)]) & used:
+            continue
+        t = ocr_fix(ln["text"]).strip()
+        if re.match(rf"^[\s•\-\*·□▢]*{QTY}\s*(?:{UNIT_WORDS})\b\s*[A-Za-z]", t) and len(t) < 70 and not re.match(r"^\d+\.\s", t):
+            words = [w for w in re.findall(r"[a-z]{3,}", t.lower()) if w not in NOISE]
+            card_words = despace(" ".join(i["item"] + " " + i["note"] for sec in r["ingredients"] for i in sec["items"]))
+            card_text_all = " ".join(i["item"] + " " + i["note"] for sec in r["ingredients"] for i in sec["items"])
+            if words and sum(1 for w in words if w.rstrip("s") in card_words or word_in(w, card_text_all)) / len(words) < 0.5:
+                problems.append(f"possible missing ingredient: '{t}'")
+
+    # numbers in the steps must be on the original
+    card_amounts = {n for sec in r["ingredients"] for i in sec["items"] for n in numbers_in(i["amount"])}
+    step_nums = numbers_in(" ".join(x for sec in r["instructions"] for x in sec["steps"]))
+    odd = step_nums - src_nums - card_amounts - {1.0}
+    if odd:
+        problems.append(f"numbers in the steps that aren't on the original: {sorted(odd)}")
+
+    # practical tips hidden in the intro story: kept only if they're on the original word for word
+    if imgs or texts:
+        try:
+            tips = ask("Look only at the introduction or story text of this recipe (not the ingredients, steps or tip boxes). "
+                       "Copy, word for word, any sentence in it that gives a practical cooking tip (how to prep, cook, store "
+                       "or substitute). If there are none, return an empty list.\n\n" + ("\n\n".join(texts)[:20000] if texts else ""),
+                       imgs, {"type": "object", "properties": {"tips": {"type": "array", "items": STR}}, "required": ["tips"]}).get("tips") or []
+        except Exception:
+            tips = []
+        for tip in tips:
+            w = keywords(tip)
+            on_page = len(w) >= 4 and sum(1 for x in w if x in src_d) >= 0.85 * len(w)
+            new = len(w & keywords(" ".join(r["notes"]))) < 0.5 * max(1, len(w))
+            step = any(len(w & keywords(x)) >= 0.5 * len(w) for sec in r["instructions"] for x in sec["steps"])
+            if on_page and new and not step and not re.search(r"\b(i|my|we|our|you'll love|scroll|recipe card|comment)\b", tip, re.I):
+                r["notes"].append(s(tip))
+                log(f"  Added a tip from the intro: {s(tip)[:70]}")
+
+    # notes: written on the recipe, and practical (not the story, a description or a photo caption)
+    r["notes"] = [n for n in r["notes"] if len([w for w in keywords(n) if w in src_d]) >= 0.6 * max(1, len(keywords(n)))]
+    if r["notes"]:
+        try:
+            keep = ask("Which of these lines from a recipe are practical cooking notes: tips, variations, substitutions "
+                       "(including what not to substitute), storage or make-ahead advice? Story, opinions, descriptions of "
+                       "the dish and photo captions are not. "
+                       "Return the numbers to keep.\n" + "\n".join(f"{k}. {n}" for k, n in enumerate(r["notes"], 1)),
+                       [], NOTE_SCHEMA).get("keep") or []
+            r["notes"] = [n for k, n in enumerate(r["notes"], 1) if k in keep]
+        except Exception:
+            pass
+    # every tip or note box on the original has to be on the card
+    note_text = " ".join(r["notes"])
+    real = [ln for ln in lines if not ln.get("joined")]
+    plain = [ocr_fix(ln["text"]) for ln in real]
+
+    def below(k):
+        """The lines under heading k, in its own column (or simply the next lines for plain text)."""
+        h = real[k]
+        if not h.get("box"):
+            return plain[k + 1:k + 7]
+        hx, hy = min(p[0] for p in h["box"]), max(p[1] for p in h["box"])
+        lh = hy - min(p[1] for p in h["box"])
+        col = [(min(p[1] for p in ln["box"]), n) for n, ln in enumerate(real) if n != k and ln.get("box")
+               and abs(min(p[0] for p in ln["box"]) - hx) < 3 * lh and 0 <= min(p[1] for p in ln["box"]) - hy < 12 * lh
+               and ln["image"] is h["image"]]
+        return [plain[n] for _, n in sorted(col)[:6]]
+
+    for k, t in enumerate(plain):
+        m = re.match(r"^\s*(tips?|notes?|hint|cook'?s\s*note|chef'?s\s*(?:tip|note)|skinny\s*scoop|make[- ]?ahead|storage|variations?)(?![a-z])\s*[:.-]?\s*(.*)$", t, re.I)
+        if not m:
+            continue
+        body = [m.group(2)]
+        for nxt in below(k):
+            if re.match(r"^[A-Z][A-Z ]{3,}$", nxt.strip()) or re.match(r"^\d+\s*[.)]\s", nxt) or re.match(r"^(did you|leave a|tag me|share)", nxt.strip(), re.I):
+                break
+            body.append(nxt)
+            if re.search(r"[.!]\s*$", nxt):
+                break
+        body = " ".join(body)
+        w = keywords(body)
+        if len(w) >= 4 and len(w & keywords(note_text)) < 0.5 * len(w):
+            problems.append(f"note on the original missing from the card: '{body.strip()[:80]}'")
+    return problems
+
+
+def blank_unstated_times(r, problems):
+    for x in problems:  # times the checker says aren't on the original get cleared rather than published
+        m = re.match(r"other: (Prep|Cook|Total)\b.*\bnot (?:in|on|stated|shown)", x, re.I)
+        if m:
+            r[{"prep": "prep_time", "cook": "cook_time", "total": "total_time"}[m.group(1).lower()]] = ""
+
+
+def verify(r, imgs, texts, note=None, log=print):
+    """Check a first read against the original. On problems, read once more with them pointed out and check
+    again. Returns (card, ok, problems); when it still fails, the card is the more complete of the two reads."""
+    log("  Checking it against the original...")
+    ok, problems = check(r, imgs, texts)
+    blank_unstated_times(r, problems)
+    hard = crosscheck(r, imgs, texts, log)
+    if hard:
+        ok, problems = False, hard + problems
+    if ok:
+        log("  Check passed." + (f" (small notes: {'; '.join(problems)})" if problems else ""))
+        return r, True, problems
+    log("  The check found problems, reading it again with them in mind:")
+    for x in problems:
+        log(f"   - {x}")
+    first, first_problems = r, problems
+    try:
+        r = clean(extract(imgs, texts, note, feedback=problems))
+    except Exception as e:
+        log(f"  Model call failed: {e}")
+        return first, False, first_problems
+    for k in ("uploaded_by", "source_url", "_tagged"):
+        if k in first:
+            r[k] = first[k]
+    log("  Checking the second read...")
+    ok, problems = check(r, imgs, texts)
+    blank_unstated_times(r, problems)
+    hard = crosscheck(r, imgs, texts, log)
+    if hard:
+        ok, problems = False, hard + problems
+    if ok:
+        log("  Check passed.")
+        return r, True, problems
+    size = lambda x: sum(len(sec["items"]) for sec in x["ingredients"]) + sum(len(sec["steps"]) for sec in x["instructions"])
+    if size(first) > size(r):  # the second read lost content, keep the first one for review
+        return first, False, first_problems
+    return r, False, problems
 
 
 def hold(path, r, problems):
@@ -507,6 +1006,25 @@ def tidy_ingredient(i):
         m = re.match(r"^(.*?[\d\u00bc-\u00be\u2150-\u215e])\s*([A-Za-z]+\.?)$", i["amount"])
         if m and unit_of(m.group(2)) == i["unit"]:
             i["amount"] = m.group(1).strip()
+    # "Juice of 1" / "lime" -> 1 lime, juiced
+    m = re.match(rf"^([A-Za-z][A-Za-z ]*?)\s+of\s+(\d.*)$", i["amount"])
+    if m:
+        word = m.group(1).strip().lower()
+        i["amount"] = m.group(2).strip()
+        i["note"] = ", ".join(x for x in ({"juice": "juiced", "zest": "zested"}.get(word, f"{word} of"), i["note"]) if x)
+    # can/package sizes: "1 (28 oz) can" -> amount 1, unit can, note 28 oz
+    for field in ("unit", "amount"):
+        m = re.search(r"\(([^)]*\d[^)]*)\)", i[field])
+        if m:
+            size = m.group(1).strip()
+            i[field] = (i[field][:m.start()] + i[field][m.end():]).strip()
+            i["note"] = ", ".join(x for x in (size, i["note"]) if x)
+    if unit_of(i["unit"]):
+        i["unit"] = unit_of(i["unit"])
+    if not i["unit"]:
+        first, _, rest = i["item"].partition(" ")
+        if rest and first.lower() in ("can", "cans", "package", "packages", "jar", "jars", "box", "boxes", "stick", "sticks"):
+            i["unit"], i["item"] = unit_of(first) or first.lower().rstrip("s"), rest
     # an ingredient name that ended up in the amount ("1 onion" / "chopped fine")
     m = re.match(r"^([\d\s/.\-\u00bc-\u00be\u2150-\u215e]+?)\s+([A-Za-z][A-Za-z \-]*)$", i["amount"])
     if m and not unit_of(m.group(2).split()[0]):
@@ -1177,29 +1695,17 @@ def handle(job, args):
                 print("  Doesn't look like a recipe, moved to drop/_skipped.")
                 file_away(path, "_skipped")
                 return None
-            print("  Checking it against the original...")
-            ok, problems = check(r, imgs, texts)
-            if ok:
-                print("  Check passed." + (f" (small notes: {'; '.join(problems)})" if problems else ""))
-                break
-            if not r.get("_retried"):
-                print("  The check found problems, reading it again with them in mind:")
-                for x in problems:
-                    print(f"   - {x}")
-                first, first_problems = r, problems
-                try:
-                    r = clean(extract(imgs, texts, note, feedback=problems))
-                    r["_retried"] = True
-                except Exception as e:
-                    print(f"  Model call failed: {e}")
-                    hold(path, first, first_problems)
-                    return None
-                continue
-            size = lambda x: sum(len(sec["items"]) for sec in x["ingredients"]) + sum(len(sec["steps"]) for sec in x["instructions"])
-            if size(first) > size(r):  # the second read lost content, keep the first one for review
-                r, problems = first, first_problems
-            hold(path, r, problems)
-            return None
+            r, ok, problems = verify(r, imgs, texts, note)
+            r["uploaded_by"], r["source_url"] = by or None, link or None
+            if link and (not r["source"] or r["source"].lower() in ("handwritten card", "web page", "website")):
+                r["source"] = urlparse(link).netloc.replace("www.", "")
+            if args.tags:
+                r["tags"] = change_tags(r["tags"], args.tags if args.tags.lstrip()[:1] in "+-" else
+                                        ", ".join("+" + t.strip() for t in args.tags.split(",") if t.strip()))
+            if not ok:
+                hold(path, r, problems)
+                return None
+            break
         keys = "  [Enter] keep it  [t]ags  [e]dit  [b]y who  [r]etry  [s]kip"
         keys += "  [v]iew photo  [x] no photo" if photo else ""
         a = input(keys + " > ").strip().lower()

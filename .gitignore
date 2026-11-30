@@ -4,3 +4,4 @@ worker/node_modules/
 worker/.wrangler/
 .venv/
 logs/
+_bench/
