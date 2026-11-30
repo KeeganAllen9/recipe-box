@@ -53,7 +53,29 @@
   const esc = t => t.replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
   const size = n => n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`;
   const kindOf = f => /\.pdf$/i.test(f.name) ? 'PDF' : /\.(txt|md)$/i.test(f.name) ? 'TXT' : 'IMG';
-  let urls = [];
+  const shrunk = new Map();  // compressed file -> its original size
+
+  // Photos over 10 MB get shrunk right here in the browser: up to 3200 px on the long side (what the reader
+  // uses anyway), saved as JPEG, stepping the quality down until it fits.
+  async function compress(f) {
+    if (f.size <= MAX || !/^image\//.test(f.type) || /hei[cf]/i.test(f.type + f.name)) return f;
+    let bmp;
+    try { bmp = await createImageBitmap(f, { imageOrientation: 'from-image' }); } catch { return f; }
+    const scale = Math.min(1, 3200 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    bmp.close?.();
+    for (const q of [0.9, 0.82, 0.72, 0.6]) {
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', q));
+      if (blob && blob.size <= MAX) {
+        const out = new File([blob], f.name.replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg', lastModified: f.lastModified });
+        shrunk.set(out, f.size);
+        return out;
+      }
+    }
+    return f;
+  }
 
   // One upload box: shows what's attached, with a preview, and lets you take a file back out.
   function box(input, zone, text, list, idle, many) {
@@ -67,17 +89,24 @@
         const big = f.size > MAX;
         const thumb = kindOf(f) === 'IMG' && !/\.hei[cf]$/i.test(f.name)
           ? `<img src="${URL.createObjectURL(f)}" alt="">` : `<span class="filetype">${kindOf(f)}</span>`;
-        return `<li class="${big ? 'toobig' : ''}">${thumb}<span class="fname">${esc(f.name)}<small>${big ? 'Over 10 MB, too big to send' : size(f.size)}</small></span>` +
+        const note = big ? (kindOf(f) === 'IMG' ? 'Over 10 MB and couldn\'t be shrunk here' : 'Over 10 MB, too big to send')
+          : shrunk.has(f) ? `${size(f.size)}, shrunk from ${size(shrunk.get(f))}` : size(f.size);
+        return `<li class="${big ? 'toobig' : ''}">${thumb}<span class="fname">${esc(f.name)}<small>${note}</small></span>` +
                `<button type="button" class="remove" data-k="${k}" aria-label="Remove ${esc(f.name)}">&times;</button></li>`;
       }).join('');
     };
     let kept = [];
-    input.addEventListener('change', () => {
-      if (many) {  // picking again adds to what's already attached instead of replacing it
-        const dt = new DataTransfer(), seen = new Set();
-        [...kept, ...input.files].forEach(f => { const id = f.name + f.size; if (!seen.has(id)) { seen.add(id); dt.items.add(f); } });
-        input.files = dt.files;
+    input.addEventListener('change', async () => {
+      const fresh = [...input.files];
+      if (fresh.some(f => f.size > MAX && /^image\//.test(f.type))) {
+        text.innerHTML = '<strong>Shrinking a large photo...</strong>';
+        send.disabled = true;
       }
+      const ready = await Promise.all(fresh.map(compress));
+      if (cfg.uploadUrl) send.disabled = false;
+      const dt = new DataTransfer(), seen = new Set();
+      [...(many ? kept : []), ...ready].forEach(f => { const id = f.name + f.size; if (!seen.has(id)) { seen.add(id); dt.items.add(f); } });
+      input.files = dt.files;  // picking again adds to what's already attached instead of replacing it
       kept = [...input.files];
       render();
     });
