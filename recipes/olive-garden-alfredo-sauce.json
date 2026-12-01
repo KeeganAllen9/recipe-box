@@ -1,0 +1,90 @@
+{
+  "id": "olive-garden-alfredo-sauce",
+  "title": "Olive Garden Alfredo Sauce",
+  "description": "A copycat recipe for Olive Garden alfredo sauce made with heavy cream, butter, and parmesan cheese.",
+  "cuisine": "Italian",
+  "type": "Sauce",
+  "uploaded_by": null,
+  "author": "",
+  "source": "https://fabulesslyfrugal.com/?p=243990",
+  "source_url": null,
+  "yield": "10 servings",
+  "prep_time": "5 minutes",
+  "cook_time": "",
+  "total_time": "10 minutes",
+  "oven": "",
+  "tags": [
+    "copycat",
+    "creamy",
+    "pasta",
+    "quick"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1",
+          "unit": "pt",
+          "item": "heavy cream",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "butter",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "cream cheese",
+          "note": ""
+        },
+        {
+          "amount": "1 to 1",
+          "unit": "cup",
+          "item": "fresh Parmesan cheese",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "garlic powder",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "salt and pepper",
+          "note": "to taste"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "In a saucepan combine heavy cream, butter and cream cheese. Bring to a simmer over medium high heat, then keep it simmering until all is melted and mixed well. Stir often!",
+        "Right after the mixture comes to a light boil, whisk in the Parmesan cheese and garlic powder.",
+        "Simmer this for 5-10 minutes on medium-low heat, just until it thickens enough to coat a spoon.",
+        "Salt and pepper to taste.",
+        "Serve over hot pasta, in place of red pizza sauce, or for dipping. It's great with grilled chicken or shrimp too."
+      ]
+    }
+  ],
+  "notes": [
+    "If the sauce seems to seperate, whisk rapidly on low heat to incorporate the fat back into the cream.",
+    "If you find your sauce isn't thick enough, be sure to let the sauce boil for a moment before you add the cheese!"
+  ],
+  "photo": "images/olive-garden-alfredo-sauce-dish.jpg",
+  "images": [
+    "images/olive-garden-alfredo-sauce.jpg"
+  ],
+  "originals": [
+    "originals/olive-garden-alfredo-sauce.png"
+  ],
+  "added": "2026-12-01",
+  "photo_raw": "images/olive-garden-alfredo-sauce-dish-raw.jpg"
+}

@@ -31,6 +31,24 @@
   "search": "one pot jambalaya a one-pot jambalaya made with chicken andouille sausage, rice, vegetables, and cajun spices. cajun main   chicken one-pan oil, (vegetable or canola oil) andouille sausage* boneless skinless chicken breasts, all-purpose flour butter yellow or white onion, green onions, garlic, celery, green bell pepper, dried basil cajun seasoning kosher salt fresh ground black pepper cayenne pepper, diced tomatoes low-sodium chicken broth long-grain white rice"
  },
  {
+  "id": "olive-garden-alfredo-sauce",
+  "title": "Olive Garden Alfredo Sauce",
+  "description": "A copycat recipe for Olive Garden alfredo sauce made with heavy cream, butter, and parmesan cheese.",
+  "cuisine": "Italian",
+  "type": "Sauce",
+  "uploaded_by": null,
+  "tags": [
+   "copycat",
+   "creamy",
+   "pasta",
+   "quick"
+  ],
+  "total_time": "10 minutes",
+  "photo": "images/olive-garden-alfredo-sauce-dish.jpg",
+  "added": "2026-12-01",
+  "search": "olive garden alfredo sauce a copycat recipe for olive garden alfredo sauce made with heavy cream, butter, and parmesan cheese. italian sauce   copycat creamy pasta quick heavy cream butter cream cheese fresh parmesan cheese garlic powder salt and pepper"
+ },
+ {
   "id": "chocolate-chip-cookies",
   "title": "Chocolate Chip Cookies",
   "description": "Rich and crunchy chocolate chip cookies made with butter, sugars, egg yolk, and mini chocolate chips.",
