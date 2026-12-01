@@ -588,6 +588,9 @@ def line_score(item, ln):
         sc += 0.3
     if len(t) > 60:
         sc -= 0.2
+    # a sentence from the method ("to thicken. Add sugar; beat until soft peaks") isn't the ingredient's own line
+    if ";" in t or re.search(r"\b(?!(?:tsp|tbsp|oz|lb|pkg|pt|qt|tbl)\b)[a-z]{4,}[.;]\s+[A-Z]", t) or len(t.split()) > 12:
+        sc -= 0.5
     return sc
 
 
