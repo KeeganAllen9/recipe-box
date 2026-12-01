@@ -682,6 +682,16 @@ DIET_EVIDENCE = {"gluten-free": r"gluten[\s-]*free|\bGF\b", "dairy-free": r"dair
                  "vegan": r"\bvegan\b|\bVG\b", "vegetarian": r"\bvegetarian\b"}
 
 
+def digits_of(x):
+    import unicodedata
+    return re.sub(r"\D", "", unicodedata.normalize("NFKD", x or ""))
+
+
+def is_subseq(a, b):
+    it = iter(b)
+    return all(c in it for c in a)
+
+
 def crosscheck(r, imgs, texts, log=print):
     """Back every number and claim on the card with an independent reading of the original (OCR for photos, the
     text itself for text). Fixes what it can prove and returns problems for anything it can't."""
@@ -765,6 +775,11 @@ def crosscheck(r, imgs, texts, log=print):
             log(f"  Fixed the amount for {i['item']}: '{i['amount']}' -> '{line_amount(z)}' (OCR and a close-up agree).")
             i["amount"] = line_amount(z)
             continue
+        if z and amount_parts(line_amount(z)) == card and agrees(i, z) and all(word_in(w, z) for w in item_words(i["item"])[:1]):
+            # the close-up read matches the card; accept when the OCR only dropped or garbled the same digits
+            zd = digits_of(line_amount(z))
+            if all(is_subseq(digits_of(line_amount(x)), zd) for x in [ln["text"]] + rereads if x):
+                continue
         problems.append(f"amount for {i['item']}: card '{i['amount']} {i['unit']}', OCR '{line_amount(ln['text'])}' "
                         f"(line '{ln['text'][:50]}'), close-up '{(z or '')[:40]}'")
 
