@@ -1,0 +1,109 @@
+{
+  "id": "ambrosia-chocolate-chip-cookies",
+  "title": "Ambrosia Chocolate Chip Cookies",
+  "description": "A classic chocolate chip cookie recipe using Ambrosia semi-sweet chocolate chips.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": null,
+  "author": "",
+  "source": "COOKS.COM",
+  "source_url": null,
+  "yield": "3 dozen cookies",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "375°F",
+  "tags": [
+    "baking",
+    "chocolate",
+    "dessert",
+    "sea level"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "butter",
+          "note": ""
+        },
+        {
+          "amount": "3/4",
+          "unit": "cup",
+          "item": "brown sugar",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "granulated sugar",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "egg",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tsp",
+          "item": "vanilla",
+          "note": ""
+        },
+        {
+          "amount": "2 1/2",
+          "unit": "cup",
+          "item": "flour",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "baking soda",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "tsp",
+          "item": "salt",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "cup",
+          "item": "ambrosia semi-sweet chocolate chips",
+          "note": "12 oz."
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Preheat oven to 375 degrees.",
+        "In a small mixing bowl, stir together flour, baking soda and salt.",
+        "In a large mixing bowl, cream butter and sugars together until light and fluffy.",
+        "Add egg and vanilla. Beat well.",
+        "Add dry ingredients to creamed mixture and blend.",
+        "Stir Ambrosia chips into mixture.",
+        "Roll a heaping teaspoon of dough into a ball.",
+        "Place each ball 2 inches apart on an ungreased baking sheet.",
+        "Bake for 10 to 15 minutes.",
+        "Remove sheet from the oven and place cookies on a cooling rack."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": null,
+  "images": [
+    "images/ambrosia-chocolate-chip-cookies.jpg"
+  ],
+  "originals": [
+    "originals/ambrosia-chocolate-chip-cookies.heic"
+  ],
+  "added": "2026-12-01"
+}

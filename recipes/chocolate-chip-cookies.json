@@ -1,0 +1,120 @@
+{
+  "id": "chocolate-chip-cookies",
+  "title": "Chocolate Chip Cookies",
+  "description": "Rich and crunchy chocolate chip cookies made with butter, sugars, egg yolk, and mini chocolate chips.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Handwritten card",
+  "source_url": null,
+  "yield": "24 cookies",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "375°F",
+  "tags": [
+    "baking",
+    "chocolate",
+    "dessert",
+    "sea level",
+    "snack"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1 1/4",
+          "unit": "cup",
+          "item": "all-purpose flour",
+          "note": "155g"
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "cornstarch",
+          "note": "16g"
+        },
+        {
+          "amount": "3/4",
+          "unit": "tsp",
+          "item": "baking soda",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "tsp",
+          "item": "salt",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "unsalted butter",
+          "note": "melted"
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "granulated sugar",
+          "note": "100g"
+        },
+        {
+          "amount": "1/3",
+          "unit": "cup",
+          "item": "packed brown sugar",
+          "note": "67g"
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "large egg yolk",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "nonfat milk",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "vanilla extract",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "mini chocolate chips",
+          "note": "160g"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Preheat oven to 375°F. Line cookie sheets with silicone baking mats or parchment paper.",
+        "Place flour in a medium size bowl. Add cornstarch, baking soda, and salt. Whisk to combine then set aside.",
+        "Stir melted butter with granulated sugar and brown sugar until smooth.",
+        "Add egg yolk, milk, and vanilla extract. Stir until smooth.",
+        "Stir dry ingredients into wet ingredients. Stir in chocolate chips.",
+        "Scoop 1 tablespoon sized cookie dough balls onto prepared cookie sheets, 3 inches apart.",
+        "Bake for 16-20 minutes or until they're a rich golden brown all over the top and not glossy.",
+        "Let cool at least 10 minutes before removing from the cookie sheet. Cookies will get crunchy as they cool."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": null,
+  "images": [
+    "images/chocolate-chip-cookies.jpg"
+  ],
+  "originals": [
+    "originals/chocolate-chip-cookies.jpeg"
+  ],
+  "added": "2026-12-01"
+}

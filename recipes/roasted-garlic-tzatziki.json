@@ -1,0 +1,95 @@
+{
+  "id": "roasted-garlic-tzatziki",
+  "title": "Roasted Garlic Tzatziki",
+  "description": "A creamy dip made with roasted garlic, yogurt, cucumber, and herbs.",
+  "cuisine": "Greek",
+  "type": "Dip",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Half Baked Harvest Cookbook",
+  "source_url": null,
+  "yield": "1½ cups",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "425°F",
+  "tags": [
+    "make-ahead"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "small head garlic, unpeeled",
+          "note": ""
+        },
+        {
+          "amount": "3",
+          "unit": "tbsp",
+          "item": "extra-virgin olive oil",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "plain full-fat Greek yogurt",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "juice of 1 lemon",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "small",
+          "item": "persian cucumber or zucchini",
+          "note": "diced or shredded"
+        },
+        {
+          "amount": "1½",
+          "unit": "tbsp",
+          "item": "chopped fresh dill",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "chopped fresh mint",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "kosher salt and freshly ground pepper",
+          "note": "to taste"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Preheat the oven to 425°F.",
+        "Chop off the top portion of the garlic head to reveal the cloves. Peel any excess papery skin off the garlic, making sure to keep the bulb together. Place the bulb on a piece of aluminum foil large enough to encase the whole bulb and pour about 1 teaspoon of the olive oil on top. Cover with the foil to make a pouch and place in the oven directly on a rack. Roast for about 45 minutes, or until the garlic is golden brown and soft. Remove the pouch from the oven, open, and let the garlic cool for 5 minutes. Squeeze the cloves out of their papery skins into a bowl and mash well with a fork.",
+        "Spoon half the mashed roasted garlic—or more or less depending on your preference—into a bowl. Add the remaining olive oil, the yogurt, lemon juice, cucumber, dill, and mint and stir well to combine. Taste and season with salt and pepper as needed. Store, covered, in the fridge for up to 3 days."
+      ]
+    }
+  ],
+  "notes": [
+    "Store, covered, in the fridge for up to 3 days."
+  ],
+  "photo": null,
+  "images": [
+    "images/roasted-garlic-tzatziki.jpg"
+  ],
+  "originals": [
+    "originals/roasted-garlic-tzatziki.pdf"
+  ],
+  "added": "2026-12-01"
+}

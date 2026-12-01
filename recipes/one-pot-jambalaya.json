@@ -1,0 +1,156 @@
+{
+  "id": "one-pot-jambalaya",
+  "title": "One Pot Jambalaya",
+  "description": "A one-pot jambalaya made with chicken andouille sausage, rice, vegetables, and Cajun spices.",
+  "cuisine": "Cajun",
+  "type": "Main",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Handwritten card",
+  "source_url": null,
+  "yield": "",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "",
+  "tags": [
+    "chicken",
+    "one-pan"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "oil, (vegetable or canola oil)",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "lb",
+          "item": "andouille sausage*",
+          "note": "cut into ¼ inch thick slices"
+        },
+        {
+          "amount": "1 1/2",
+          "unit": "lb",
+          "item": "boneless skinless chicken breasts,",
+          "note": "cut into bite-size pieces"
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "all-purpose flour",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "butter",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "yellow or white onion,",
+          "note": "chopped"
+        },
+        {
+          "amount": "4",
+          "unit": "",
+          "item": "green onions,",
+          "note": "chopped"
+        },
+        {
+          "amount": "4",
+          "unit": "clove",
+          "item": "garlic,",
+          "note": "finely minced"
+        },
+        {
+          "amount": "3",
+          "unit": "ribs",
+          "item": "celery,",
+          "note": "chopped"
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "green bell pepper,",
+          "note": "chopped"
+        },
+        {
+          "amount": "1 1/2",
+          "unit": "tsp",
+          "item": "dried basil",
+          "note": ""
+        },
+        {
+          "amount": "1 1/2",
+          "unit": "tsp",
+          "item": "cajun seasoning",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "kosher salt",
+          "note": ""
+        },
+        {
+          "amount": "½",
+          "unit": "tsp",
+          "item": "fresh ground black pepper",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "tsp",
+          "item": "cayenne pepper,",
+          "note": "optional, add more for spice, if desired."
+        },
+        {
+          "amount": "14.5 ounce can",
+          "unit": "",
+          "item": "diced tomatoes",
+          "note": ""
+        },
+        {
+          "amount": "2 1/2",
+          "unit": "cup",
+          "item": "low-sodium chicken broth",
+          "note": ""
+        },
+        {
+          "amount": "1 1/4",
+          "unit": "cup",
+          "item": "long-grain white rice",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "In a large skillet with a fitted lid, add the oil over medium high heat. Once hot, add the chicken and cook, flipping once or twice to brown on all sides (don't cook chicken through). Remove to a bowl.",
+        "Add sausage and cook until browned on both sides. Add to the bowl with the chicken.",
+        "Reduce heat to medium and add butter and flour to the pan and stir well, scraping up any leftover browned bits from the pan. Add onion, garlic, celery, and bell peppers and sauté for a 3 minutes.",
+        "Add basil, cajun seasoning, diced tomatoes, salt and pepper and stir well to combine. Add chicken broth and rice bring mixture to a gentle boil. Add reserved meat to the pan. Reduce heat, cover pan with fitted lid and cook for 20 minutes.",
+        "Remove from heat, and rest with the lid on for 10 minutes. Then gently fluff with a fork and rest again for 5 minutes before serving."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": null,
+  "images": [
+    "images/one-pot-jambalaya.jpg"
+  ],
+  "originals": [
+    "originals/one-pot-jambalaya.pdf"
+  ],
+  "added": "2026-12-01"
+}

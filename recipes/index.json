@@ -1,5 +1,73 @@
 [
  {
+  "id": "roasted-garlic-tzatziki",
+  "title": "Roasted Garlic Tzatziki",
+  "description": "A creamy dip made with roasted garlic, yogurt, cucumber, and herbs.",
+  "cuisine": "Greek",
+  "type": "Dip",
+  "uploaded_by": null,
+  "tags": [
+   "make-ahead"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-12-01",
+  "search": "roasted garlic tzatziki a creamy dip made with roasted garlic, yogurt, cucumber, and herbs. greek dip   make-ahead small head garlic, unpeeled extra-virgin olive oil plain full-fat greek yogurt juice of 1 lemon persian cucumber or zucchini chopped fresh dill chopped fresh mint kosher salt and freshly ground pepper"
+ },
+ {
+  "id": "one-pot-jambalaya",
+  "title": "One Pot Jambalaya",
+  "description": "A one-pot jambalaya made with chicken andouille sausage, rice, vegetables, and Cajun spices.",
+  "cuisine": "Cajun",
+  "type": "Main",
+  "uploaded_by": null,
+  "tags": [
+   "chicken",
+   "one-pan"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-12-01",
+  "search": "one pot jambalaya a one-pot jambalaya made with chicken andouille sausage, rice, vegetables, and cajun spices. cajun main   chicken one-pan oil, (vegetable or canola oil) andouille sausage* boneless skinless chicken breasts, all-purpose flour butter yellow or white onion, green onions, garlic, celery, green bell pepper, dried basil cajun seasoning kosher salt fresh ground black pepper cayenne pepper, diced tomatoes low-sodium chicken broth long-grain white rice"
+ },
+ {
+  "id": "chocolate-chip-cookies",
+  "title": "Chocolate Chip Cookies",
+  "description": "Rich and crunchy chocolate chip cookies made with butter, sugars, egg yolk, and mini chocolate chips.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": null,
+  "tags": [
+   "baking",
+   "chocolate",
+   "dessert",
+   "sea level",
+   "snack"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-12-01",
+  "search": "chocolate chip cookies rich and crunchy chocolate chip cookies made with butter, sugars, egg yolk, and mini chocolate chips. american cookie   baking chocolate dessert sea level snack all-purpose flour cornstarch baking soda salt unsalted butter granulated sugar packed brown sugar large egg yolk nonfat milk vanilla extract mini chocolate chips"
+ },
+ {
+  "id": "ambrosia-chocolate-chip-cookies",
+  "title": "Ambrosia Chocolate Chip Cookies",
+  "description": "A classic chocolate chip cookie recipe using Ambrosia semi-sweet chocolate chips.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": null,
+  "tags": [
+   "baking",
+   "chocolate",
+   "dessert",
+   "sea level"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-12-01",
+  "search": "ambrosia chocolate chip cookies a classic chocolate chip cookie recipe using ambrosia semi-sweet chocolate chips. american cookie   baking chocolate dessert sea level butter brown sugar granulated sugar egg vanilla flour baking soda salt ambrosia semi-sweet chocolate chips"
+ },
+ {
   "id": "watermelon-rind-stir-fry",
   "title": "Watermelon Rind Stir-Fry",
   "description": "A stir-fried side dish made with watermelon rind, carrots, and herbs in a savory-sweet sauce.",
