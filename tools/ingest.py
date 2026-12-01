@@ -431,6 +431,21 @@ def ocr_lines(im):
             if b is not a and abs(bx - ax) < 2.5 * ah and 0 <= by - ay < 0.9 * ah and not line_amount(b["text"]):
                 box = a["box"] + b["box"]
                 joined.append({"text": a["text"] + " " + b["text"], "box": box, "image": big, "joined": True, "parts": [id(a), id(b)]})
+    # a column layout can leave the amount ("1", "1/2") as its own fragment left of "cup jasmine rice"
+    frags = [f for f in lines if re.fullmatch(rf"[\s?\-\*???]*{QTY}\s*", ocr_fix(f["text"]))]
+    for a in lines:
+        if line_amount(a["text"]) or a in frags:
+            continue
+        ax0 = min(p[0] for p in a["box"])
+        ay0, ay1 = min(p[1] for p in a["box"]), max(p[1] for p in a["box"])
+        ah = max(1, ay1 - ay0)
+        for f in frags:
+            fx1 = max(p[0] for p in f["box"])
+            fy = (min(p[1] for p in f["box"]) + max(p[1] for p in f["box"])) / 2
+            if abs(fy - (ay0 + ay1) / 2) < 0.45 * ah and -0.5 * ah <= ax0 - fx1 < 5 * ah:
+                joined.append({"text": f["text"].strip() + " " + a["text"], "box": f["box"] + a["box"], "image": big,
+                               "joined": True, "parts": [id(a), id(f)]})
+                break
     return lines + joined
 
 
@@ -451,12 +466,12 @@ def ocr_text(im):
     return " ".join(t for b, t, c in (res or []))
 
 
-def crop_line(ln, scale_to=120):
+def crop_line(ln, scale_to=120, left=1):
     xs = [p[0] for p in ln["box"]]
     ys = [p[1] for p in ln["box"]]
     h = max(1, max(ys) - min(ys))
     im = ln["image"]
-    crop = im.crop((max(0, min(xs) - h), max(0, min(ys) - 0.4 * h), min(im.width, max(xs) + h), min(im.height, max(ys) + 0.4 * h)))
+    crop = im.crop((max(0, min(xs) - left * h), max(0, min(ys) - 0.4 * h), min(im.width, max(xs) + h), min(im.height, max(ys) + 0.4 * h)))
     if crop.height < scale_to:
         crop = crop.resize((int(crop.width * scale_to / crop.height), scale_to), Image.LANCZOS)
     return crop
@@ -667,7 +682,7 @@ def zoom_read(ln):
     """Have the model re-read one line, cropped out and enlarged."""
     if not ln.get("box"):
         return None
-    crop = crop_line(ln, 90)
+    crop = crop_line(ln, 90, left=6)
     try:
         t = s(ask("This is one line cut out of a recipe. Copy exactly what it says, every number and fraction "
                   "included (write fractions like 1/2 and 1 1/2, as plain text).", [crop], ZOOM_SCHEMA).get("text"))
@@ -766,6 +781,7 @@ def crosscheck(r, imgs, texts, log=print):
         if ln.get("box"):
             rereads.append(ocr_text(ImageOps.autocontrast(crop_line(ln, 160).convert("L"), cutoff=2)))
             rereads.append(ocr_text(crop_line(ln, 220).convert("L").point(lambda v: 0 if v < 140 else 255)))
+            rereads.append(ocr_text(crop_line(ln, 160, left=8)))  # wider to the left, in case the amount sits apart
         if any(agrees(i, x) for x in rereads if x):
             continue  # the OCR engine reads the card's number once the line is enlarged
         z = zoom_read(ln)
