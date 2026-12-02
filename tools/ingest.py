@@ -775,7 +775,11 @@ def crosscheck(r, imgs, texts, log=print):
         card = amount_parts(i["amount"])
         if ln is None:
             if card or not all(word_in(w, src) for w in item_words(i["item"])[:2]):
-                problems.append("couldn't find '" + " ".join(x for x in (i["amount"], i["unit"], i["item"]) if x) + "' on the original to check it")
+                what = "couldn't find '" + " ".join(x for x in (i["amount"], i["unit"], i["item"]) if x) + "' on the original to check it"
+                if imgs:  # a photo the OCR can't fully read: note it, the proofreader and close-ups still stand
+                    log(f"  Not confirmed by OCR (kept): {what}")
+                else:
+                    problems.append(what)
             continue
         used |= set(ln.get("parts") or [id(ln)])
         if agrees(i, ln["text"]):
@@ -799,6 +803,10 @@ def crosscheck(r, imgs, texts, log=print):
             zd = digits_of(line_amount(z))
             if all(is_subseq(digits_of(line_amount(x)), zd) for x in [ln["text"]] + rereads if x):
                 continue
+        if not ocr_vals and (not zoom or zoom == card):
+            # the OCR saw no amount at all and the close-up doesn't contradict the card: not a mismatch, just unconfirmed
+            log(f"  Not confirmed by OCR (kept): amount for {i['item']} '{i['amount']} {i['unit']}'")
+            continue
         problems.append(f"amount for {i['item']}: card '{i['amount']} {i['unit']}', OCR '{line_amount(ln['text'])}' "
                         f"(line '{ln['text'][:50]}'), close-up '{(z or '')[:40]}'")
 
@@ -1703,7 +1711,10 @@ def handle(job, args):
         where = "cropped from the recipe" if photo else ""
 
     r = None
+    trusted = path.is_dir() and (path / "reviewed.json").exists()
     while True:
+        if r is None and trusted:
+            r = clean(json.loads((path / "reviewed.json").read_text("utf-8")))
         if r is None:
             try:
                 r = clean(extract(imgs, texts, note))
@@ -1725,6 +1736,8 @@ def handle(job, args):
             r["_tagged"] = True
         show(r)
         print(f"  Dish photo: {where}" if photo else "  Dish photo: none (the card gets a plain cover)")
+        if trusted:
+            break
         if args.auto:
             if not r["is_recipe"]:
                 print("  Doesn't look like a recipe, moved to drop/_skipped.")
@@ -1823,6 +1836,8 @@ def main():
     ap.add_argument("--review", action="store_true",
                     help="review each recipe by hand instead of the automatic check (includes ones held in drop/_review)")
     ap.add_argument("-y", "--yes", action="store_true", help="with --edit, publish without asking")
+    ap.add_argument("--reviewed", action="store_true",
+                    help="publish held recipes whose folder has a reviewed.json (a hand-checked version), without the automatic check")
     ap.add_argument("--quiet", action="store_true", help="print nothing when there's nothing to do (for the hourly run)")
     ap.add_argument("--log", metavar="FILE", help="append output to FILE (kept under about 1 MB)")
     ap.add_argument("--tags", help='tags for every new recipe this run, e.g. "holiday, family" (or "+x -y")')
@@ -1909,7 +1924,9 @@ def main():
     if n:
         print(f"Pulled {n} upload{'s' if n > 1 else ''} from the website.")
     prepare_links(args.url or [])
-    jobs = gather(include_review=args.review)
+    jobs = gather(include_review=args.review or args.reviewed)
+    if args.reviewed:
+        jobs = [j for j in jobs if j[0].is_dir() and (j[0] / "reviewed.json").exists()]
     if not jobs:
         if not args.quiet:
             print(f"Nothing to add. Put recipe photos or files in {DROP}")
