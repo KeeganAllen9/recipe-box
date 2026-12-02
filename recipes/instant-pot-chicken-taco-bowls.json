@@ -1,0 +1,155 @@
+{
+  "id": "instant-pot-chicken-taco-bowls",
+  "title": "Instant Pot Chicken Taco Bowls",
+  "description": "An all-in-one Instant Pot dinner of rice, black beans, corn, salsa and chicken with taco seasoning.",
+  "cuisine": "Mexican",
+  "type": "Rice Bowl",
+  "uploaded_by": null,
+  "author": "Lauren Allen",
+  "source": "Tastes Better From Scratch",
+  "source_url": null,
+  "yield": "6 servings",
+  "prep_time": "5 mins",
+  "cook_time": "20 mins",
+  "total_time": "25 mins",
+  "oven": "",
+  "tags": [
+    "chicken",
+    "instant pot",
+    "one pot",
+    "rice",
+    "taco"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1 1/2",
+          "unit": "cup",
+          "item": "low-sodium chicken broth",
+          "note": "divided"
+        },
+        {
+          "amount": "1",
+          "unit": "lb",
+          "item": "boneless skinless chicken breasts",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "packet taco seasoning",
+          "note": "2 T."
+        },
+        {
+          "amount": "15",
+          "unit": "oz",
+          "item": "can black beans",
+          "note": "rinsed and drained"
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "corn",
+          "note": ""
+        },
+        {
+          "amount": "1 1/2",
+          "unit": "cup",
+          "item": "salsa",
+          "note": ""
+        },
+        {
+          "amount": "1 1/4",
+          "unit": "cup",
+          "item": "long grain white rice",
+          "note": "rinsed and drained"
+        }
+      ]
+    },
+    {
+      "section": "Toppings:",
+      "items": [
+        {
+          "amount": "",
+          "unit": "",
+          "item": "shredded cheese",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "sour cream",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "cilantro",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "avocado",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "tortillas",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "lettuce",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "green onion",
+          "note": "chopped"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Spray bottom of IP with non-stick cooking spray.",
+        "Add 1/2 cup chicken broth to bottom of IP.",
+        "Add chicken breasts.",
+        "Sprinkle chicken with taco seasoning.",
+        "Add black beans and corn.",
+        "Add salsa.",
+        "Add rice.",
+        "Add remaining 1 cup chicken broth.",
+        "Press rice into the liquid to make sure it's fully submerged.",
+        "Set valve to sealing. Cook on Manual (high pressure) for 8 minutes.",
+        "Allow pressure to naturally release for 12 minutes, then turn to quick release.",
+        "Remove IP lid and gently FLUFF rice with a fork (Don't stir it!).",
+        "Place IP lid back on (with power off) for 5 more minutes to allow rice to rest while you prepare the toppings.",
+        "Slide rice to the side a bit to find the chicken breasts and pull them out. Shred the chicken.",
+        "Add a scoop of rice mixture to a bowl. Top with some shredded chicken, and other desired toppings. Serve with tortillas, if desired."
+      ]
+    }
+  ],
+  "notes": [
+    "Ground beef: saute the meat in the bottom of the Instant Pot before adding the other ingredients.",
+    "*This recipe is for use in a 6 QUART INSTANT POT. If using a larger instant pot, In step 2, add an additional 1/2 cup of chicken broth to the bottom of the pot (1 cup total in step 2).",
+    "For Frozen Chicken: follow directions exactly but use frozen chicken breasts. Cook on Manual (high pressure) for a total of 10 mins, instead of 8 mins it calls for. Then allow the pressure to naturally release for 12 min."
+  ],
+  "photo": "images/instant-pot-chicken-taco-bowls-dish.jpg",
+  "images": [
+    "images/instant-pot-chicken-taco-bowls.jpg"
+  ],
+  "originals": [
+    "originals/instant-pot-chicken-taco-bowls.pdf"
+  ],
+  "added": "2026-12-02",
+  "photo_raw": "images/instant-pot-chicken-taco-bowls-dish-raw.jpg"
+}

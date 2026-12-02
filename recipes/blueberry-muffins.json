@@ -1,0 +1,117 @@
+{
+  "id": "blueberry-muffins",
+  "title": "Blueberry Muffins",
+  "description": "Classic bakery-style blueberry muffins with a sugar-sprinkled top.",
+  "cuisine": "American",
+  "type": "Muffin",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Martha Stewart",
+  "source_url": null,
+  "yield": "",
+  "prep_time": "",
+  "cook_time": "25-30 min",
+  "total_time": "",
+  "oven": "375°F",
+  "tags": [
+    "blueberry",
+    "breakfast",
+    "muffins",
+    "sea level"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "6",
+          "unit": "tbsp",
+          "item": "unsalted butter",
+          "note": "room temperature"
+        },
+        {
+          "amount": "3",
+          "unit": "cup",
+          "item": "plus 2 tablespoons all-purpose flour",
+          "note": ""
+        },
+        {
+          "amount": "3",
+          "unit": "tsp",
+          "item": "baking powder",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "salt",
+          "note": ""
+        },
+        {
+          "amount": "1 1/4",
+          "unit": "cup",
+          "item": "sugar",
+          "note": "plus more for sprinkling"
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "large egg",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "",
+          "item": "large egg yolks",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "pure vanilla extract",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "milk",
+          "note": ""
+        },
+        {
+          "amount": "1 3/4",
+          "unit": "cup",
+          "item": "blueberries",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Preheat the oven to 375 degrees. Grease muffin tins, and set aside.",
+        "In a large bowl, sift together flour, baking powder, and salt; set aside.",
+        "In the bowl of an electric mixer fitted with the paddle attachment, cream butter and sugar on medium speed until fluffy, about 3 minutes.",
+        "Add egg, egg yolks, and vanilla; mix until well combined.",
+        "Reduce speed to low; alternate adding reserved flour mixture and milk to mixer, beginning and ending with flour.",
+        "Remove bowl from mixer; gently fold in berries by hand.",
+        "Divide batter among muffin tins; sprinkle generously with sugar.",
+        "Bake until light golden brown, about 25-30 minutes.",
+        "Remove from pan; transfer to wire rack, and let cool completely."
+      ]
+    }
+  ],
+  "notes": [
+    "Freezer friendly tip: freeze muffins in a ziploc bag, and allow to come to room temperature overnight before eating."
+  ],
+  "photo": "images/blueberry-muffins-dish.jpg",
+  "images": [
+    "images/blueberry-muffins.jpg"
+  ],
+  "originals": [
+    "originals/blueberry-muffins.pdf"
+  ],
+  "added": "2026-12-02",
+  "photo_raw": "images/blueberry-muffins-dish-raw.jpg"
+}

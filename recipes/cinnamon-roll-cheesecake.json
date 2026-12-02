@@ -1,0 +1,194 @@
+{
+  "id": "cinnamon-roll-cheesecake",
+  "title": "Cinnamon Roll Cheesecake",
+  "description": "A mash-up of cinnamon rolls and cheesecake, with a graham crust, a brown sugar cinnamon swirl and cream cheese frosting.",
+  "cuisine": "American",
+  "type": "Cheesecake",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Magazine page",
+  "source_url": null,
+  "yield": "16 servings",
+  "prep_time": "50 min + cooling",
+  "cook_time": "55 min + chilling",
+  "total_time": "",
+  "oven": "325°F",
+  "tags": [
+    "cinnamon",
+    "dessert",
+    "make ahead",
+    "sea level"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "2",
+          "unit": "cup",
+          "item": "graham cracker crumbs",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "sugar",
+          "note": ""
+        },
+        {
+          "amount": "6",
+          "unit": "tbsp",
+          "item": "butter",
+          "note": "melted"
+        },
+        {
+          "amount": "1/8",
+          "unit": "tsp",
+          "item": "salt",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "CINNAMON SWIRL",
+      "items": [
+        {
+          "amount": "3/4",
+          "unit": "cup",
+          "item": "packed brown sugar",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "all-purpose flour",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "butter",
+          "note": "melted"
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "ground cinnamon",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "FILLING",
+      "items": [
+        {
+          "amount": "4",
+          "unit": "package",
+          "item": "(8 oz. each) cream cheese",
+          "note": "softened"
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "packed brown sugar",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "sugar",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "sour cream",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "vanilla extract",
+          "note": ""
+        },
+        {
+          "amount": "1/8",
+          "unit": "tsp",
+          "item": "salt",
+          "note": ""
+        },
+        {
+          "amount": "3",
+          "unit": "",
+          "item": "large eggs",
+          "note": "room temperature"
+        }
+      ]
+    },
+    {
+      "section": "CREAM CHEESE FROSTING",
+      "items": [
+        {
+          "amount": "4",
+          "unit": "oz",
+          "item": "cream cheese",
+          "note": "softened"
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "butter",
+          "note": "softened"
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "vanilla extract",
+          "note": ""
+        },
+        {
+          "amount": "1/8",
+          "unit": "tsp",
+          "item": "salt",
+          "note": ""
+        },
+        {
+          "amount": "1 3/4",
+          "unit": "cup",
+          "item": "confectioners' sugar",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "tsp",
+          "item": "ground cinnamon",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Preheat the oven to 325°F. Place a greased 9-in. springform pan on a double thickness of heavy-duty foil (about 18 in. square). Wrap the foil securely around pan. Place on a baking sheet.",
+        "In a small bowl, mix cracker crumbs and sugar; stir in butter. Press onto bottom and 1 in. up side of a greased 9-in. springform pan. Place pan on a baking sheet. Bake for 12 minutes. Cool on a wire rack.",
+        "In a small bowl, whisk together brown sugar, flour, butter and cinnamon until well combined; set aside.",
+        "In a large bowl, beat cream cheese and sugars until smooth. Beat in sour cream, vanilla and salt. Add eggs; beat on low speed just until blended. Pour half the cheesecake mixture over crust. Sprinkle with the reserved brown sugar mixture; cut through batter with a knife to swirl. Repeat with the remaining cheesecake batter and brown sugar mixture. Place springform pan in a larger baking pan; add 1 in. hot water to larger pan.",
+        "Bake until center is just set and top appears dull, 55-60 minutes. Turn oven off; open the oven door. Let cheesecake sit 30 minutes or until the center is set. Remove springform pan from water bath. Cool cheesecake on a wire rack up to 1 hour. Refrigerate overnight, covering when completely cooled.",
+        "To make the cream cheese frosting, in a large bowl, beat cream cheese, butter, vanilla extract and salt over medium speed until fluffy, 2-3 minutes. Gradually beat in confectioners' sugar until smooth.",
+        "Remove rim from pan. Top cheesecake with frosting; dust with cinnamon."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": "images/cinnamon-roll-cheesecake-dish.jpg",
+  "images": [
+    "images/cinnamon-roll-cheesecake.jpg"
+  ],
+  "originals": [
+    "originals/cinnamon-roll-cheesecake.pdf"
+  ],
+  "added": "2026-12-02",
+  "photo_raw": "images/cinnamon-roll-cheesecake-dish-raw.jpg"
+}

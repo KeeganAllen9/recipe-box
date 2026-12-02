@@ -1,0 +1,82 @@
+{
+  "id": "chicken-stroganoff",
+  "title": "CHICKEN STROGANOFF",
+  "description": "A slow cooker chicken stroganoff with mushroom soup and sour cream, served over wide egg noodles.",
+  "cuisine": "American",
+  "type": "Slow Cooker",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Cookbook page",
+  "source_url": null,
+  "yield": "4-6 servings",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "",
+  "tags": [
+    "chicken",
+    "comfort food"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "2",
+          "unit": "",
+          "item": "to 3 boneless",
+          "note": "skinless chicken breasts"
+        },
+        {
+          "amount": "1",
+          "unit": "can",
+          "item": "mushroom pieces",
+          "note": "(4 ounces), drained"
+        },
+        {
+          "amount": "1",
+          "unit": "can",
+          "item": "cream of mushroom soup",
+          "note": "10.5 ounces, condensed"
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "soy sauce",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "carton sour cream",
+          "note": "16 ounces"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Place chicken in greased 2 1/2 to 4-quart slow cooker.",
+        "Pour mushrooms, soup, and soy sauce over chicken.",
+        "Cover and cook on low heat 6-8 hours or on high heat 3-4 hours.",
+        "Break up chicken with two forks.",
+        "Stir in sour cream.",
+        "Cover and cook on low heat 15-30 minutes.",
+        "Serve over hot cooked wide egg noodles."
+      ]
+    }
+  ],
+  "notes": [
+    "1/2 cup fresh sliced mushrooms can be substituted for the canned mushrooms."
+  ],
+  "photo": null,
+  "images": [
+    "images/chicken-stroganoff.jpg"
+  ],
+  "originals": [
+    "originals/chicken-stroganoff.pdf"
+  ],
+  "added": "2026-12-02"
+}

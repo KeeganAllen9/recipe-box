@@ -1,0 +1,163 @@
+{
+  "id": "slow-cooker-tuscan-beef-and-white-bean-ragu",
+  "title": "Slow-Cooker Tuscan Beef and White Bean Ragù",
+  "description": "Short ribs slow-cooked in red wine tomato sauce with kale and white beans, served over pappardelle with pesto.",
+  "cuisine": "Italian",
+  "type": "Slow cooker",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Cookbook page",
+  "source_url": null,
+  "yield": "Serves 6",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "",
+  "tags": [
+    "beef",
+    "pasta",
+    "short ribs"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "2",
+          "unit": "",
+          "item": "(28-ounce) cans whole peeled San Marzano tomatoes (I like DeLallo)",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "",
+          "item": "sweet onion",
+          "note": "finely chopped"
+        },
+        {
+          "amount": "4",
+          "unit": "",
+          "item": "garlic cloves",
+          "note": "minced or grated"
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "oil-packed sun-dried tomatoes",
+          "note": "drained and chopped"
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "tomato paste",
+          "note": ""
+        },
+        {
+          "amount": "3/4",
+          "unit": "cup",
+          "item": "red wine",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tsp",
+          "item": "dried basil",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tsp",
+          "item": "dried oregano",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "",
+          "item": "sprigs fresh thyme",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "kosher salt",
+          "note": "plus more as needed"
+        },
+        {
+          "amount": "1/2",
+          "unit": "tsp",
+          "item": "freshly ground pepper",
+          "note": "plus more for garnish"
+        },
+        {
+          "amount": "3",
+          "unit": "",
+          "item": "to 4 lb beef short ribs",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "bunch Tuscan kale",
+          "note": "stemmed and leaves coarsely chopped"
+        },
+        {
+          "amount": "1",
+          "unit": "can",
+          "item": "white beans",
+          "note": "14-ounce, drained and rinsed"
+        },
+        {
+          "amount": "1",
+          "unit": "lb",
+          "item": "pappardelle or other egg pasta",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "salted butter",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "handful fresh basil",
+          "note": "chopped, plus more for serving"
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "basil pesto",
+          "note": "store-bought or homemade (page 101)"
+        },
+        {
+          "amount": "8",
+          "unit": "oz",
+          "item": "buffalo mozzarella or regular mozzarella",
+          "note": "torn into pieces"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Using your hands, crush the whole tomatoes into a 6- to 8-quart slow cooker. Add the onion, garlic, sun-dried tomatoes, tomato paste, wine, dried basil, oregano, thyme, salt, and pepper. Give everything a good stir. Add the short ribs.",
+        "Cover the slow cooker and cook on Low for 6 to 8 hours or High for 4 to 5 hours. When the short ribs are falling off the bone, remove them from the sauce and let cool slightly, then shred the meat, discarding the bones.",
+        "Stir the kale and white beans into the sauce. Crank the heat up to High, cover, and cook for 20 to 30 minutes more. Stir in the shredded meat.",
+        "Meanwhile, bring a large pot of salted water to a boil over high heat. Add the pasta and cook until al dente according to the package directions. Drain, then return to the pot and toss with the butter and basil.",
+        "To serve, divide the pasta among six plates or bowls. Top with the ragù and spoon over some pesto. Add a little mozzarella. Garnish with more basil and a sprinkle of pepper."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": null,
+  "images": [
+    "images/slow-cooker-tuscan-beef-and-white-bean-ragu.jpg"
+  ],
+  "originals": [
+    "originals/slow-cooker-tuscan-beef-and-white-bean-ragu.pdf"
+  ],
+  "added": "2026-12-02"
+}

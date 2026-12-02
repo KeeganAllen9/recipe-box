@@ -1,0 +1,132 @@
+{
+  "id": "peanut-butter-banana-chocolate-chip-muffins",
+  "title": "Peanut Butter Banana Chocolate Chip Muffins",
+  "description": "Banana muffins with peanut butter and milk chocolate chips and a round, crunchy top.",
+  "cuisine": "American",
+  "type": "Muffin",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Stick a Fork in It (via Noble Pig)",
+  "source_url": null,
+  "yield": "18 muffins",
+  "prep_time": "",
+  "cook_time": "22-25 min",
+  "total_time": "",
+  "oven": "350°F",
+  "tags": [
+    "banana",
+    "chocolate chip",
+    "muffins",
+    "peanut butter",
+    "sea level"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "2 1/2",
+          "unit": "cup",
+          "item": "all-purpose flour",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "sugar",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "packed brown sugar",
+          "note": ""
+        },
+        {
+          "amount": "3/4",
+          "unit": "tsp",
+          "item": "salt",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "baking powder",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "tsp",
+          "item": "cinnamon",
+          "note": ""
+        },
+        {
+          "amount": "3",
+          "unit": "",
+          "item": "large, ripe bananas",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "milk",
+          "note": ""
+        },
+        {
+          "amount": "3/4",
+          "unit": "cup",
+          "item": "peanut butter",
+          "note": ""
+        },
+        {
+          "amount": "3",
+          "unit": "tbsp",
+          "item": "canola oil",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "vanilla",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "large egg",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "milk chocolate chips",
+          "note": "amount not given on the original"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Preheat the oven to 350 degrees F and line 12 muffin tins with paper liners.",
+        "In a large bowl, combine the flour, sugar, brown sugar, baking powder, salt and cinnamon and set aside.",
+        "In another large bowl, combine the mashed bananas, milk, peanut butter, egg, oil, and vanilla and mix well.",
+        "Gradually mix in the dry ingredients until just moistened, then fold in the chocolate chips.",
+        "Bake for 22-25 minutes or the muffins are slightly golden and a toothpick comes out clean.",
+        "Allow to cool a bit before removing from the tins, then either serve warm or allow to finish cooling."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": "images/peanut-butter-banana-chocolate-chip-muffins-dish.jpg",
+  "images": [
+    "images/peanut-butter-banana-chocolate-chip-muffins.jpg",
+    "images/peanut-butter-banana-chocolate-chip-muffins-2.jpg"
+  ],
+  "originals": [
+    "originals/peanut-butter-banana-chocolate-chip-muffins.pdf"
+  ],
+  "added": "2026-12-02",
+  "photo_raw": "images/peanut-butter-banana-chocolate-chip-muffins-dish-raw.jpg"
+}

@@ -1,0 +1,132 @@
+{
+  "id": "strawberry-rhubarb-pie",
+  "title": "Strawberry-Rhubarb Pie",
+  "description": "Lattice-topped pie of strawberries and rhubarb thickened with tapioca flour, with a basic pie dough recipe.",
+  "cuisine": "American",
+  "type": "Pie",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Cookbook page",
+  "source_url": null,
+  "yield": "1 (9-inch) pie",
+  "prep_time": "",
+  "cook_time": "30-40 min",
+  "total_time": "",
+  "oven": "350°F (180°C)",
+  "tags": [
+    "dessert",
+    "rhubarb",
+    "sea level",
+    "strawberry"
+  ],
+  "ingredients": [
+    {
+      "section": "PIE",
+      "items": [
+        {
+          "amount": "2",
+          "unit": "",
+          "item": "recipes Basic Pie Dough",
+          "note": "(recipe follows)"
+        },
+        {
+          "amount": "1",
+          "unit": "lb",
+          "item": "quartered fresh strawberries",
+          "note": "(680 g)"
+        },
+        {
+          "amount": "1 1/4",
+          "unit": "cup",
+          "item": "chopped fresh rhubarb",
+          "note": "(125 g)"
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "granulated sugar",
+          "note": "(200 g), divided"
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "plus 3 tbsp tapioca flour",
+          "note": "(61 g)"
+        },
+        {
+          "amount": "1/2",
+          "unit": "tsp",
+          "item": "kosher salt",
+          "note": "(1.5 g)"
+        }
+      ]
+    },
+    {
+      "section": "BASIC PIE DOUGH",
+      "items": [
+        {
+          "amount": "1 1/4",
+          "unit": "cup",
+          "item": "all-purpose flour",
+          "note": "(156 g)"
+        },
+        {
+          "amount": "1 1/2",
+          "unit": "tsp",
+          "item": "granulated sugar",
+          "note": "(6 g)"
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "kosher salt",
+          "note": "(3 g)"
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "cold unsalted butter",
+          "note": "(113 g), cubed"
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "ice water",
+          "note": "(60 g)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "PIE",
+      "steps": [
+        "Preheat oven to 350°F (180°C).",
+        "Let Basic Pie Dough stand at room temperature until slightly softened, about 5 minutes. On a lightly floured surface, roll half of dough into a 12-inch circle. Transfer to a 9-inch pie plate, pressing into bottom and up sides. Fold edges under.",
+        "In a large saucepan, heat strawberries, rhubarb, and 1/2 cup (100 grams) sugar over medium heat. Cook, stirring occasionally, until berries are tender, about 8 minutes. Strain fruit through a fine-mesh sieve into a medium bowl; reserve 1 cup (221 grams) fruit juice.",
+        "In another medium bowl, whisk together reserved 1 cup (221 grams) fruit juice, tapioca flour, salt, and remaining 1/2 cup (100 grams) sugar. Add fruit to juice mixture, stirring gently to combine. Pour into prepared crust.",
+        "On a lightly floured surface, roll remaining dough into a 12-inch circle. Using a sharp knife, cut seven (1/2-inch-wide) strips. Create a lattice design by laying 3 strips horizontally on top of filling, evenly spaced apart. Fold back top and bottom strip. Place another strip vertically over horizontal strip. Unfold folded strips. Fold back center horizontal strip. Place another strip vertically over horizontal strips, evenly spaced apart. Unfold folded strip. Repeat with remaining strips. Trim edges of strips to 1/2 inch beyond edge of plate. Tuck strips under bottom crust.",
+        "With remaining dough, cut three (1 1/2-inch-wide) strips. Lay strips on edges to form a triangle on top of lattice design. Trim edges as necessary.",
+        "Bake until crust is golden brown and filling is bubbly, 30 to 40 minutes, loosely covering with foil to prevent excess browning, if necessary. Let cool to room temperature before serving."
+      ]
+    },
+    {
+      "section": "BASIC PIE DOUGH",
+      "steps": [
+        "In the work bowl of a food processor, place flour, sugar, and salt; pulse until combined. Add cold butter, pulsing until mixture is crumbly. Gradually add 1/4 cup (60 grams) ice water, pulsing until a dough forms.",
+        "Turn out dough onto a lightly floured surface, and shape into a disk. Wrap tightly in plastic wrap, and refrigerate for at least 30 minutes."
+      ]
+    }
+  ],
+  "notes": [
+    "Pro tip: you can also make this recipe using three (5-inch) pie plates."
+  ],
+  "photo": null,
+  "images": [
+    "images/strawberry-rhubarb-pie.jpg"
+  ],
+  "originals": [
+    "originals/strawberry-rhubarb-pie.heic"
+  ],
+  "added": "2026-12-02"
+}

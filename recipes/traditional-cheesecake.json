@@ -1,0 +1,160 @@
+{
+  "id": "traditional-cheesecake",
+  "title": "Traditional Cheesecake",
+  "description": "A basic cheesecake with a graham cracker crust that tastes great alone or with a berry drizzle.",
+  "cuisine": "American",
+  "type": "Cheesecake",
+  "uploaded_by": null,
+  "author": "Taste of Home Test Kitchen",
+  "source": "Taste of Home",
+  "source_url": null,
+  "yield": "12 servings",
+  "prep_time": "20 min",
+  "cook_time": "55 min + chilling",
+  "total_time": "",
+  "oven": "350°F",
+  "tags": [
+    "dessert",
+    "graham cracker",
+    "make ahead",
+    "sea level"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "graham cracker crumbs",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "sugar",
+          "note": ""
+        },
+        {
+          "amount": "3",
+          "unit": "tbsp",
+          "item": "cold butter",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "FILLING",
+      "items": [
+        {
+          "amount": "4",
+          "unit": "package",
+          "item": "(8 oz. each) cream cheese",
+          "note": "softened"
+        },
+        {
+          "amount": "1 1/4",
+          "unit": "cup",
+          "item": "sugar",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "lemon juice",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tsp",
+          "item": "vanilla extract",
+          "note": ""
+        },
+        {
+          "amount": "3",
+          "unit": "",
+          "item": "large eggs",
+          "note": "room temperature, lightly beaten"
+        }
+      ]
+    },
+    {
+      "section": "HOMEMADE RASPBERRY SAUCE (OPTIONAL, TAKES 15 MIN, MAKES ABOUT 1 CUP)",
+      "items": [
+        {
+          "amount": "2/3",
+          "unit": "cup",
+          "item": "sugar",
+          "note": ""
+        },
+        {
+          "amount": "4",
+          "unit": "tsp",
+          "item": "cornstarch",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "water",
+          "note": ""
+        },
+        {
+          "amount": "2 1/2",
+          "unit": "cup",
+          "item": "fresh or frozen raspberries",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tsp",
+          "item": "lemon juice",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "In a small bowl, combine cracker crumbs and sugar; cut in butter until crumbly.",
+        "Grease sides only of a 9-in. springform pan; press crumb mixture onto bottom of pan.",
+        "Place on a baking sheet.",
+        "Bake at 350° for 10 minutes.",
+        "Cool on a wire rack.",
+        "In a large bowl, beat the cream cheese and sugar until smooth.",
+        "Beat in lemon juice and vanilla.",
+        "Add eggs; beat on low speed just until combined.",
+        "Pour filling onto crust.",
+        "Return pan to baking sheet.",
+        "Bake at 350° 45-55 minutes or until center is almost set.",
+        "Cool on a wire rack 10 minutes.",
+        "Carefully run a knife around edge of pan to loosen; cool 1 hour longer.",
+        "Refrigerate cake overnight.",
+        "Serve with the Homemade Raspberry Sauce if desired.",
+        "Refrigerate the leftovers."
+      ]
+    },
+    {
+      "section": "HOMEMADE RASPBERRY SAUCE",
+      "steps": [
+        "In a saucepan, combine sugar and cornstarch; stir in water until smooth.",
+        "Add berries. Bring to a boil; cook and stir for 2 minutes or until thickened.",
+        "Remove from the heat; strain to remove seeds.",
+        "Stir in lemon juice. Transfer to a bowl.",
+        "Store in the refrigerator."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": "images/traditional-cheesecake-dish.jpg",
+  "images": [
+    "images/traditional-cheesecake.jpg"
+  ],
+  "originals": [
+    "originals/traditional-cheesecake.heic"
+  ],
+  "added": "2026-12-02",
+  "photo_raw": "images/traditional-cheesecake-dish-raw.jpg"
+}

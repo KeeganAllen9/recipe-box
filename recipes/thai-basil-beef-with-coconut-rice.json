@@ -1,0 +1,120 @@
+{
+  "id": "thai-basil-beef-with-coconut-rice",
+  "title": "Thai Basil Beef With Coconut Rice",
+  "description": "Ground beef with basil and bell pepper over coconut rice, with a quick cucumber salad.",
+  "cuisine": "Thai",
+  "type": "Rice bowl",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Food Network Magazine",
+  "source_url": null,
+  "yield": "4 servings",
+  "prep_time": "35 min",
+  "cook_time": "",
+  "total_time": "35 min",
+  "oven": "",
+  "tags": [
+    "basil",
+    "beef",
+    "rice"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1",
+          "unit": "can",
+          "item": "(14 oz) unsweetened coconut milk",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "stalk lemongrass",
+          "note": "thinly sliced, or 3 to 4 slices peeled fresh ginger"
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "jasmine rice",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "plus 1 tsp low-sodium soy sauce",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "",
+          "item": "limes",
+          "note": "juiced"
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "sugar",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "",
+          "item": "persian cucumbers",
+          "note": "quartered lengthwise, then halved"
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "packed fresh basil",
+          "note": "roughly chopped"
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "vegetable oil",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "lb",
+          "item": "ground beef",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "red bell pepper",
+          "note": "finely chopped"
+        },
+        {
+          "amount": "3",
+          "unit": "clove",
+          "item": "garlic",
+          "note": "minced"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Bring the coconut milk, 3/4 cup water and the lemongrass to a boil in a medium saucepan. Add the rice and return to a boil. Stir, then cover and reduce the heat to low. Simmer until the liquid is absorbed and the rice is tender, about 15 minutes. Remove from the heat and let sit, covered, 10 minutes. Fluff with a fork.",
+        "Meanwhile, whisk 1/4 cup soy sauce, the lime juice and sugar in a small bowl. Toss the cucumbers with 1 tablespoon basil and the remaining 1 teaspoon soy sauce in a medium bowl.",
+        "Heat 1 tablespoon vegetable oil in a medium skillet over high heat. Add the beef and cook, breaking up the meat, until browned and cooked through, about 5 minutes; transfer to a bowl. Reduce the heat to medium-high and add the remaining 1 tablespoon vegetable oil to the skillet. Add the bell pepper and cook, stirring occasionally, until golden, about 5 minutes. Add the garlic and cook until golden, about 2 minutes. Increase the heat to high and return the beef and any juices to the skillet. Stir in the soy sauce mixture and cook until the liquid evaporates, about 2 minutes. Add the remaining basil and cook, stirring, until just wilted, about 1 minute. Serve the beef with the cucumber salad and rice."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": "images/thai-basil-beef-with-coconut-rice-dish.jpg",
+  "images": [
+    "images/thai-basil-beef-with-coconut-rice.jpg"
+  ],
+  "originals": [
+    "originals/thai-basil-beef-with-coconut-rice.pdf"
+  ],
+  "added": "2026-12-02",
+  "photo_raw": "images/thai-basil-beef-with-coconut-rice-dish-raw.jpg"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "savory-parmesan-chicken",
+  "title": "Savory Parmesan Chicken",
+  "description": "Chicken breasts marinated in Italian dressing and parmesan, then baked.",
+  "cuisine": "American",
+  "type": "Chicken",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Handwritten recipe card",
+  "source_url": null,
+  "yield": "4 servings",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "425°F",
+  "tags": [
+    "easy",
+    "marinade"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "4",
+          "unit": "",
+          "item": "boneless chicken breasts",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "zesty Italian or Italian dressing",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "grated parmesan cheese",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Place all ingredients in a ziploc bag. Seal.",
+        "Turn bag over several times to fully coat chicken.",
+        "Marinate for at least 30 minutes.",
+        "Preheat oven to 425°.",
+        "Remove chicken from marinade.",
+        "Arrange on foil covered baking sheet.",
+        "Bake 20 minutes or until chicken is cooked through (165 degrees).",
+        "Serve with buttered noodles and a green vegetable."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": null,
+  "images": [
+    "images/savory-parmesan-chicken.jpg"
+  ],
+  "originals": [
+    "originals/savory-parmesan-chicken.pdf"
+  ],
+  "added": "2026-12-02"
+}

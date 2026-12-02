@@ -1,5 +1,379 @@
 [
  {
+  "id": "traditional-cheesecake",
+  "title": "Traditional Cheesecake",
+  "description": "A basic cheesecake with a graham cracker crust that tastes great alone or with a berry drizzle.",
+  "cuisine": "American",
+  "type": "Cheesecake",
+  "uploaded_by": null,
+  "tags": [
+   "dessert",
+   "graham cracker",
+   "make ahead",
+   "sea level"
+  ],
+  "total_time": "",
+  "photo": "images/traditional-cheesecake-dish.jpg",
+  "added": "2026-12-02",
+  "search": "traditional cheesecake a basic cheesecake with a graham cracker crust that tastes great alone or with a berry drizzle. american cheesecake  taste of home test kitchen dessert graham cracker make ahead sea level graham cracker crumbs sugar cold butter (8 oz. each) cream cheese sugar lemon juice vanilla extract large eggs sugar cornstarch water fresh or frozen raspberries lemon juice"
+ },
+ {
+  "id": "thai-basil-beef-with-coconut-rice",
+  "title": "Thai Basil Beef With Coconut Rice",
+  "description": "Ground beef with basil and bell pepper over coconut rice, with a quick cucumber salad.",
+  "cuisine": "Thai",
+  "type": "Rice bowl",
+  "uploaded_by": null,
+  "tags": [
+   "basil",
+   "beef",
+   "rice"
+  ],
+  "total_time": "35 min",
+  "photo": "images/thai-basil-beef-with-coconut-rice-dish.jpg",
+  "added": "2026-12-02",
+  "search": "thai basil beef with coconut rice ground beef with basil and bell pepper over coconut rice, with a quick cucumber salad. thai rice bowl   basil beef rice (14 oz) unsweetened coconut milk stalk lemongrass jasmine rice plus 1 tsp low-sodium soy sauce limes sugar persian cucumbers packed fresh basil vegetable oil ground beef red bell pepper garlic"
+ },
+ {
+  "id": "strawberry-rhubarb-pie",
+  "title": "Strawberry-Rhubarb Pie",
+  "description": "Lattice-topped pie of strawberries and rhubarb thickened with tapioca flour, with a basic pie dough recipe.",
+  "cuisine": "American",
+  "type": "Pie",
+  "uploaded_by": null,
+  "tags": [
+   "dessert",
+   "rhubarb",
+   "sea level",
+   "strawberry"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-12-02",
+  "search": "strawberry-rhubarb pie lattice-topped pie of strawberries and rhubarb thickened with tapioca flour, with a basic pie dough recipe. american pie   dessert rhubarb sea level strawberry recipes basic pie dough quartered fresh strawberries chopped fresh rhubarb granulated sugar plus 3 tbsp tapioca flour kosher salt all-purpose flour granulated sugar kosher salt cold unsalted butter ice water"
+ },
+ {
+  "id": "slow-cooker-tuscan-beef-and-white-bean-ragu",
+  "title": "Slow-Cooker Tuscan Beef and White Bean Ragù",
+  "description": "Short ribs slow-cooked in red wine tomato sauce with kale and white beans, served over pappardelle with pesto.",
+  "cuisine": "Italian",
+  "type": "Slow cooker",
+  "uploaded_by": null,
+  "tags": [
+   "beef",
+   "pasta",
+   "short ribs"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-12-02",
+  "search": "slow-cooker tuscan beef and white bean ragù short ribs slow-cooked in red wine tomato sauce with kale and white beans, served over pappardelle with pesto. italian slow cooker   beef pasta short ribs (28-ounce) cans whole peeled san marzano tomatoes (i like delallo) sweet onion garlic cloves oil-packed sun-dried tomatoes tomato paste red wine dried basil dried oregano sprigs fresh thyme kosher salt freshly ground pepper to 4 lb beef short ribs bunch tuscan kale white beans pappardelle or other egg pasta salted butter handful fresh basil basil pesto buffalo mozzarella or regular mozzarella"
+ },
+ {
+  "id": "singapore-noodles-with-tofu",
+  "title": "Singapore Noodles with Tofu",
+  "description": "Curried rice noodles with crispy tofu, vegetables and bean sprouts.",
+  "cuisine": "Singaporean",
+  "type": "Noodles",
+  "uploaded_by": null,
+  "tags": [
+   "curry",
+   "tofu"
+  ],
+  "total_time": "40 min",
+  "photo": "images/singapore-noodles-with-tofu-dish.jpg",
+  "added": "2026-12-02",
+  "search": "singapore noodles with tofu curried rice noodles with crispy tofu, vegetables and bean sprouts. singaporean noodles   curry tofu thin rice noodles vegetable oil package firm tofu kosher salt scallions stalks celery red bell pepper madras curry powder soy sauce low-sodium chicken or vegetable broth juice of 1/2 lime mung bean sprouts"
+ },
+ {
+  "id": "sheet-pan-pork-and-potatoes",
+  "title": "Sheet-Pan Pork And Potatoes",
+  "description": "Roasted potatoes and peppers with broiled pork tenderloin and a garlicky cilantro sauce.",
+  "cuisine": "American",
+  "type": "Sheet pan dinner",
+  "uploaded_by": null,
+  "tags": [
+   "pork",
+   "potatoes",
+   "sheet pan"
+  ],
+  "total_time": "40 min",
+  "photo": "images/sheet-pan-pork-and-potatoes-dish.jpg",
+  "added": "2026-12-02",
+  "search": "sheet-pan pork and potatoes roasted potatoes and peppers with broiled pork tenderloin and a garlicky cilantro sauce. american sheet pan dinner   pork potatoes sheet pan small red-skinned potatoes yellow and/or red bell peppers fresh cilantro extra-virgin olive oil dried oregano kosher salt and freshly ground pepper pork tenderloin (about 1¼ pounds) garlic (1 grated ground cumin grated lemon zest sliced scallions"
+ },
+ {
+  "id": "savory-parmesan-chicken",
+  "title": "Savory Parmesan Chicken",
+  "description": "Chicken breasts marinated in Italian dressing and parmesan, then baked.",
+  "cuisine": "American",
+  "type": "Chicken",
+  "uploaded_by": null,
+  "tags": [
+   "easy",
+   "marinade"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-12-02",
+  "search": "savory parmesan chicken chicken breasts marinated in italian dressing and parmesan, then baked. american chicken   easy marinade boneless chicken breasts zesty italian or italian dressing grated parmesan cheese"
+ },
+ {
+  "id": "pull-apart-bread-dough",
+  "title": "Pull-Apart Bread Dough",
+  "description": "Enriched, overnight-rested dough that is the base for pull-apart breads.",
+  "cuisine": "American",
+  "type": "Bread dough",
+  "uploaded_by": null,
+  "tags": [
+   "bread",
+   "dough",
+   "sea level",
+   "yeast"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-12-02",
+  "search": "pull-apart bread dough enriched, overnight-rested dough that is the base for pull-apart breads. american bread dough   bread dough sea level yeast [120 g] warm milk (100 to 110°f [35 to 42°c]) active dry yeast large eggs honey granulated sugar salt plus 2 tbsp all-purpose flour unsalted butter"
+ },
+ {
+  "id": "peanut-butter-temptations",
+  "title": "Peanut Butter Temptations",
+  "description": "Peanut butter cookies baked in mini muffin tins with a Reese's cup pressed in the middle.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": null,
+  "tags": [
+   "chocolate",
+   "cookies",
+   "peanut butter",
+   "sea level"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-12-02",
+  "search": "peanut butter temptations peanut butter cookies baked in mini muffin tins with a reese's cup pressed in the middle. american cookie  sue traux chocolate cookies peanut butter sea level butter peanut butter sugar brown sugar egg vanilla flour baking soda salt"
+ },
+ {
+  "id": "peanut-butter-banana-chocolate-chip-muffins",
+  "title": "Peanut Butter Banana Chocolate Chip Muffins",
+  "description": "Banana muffins with peanut butter and milk chocolate chips and a round, crunchy top.",
+  "cuisine": "American",
+  "type": "Muffin",
+  "uploaded_by": null,
+  "tags": [
+   "banana",
+   "chocolate chip",
+   "muffins",
+   "peanut butter",
+   "sea level"
+  ],
+  "total_time": "",
+  "photo": "images/peanut-butter-banana-chocolate-chip-muffins-dish.jpg",
+  "added": "2026-12-02",
+  "search": "peanut butter banana chocolate chip muffins banana muffins with peanut butter and milk chocolate chips and a round, crunchy top. american muffin   banana chocolate chip muffins peanut butter sea level all-purpose flour sugar packed brown sugar salt baking powder cinnamon large, ripe bananas milk peanut butter canola oil vanilla large egg milk chocolate chips"
+ },
+ {
+  "id": "lemon-crinkle-cookies",
+  "title": "Lemon Crinkle Cookies",
+  "description": "Soft lemon cookies rolled in powdered sugar so they crack into a crinkled top as they bake.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": null,
+  "tags": [
+   "cookies",
+   "crinkle",
+   "lemon",
+   "sea level"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-12-02",
+  "search": "lemon crinkle cookies soft lemon cookies rolled in powdered sugar so they crack into a crinkled top as they bake. american cookie   cookies crinkle lemon sea level butter granulated sugar vanilla extract whole egg lemon zest fresh lemon juice salt baking powder baking soda all-purpose flour powdered sugar"
+ },
+ {
+  "id": "instant-pot-chicken-taco-bowls",
+  "title": "Instant Pot Chicken Taco Bowls",
+  "description": "An all-in-one Instant Pot dinner of rice, black beans, corn, salsa and chicken with taco seasoning.",
+  "cuisine": "Mexican",
+  "type": "Rice Bowl",
+  "uploaded_by": null,
+  "tags": [
+   "chicken",
+   "instant pot",
+   "one pot",
+   "rice",
+   "taco"
+  ],
+  "total_time": "25 mins",
+  "photo": "images/instant-pot-chicken-taco-bowls-dish.jpg",
+  "added": "2026-12-02",
+  "search": "instant pot chicken taco bowls an all-in-one instant pot dinner of rice, black beans, corn, salsa and chicken with taco seasoning. mexican rice bowl  lauren allen chicken instant pot one pot rice taco low-sodium chicken broth boneless skinless chicken breasts packet taco seasoning can black beans corn salsa long grain white rice shredded cheese sour cream cilantro avocado tortillas lettuce green onion"
+ },
+ {
+  "id": "gyros-with-roasted-garlic-tzatziki-and-feta-fries",
+  "title": "Gyros with Roasted Garlic Tzatziki and Feta Fries",
+  "description": "Marinated oven-roasted chicken stuffed into warm pitas with garlicky feta fries, tzatziki, pickled red onions and radishes.",
+  "cuisine": "Greek",
+  "type": "Sandwich",
+  "uploaded_by": null,
+  "tags": [
+   "chicken",
+   "fries",
+   "gyro",
+   "pita"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-12-02",
+  "search": "gyros with roasted garlic tzatziki and feta fries marinated oven-roasted chicken stuffed into warm pitas with garlicky feta fries, tzatziki, pickled red onions and radishes. greek sandwich   chicken fries gyro pita plain full-fat greek yogurt extra-virgin olive oil fresh lemon juice garlic cloves smoked paprika chopped fresh oregano kosher salt and freshly ground pepper boneless, skinless chicken breast extra-virgin olive oil garlic cloves chopped fresh oregano to 1 tsp cayenne kosher salt and freshly ground pepper medium russet potatoes crumbled feta cheese to 6 fresh pitas roasted garlic tzatziki pickled red onions sliced radishes"
+ },
+ {
+  "id": "cowboy-cookies",
+  "title": "Cowboy Cookies",
+  "description": "Oatmeal cookies with chocolate chips or M&M's, dropped by the teaspoon.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": null,
+  "tags": [
+   "chocolate chip",
+   "cookies",
+   "oatmeal",
+   "sea level"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-12-02",
+  "search": "cowboy cookies oatmeal cookies with chocolate chips or m&m's, dropped by the teaspoon. american cookie  colleen heimes chocolate chip cookies oatmeal sea level shortening white sugar brown sugar eggs flour bag chocolate chips or m & m's salt baking powder oatmeal vanilla baking soda"
+ },
+ {
+  "id": "cinnamon-roll-cheesecake",
+  "title": "Cinnamon Roll Cheesecake",
+  "description": "A mash-up of cinnamon rolls and cheesecake, with a graham crust, a brown sugar cinnamon swirl and cream cheese frosting.",
+  "cuisine": "American",
+  "type": "Cheesecake",
+  "uploaded_by": null,
+  "tags": [
+   "cinnamon",
+   "dessert",
+   "make ahead",
+   "sea level"
+  ],
+  "total_time": "",
+  "photo": "images/cinnamon-roll-cheesecake-dish.jpg",
+  "added": "2026-12-02",
+  "search": "cinnamon roll cheesecake a mash-up of cinnamon rolls and cheesecake, with a graham crust, a brown sugar cinnamon swirl and cream cheese frosting. american cheesecake   cinnamon dessert make ahead sea level graham cracker crumbs sugar butter salt packed brown sugar all-purpose flour butter ground cinnamon (8 oz. each) cream cheese packed brown sugar sugar sour cream vanilla extract salt large eggs cream cheese butter vanilla extract salt confectioners' sugar ground cinnamon"
+ },
+ {
+  "id": "chocolate-peanut-butter-swirl-cookies",
+  "title": "Chocolate Peanut Butter Swirl Cookies",
+  "description": "Thick, soft-baked cookies made by pressing chocolate and peanut butter doughs together into one swirled ball. Both doughs must be chilled.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": null,
+  "tags": [
+   "chocolate",
+   "cookies",
+   "peanut butter",
+   "sea level"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-12-02",
+  "search": "chocolate peanut butter swirl cookies thick, soft-baked cookies made by pressing chocolate and peanut butter doughs together into one swirled ball. both doughs must be chilled. american cookie   chocolate cookies peanut butter sea level unsalted butter granulated sugar packed light or dark brown sugar large egg pure vanilla extract all-purpose flour natural unsweetened cocoa powder baking soda salt milk semi-sweet chocolate chips unsalted butter packed light or dark brown sugar granulated sugar large egg creamy peanut butter pure vanilla extract all-purpose flour baking soda salt semi-sweet chocolate chips"
+ },
+ {
+  "id": "chicken-stroganoff",
+  "title": "CHICKEN STROGANOFF",
+  "description": "A slow cooker chicken stroganoff with mushroom soup and sour cream, served over wide egg noodles.",
+  "cuisine": "American",
+  "type": "Slow Cooker",
+  "uploaded_by": null,
+  "tags": [
+   "chicken",
+   "comfort food"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-12-02",
+  "search": "chicken stroganoff a slow cooker chicken stroganoff with mushroom soup and sour cream, served over wide egg noodles. american slow cooker   chicken comfort food to 3 boneless mushroom pieces cream of mushroom soup soy sauce carton sour cream"
+ },
+ {
+  "id": "blueberry-muffins",
+  "title": "Blueberry Muffins",
+  "description": "Classic bakery-style blueberry muffins with a sugar-sprinkled top.",
+  "cuisine": "American",
+  "type": "Muffin",
+  "uploaded_by": null,
+  "tags": [
+   "blueberry",
+   "breakfast",
+   "muffins",
+   "sea level"
+  ],
+  "total_time": "",
+  "photo": "images/blueberry-muffins-dish.jpg",
+  "added": "2026-12-02",
+  "search": "blueberry muffins classic bakery-style blueberry muffins with a sugar-sprinkled top. american muffin   blueberry breakfast muffins sea level unsalted butter plus 2 tablespoons all-purpose flour baking powder salt sugar large egg large egg yolks pure vanilla extract milk blueberries"
+ },
+ {
+  "id": "blood-orange-poppy-seed-pull-apart-bread",
+  "title": "Blood Orange Poppy Seed Pull-Apart Bread",
+  "description": "A yeasted pull-apart loaf layered with blood orange zest, sugar and poppy seeds, finished with a blood orange icing.",
+  "cuisine": "American",
+  "type": "Bread",
+  "uploaded_by": null,
+  "tags": [
+   "blood orange",
+   "citrus",
+   "poppy seed",
+   "sea level",
+   "yeast bread"
+  ],
+  "total_time": "",
+  "photo": "images/blood-orange-poppy-seed-pull-apart-bread-dish.jpg",
+  "added": "2026-12-02",
+  "search": "blood orange poppy seed pull-apart bread a yeasted pull-apart loaf layered with blood orange zest, sugar and poppy seeds, finished with a blood orange icing. american bread   blood orange citrus poppy seed sea level yeast bread granulated sugar grated blood orange zest poppy seeds salt all-purpose flour recipe pull-apart bread dough unsalted butter to 4 tbsp blood orange juice unsalted butter triple sec pure vanilla extract salt confectioners' sugar"
+ },
+ {
+  "id": "banana-nut-bread",
+  "title": "Banana Nut Bread",
+  "description": "A simple banana bread with chopped nuts and a little sour cream, baked in a loaf pan.",
+  "cuisine": "American",
+  "type": "Quick Bread",
+  "uploaded_by": null,
+  "tags": [
+   "banana",
+   "bread",
+   "handwritten",
+   "nuts",
+   "sea level"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-12-02",
+  "search": "banana nut bread a simple banana bread with chopped nuts and a little sour cream, baked in a loaf pan. american quick bread   banana bread handwritten nuts sea level sugar butter eggs bananas sour cream flour salt baking soda nuts"
+ },
+ {
+  "id": "banana-crumb-pudding",
+  "title": "Banana Crumb Pudding",
+  "description": "A thick, creamy southern banana pudding layered with vanilla wafers and fresh bananas, topped with whipped cream.",
+  "cuisine": "American",
+  "type": "Pudding",
+  "uploaded_by": null,
+  "tags": [
+   "banana",
+   "dessert",
+   "make ahead",
+   "sea level",
+   "vanilla wafers"
+  ],
+  "total_time": "",
+  "photo": "images/banana-crumb-pudding-dish.jpg",
+  "added": "2026-12-02",
+  "search": "banana crumb pudding a thick, creamy southern banana pudding layered with vanilla wafers and fresh bananas, topped with whipped cream. american pudding  yvonnia butner banana dessert make ahead sea level vanilla wafers sugar cornstarch 2% milk large egg yolks butter vanilla extract kosher salt vanilla wafers medium bananas heavy whipping cream sugar"
+ },
+ {
   "id": "roasted-garlic-tzatziki",
   "title": "Roasted Garlic Tzatziki",
   "description": "A creamy dip made with roasted garlic, yogurt, cucumber, and herbs.",

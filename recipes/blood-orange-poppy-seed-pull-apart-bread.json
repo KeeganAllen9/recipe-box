@@ -1,0 +1,157 @@
+{
+  "id": "blood-orange-poppy-seed-pull-apart-bread",
+  "title": "Blood Orange Poppy Seed Pull-Apart Bread",
+  "description": "A yeasted pull-apart loaf layered with blood orange zest, sugar and poppy seeds, finished with a blood orange icing.",
+  "cuisine": "American",
+  "type": "Bread",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Cookbook page",
+  "source_url": null,
+  "yield": "One 9 in [23 cm] loaf",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "350°F [180°C]",
+  "tags": [
+    "blood orange",
+    "citrus",
+    "poppy seed",
+    "sea level",
+    "yeast bread"
+  ],
+  "ingredients": [
+    {
+      "section": "FILLING",
+      "items": [
+        {
+          "amount": "3/4",
+          "unit": "cup",
+          "item": "granulated sugar",
+          "note": "(150 g)"
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "grated blood orange zest",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "poppy seeds",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "pinch",
+          "item": "salt",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "ASSEMBLY",
+      "items": [
+        {
+          "amount": "",
+          "unit": "",
+          "item": "all-purpose flour",
+          "note": "for dusting"
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "recipe Pull-Apart Bread Dough",
+          "note": "(page 269)"
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "unsalted butter",
+          "note": "melted and cooled slightly"
+        }
+      ]
+    },
+    {
+      "section": "ICING",
+      "items": [
+        {
+          "amount": "2",
+          "unit": "",
+          "item": "to 4 tbsp blood orange juice",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "unsalted butter",
+          "note": "melted"
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "triple sec",
+          "note": "(optional)"
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "pure vanilla extract",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "pinch",
+          "item": "salt",
+          "note": ""
+        },
+        {
+          "amount": "1 1/2",
+          "unit": "cup",
+          "item": "confectioners' sugar",
+          "note": "(180 g)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "FOR THE FILLING",
+      "steps": [
+        "In a small bowl, mix together the granulated sugar, orange zest, poppy seeds, and salt."
+      ]
+    },
+    {
+      "section": "TO ASSEMBLE AND BAKE",
+      "steps": [
+        "Line a 9 by 4 by 4 in [23 by 10 by 10 cm] Pullman pan with a parchment sling (see page 14).",
+        "Generously flour your work surface. Roll out the dough into a 12 by 20 in [30.5 by 50 cm] rectangle with a short edge facing you. With a pastry brush, spread the melted butter evenly over the dough. Sprinkle the filling over the dough evenly and press gently into the butter so it adheres.",
+        "Using a pastry wheel or pizza cutter, cut the dough crosswise into five strips about 4 by 12 in [10 by 30.5 cm] each. Stack the five rectangles on top of each other.",
+        "Slice the stack of rectangles crosswise to create six equal strips, about 4 in [10 cm] long and 2 in [5 cm] wide. Fit these layered strips into the prepared loaf pan side by side, cut edges facing up (it will be a tight fit, but it is okay to press them close together). See how-to photos, page 140. Loosely cover the pan with plastic wrap and let the dough rise in a warm place until almost doubled in size, 45 to 60 minutes. (The bread can also do a slow rise in the refrigerator overnight; see page 136.)",
+        "Position an oven rack in the middle of the oven and preheat the oven to 350°F [180°C].",
+        "Bake the bread until the top is golden brown and the bread registers 195°F [92°C] on an instant-read thermometer, 40 to 50 minutes. Check the bread halfway through baking; if the top is browning too quickly, cover loosely with a piece of foil. Transfer the pan to a wire rack set over a piece of parchment paper."
+      ]
+    },
+    {
+      "section": "FOR THE ICING",
+      "steps": [
+        "While the bread is baking, in a medium bowl, whisk together 2 tablespoons of the orange juice, the melted butter, triple sec, if using, vanilla, and salt. Add the confectioners' sugar and mix together, then whisk until well combined and smooth. Add more orange juice, 1 tablespoon at a time, to thin the icing, if desired; it should be thick but pourable.",
+        "Immediately after transferring the pan to the wire rack, set over a piece of parchment paper to catch any drips. Pour half of the icing over the bread, then let it sit in the pan for 15 minutes. Use the sling to gently remove the loaf from the pan, then drizzle the remaining icing over the loaf. Let cool slightly before pulling apart and eating."
+      ]
+    }
+  ],
+  "notes": [
+    "This bread is best eaten the same day it's made, but it can be stored in an airtight container in the refrigerator for up to 2 days.",
+    "Variation, Lemon Poppy Seed Pull-Apart Bread: replace the orange zest and juice with lemon."
+  ],
+  "photo": "images/blood-orange-poppy-seed-pull-apart-bread-dish.jpg",
+  "images": [
+    "images/blood-orange-poppy-seed-pull-apart-bread.jpg"
+  ],
+  "originals": [
+    "originals/blood-orange-poppy-seed-pull-apart-bread.jpeg"
+  ],
+  "added": "2026-12-02",
+  "photo_raw": "images/blood-orange-poppy-seed-pull-apart-bread-dish-raw.jpg"
+}

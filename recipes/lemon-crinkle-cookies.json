@@ -1,0 +1,116 @@
+{
+  "id": "lemon-crinkle-cookies",
+  "title": "Lemon Crinkle Cookies",
+  "description": "Soft lemon cookies rolled in powdered sugar so they crack into a crinkled top as they bake.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Printed recipe",
+  "source_url": null,
+  "yield": "2-3 dozen",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "350°F",
+  "tags": [
+    "cookies",
+    "crinkle",
+    "lemon",
+    "sea level"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "butter",
+          "note": "softened"
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "granulated sugar",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "tsp",
+          "item": "vanilla extract",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "whole egg",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "lemon zest",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "fresh lemon juice",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "tsp",
+          "item": "salt",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "tsp",
+          "item": "baking powder",
+          "note": ""
+        },
+        {
+          "amount": "1/8",
+          "unit": "tsp",
+          "item": "baking soda",
+          "note": ""
+        },
+        {
+          "amount": "1-1/2",
+          "unit": "cup",
+          "item": "all-purpose flour",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "powdered sugar",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Preheat oven to 350 degrees. Grease light colored baking sheets with non-stick cooking spray and set aside.",
+        "In a large bowl, cream butter and sugar together until light and fluffy. Whip in vanilla, egg, lemon zest, and juice. Scrape sides and mix again.",
+        "Stir in all dry ingredients slowly until just combined, excluding the powdered sugar. Scrape sides of bowl and mix again briefly.",
+        "Pour powdered sugar onto a large plate. Roll a heaping teaspoon of dough into a ball and roll in powdered sugar. Place on baking sheet and repeat with remaining dough.",
+        "Bake for 9-11 minutes or until bottoms begin to barely brown and cookies look matte {not melty or shiny}. Remove from oven and cool cookies about 3 minutes before transferring to cooling rack."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": null,
+  "images": [
+    "images/lemon-crinkle-cookies.jpg"
+  ],
+  "originals": [
+    "originals/lemon-crinkle-cookies.pdf"
+  ],
+  "added": "2026-12-02"
+}

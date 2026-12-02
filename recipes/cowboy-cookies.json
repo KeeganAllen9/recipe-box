@@ -1,0 +1,118 @@
+{
+  "id": "cowboy-cookies",
+  "title": "Cowboy Cookies",
+  "description": "Oatmeal cookies with chocolate chips or M&M's, dropped by the teaspoon.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": null,
+  "author": "Colleen Heimes",
+  "source": "Cookbook page",
+  "source_url": null,
+  "yield": "",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "350°",
+  "tags": [
+    "chocolate chip",
+    "cookies",
+    "oatmeal",
+    "sea level"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "shortening",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "white sugar",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "brown sugar",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "",
+          "item": "eggs",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "cup",
+          "item": "flour",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "bag chocolate chips or M & M's",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "tsp",
+          "item": "salt",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "tsp",
+          "item": "baking powder",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "cup",
+          "item": "oatmeal",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "vanilla",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "baking soda",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Preheat oven to 350°.",
+        "Blend shortening and sugars.",
+        "Add eggs and beat until light and fluffy.",
+        "Sift in dry ingredients, mix well.",
+        "Add oatmeal, vanilla and chocolate chips/M&M's.",
+        "Drop by teaspoon onto greased cookie sheet.",
+        "Bake for 15 minutes."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": null,
+  "images": [
+    "images/cowboy-cookies.jpg"
+  ],
+  "originals": [
+    "originals/cowboy-cookies.pdf"
+  ],
+  "added": "2026-12-02"
+}

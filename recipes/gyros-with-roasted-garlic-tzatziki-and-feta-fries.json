@@ -1,0 +1,176 @@
+{
+  "id": "gyros-with-roasted-garlic-tzatziki-and-feta-fries",
+  "title": "Gyros with Roasted Garlic Tzatziki and Feta Fries",
+  "description": "Marinated oven-roasted chicken stuffed into warm pitas with garlicky feta fries, tzatziki, pickled red onions and radishes.",
+  "cuisine": "Greek",
+  "type": "Sandwich",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Cookbook page",
+  "source_url": null,
+  "yield": "Serves 4 to 6",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "425°F, then 400°F",
+  "tags": [
+    "chicken",
+    "fries",
+    "gyro",
+    "pita"
+  ],
+  "ingredients": [
+    {
+      "section": "CHICKEN",
+      "items": [
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "plain full-fat Greek yogurt",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "extra-virgin olive oil",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "fresh lemon juice",
+          "note": ""
+        },
+        {
+          "amount": "5",
+          "unit": "",
+          "item": "garlic cloves",
+          "note": "finely minced or grated"
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "smoked paprika",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "chopped fresh oregano",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "kosher salt and freshly ground pepper",
+          "note": ""
+        },
+        {
+          "amount": "1 1/2",
+          "unit": "lb",
+          "item": "boneless, skinless chicken breast",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "FETA FRIES",
+      "items": [
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "extra-virgin olive oil",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "",
+          "item": "garlic cloves",
+          "note": "minced or grated"
+        },
+        {
+          "amount": "3",
+          "unit": "tbsp",
+          "item": "chopped fresh oregano",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "",
+          "item": "to 1 tsp cayenne",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "kosher salt and freshly ground pepper",
+          "note": ""
+        },
+        {
+          "amount": "4",
+          "unit": "",
+          "item": "medium russet potatoes",
+          "note": "cut into 1/4-inch-thick matchsticks"
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "crumbled feta cheese",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "FOR SERVING",
+      "items": [
+        {
+          "amount": "4",
+          "unit": "",
+          "item": "to 6 fresh pitas",
+          "note": "warmed"
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "roasted Garlic Tzatziki",
+          "note": "(page 136)"
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "pickled red onions",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "sliced radishes",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "In a 9 x 13-inch baking dish, combine the yogurt, olive oil, lemon juice, garlic, paprika, oregano, and a pinch each of salt and pepper. Add the chicken and toss to coat.",
+        "Cover and marinate in the fridge for at least 2 hours or up to 12 hours.",
+        "Preheat the oven to 425°F. Remove the chicken from the fridge and let it sit at room temperature while the oven preheats.",
+        "Transfer the chicken to the oven and roast for 20 to 25 minutes, or until cooked through. Remove from the oven and let cool for 5 minutes. Shred the chicken with two forks or thinly slice it.",
+        "Meanwhile, in a small bowl, whisk together the olive oil, garlic, oregano, cayenne, and salt and pepper to taste. Place the potato matchsticks in a large bowl and pour half the garlic mixture over them. Gently toss to coat.",
+        "Divide the fries between two baking sheets, arranging them in a single layer. Bake with the chicken for 15 to 20 minutes, then flip, reduce the oven temperature to 400°F, and bake for 15 to 20 minutes more. Remove from the oven and toss with the remaining garlic mix and the feta.",
+        "Stuff the chicken inside the warm pitas and serve with the fries, tzatziki, pickled red onions, and radishes."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": null,
+  "images": [
+    "images/gyros-with-roasted-garlic-tzatziki-and-feta-fries.jpg"
+  ],
+  "originals": [
+    "originals/gyros-with-roasted-garlic-tzatziki-and-feta-fries.pdf"
+  ],
+  "added": "2026-12-02"
+}

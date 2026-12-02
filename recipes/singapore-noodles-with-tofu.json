@@ -1,0 +1,120 @@
+{
+  "id": "singapore-noodles-with-tofu",
+  "title": "Singapore Noodles with Tofu",
+  "description": "Curried rice noodles with crispy tofu, vegetables and bean sprouts.",
+  "cuisine": "Singaporean",
+  "type": "Noodles",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Food Network Magazine",
+  "source_url": null,
+  "yield": "4 servings",
+  "prep_time": "40 min",
+  "cook_time": "",
+  "total_time": "40 min",
+  "oven": "",
+  "tags": [
+    "curry",
+    "tofu"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "8",
+          "unit": "oz",
+          "item": "thin rice noodles",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "vegetable oil",
+          "note": ""
+        },
+        {
+          "amount": "1 14-",
+          "unit": "oz",
+          "item": "package firm tofu",
+          "note": "cut into 1/2-inch cubes"
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "kosher salt",
+          "note": ""
+        },
+        {
+          "amount": "4",
+          "unit": "",
+          "item": "scallions",
+          "note": "cut into 2-inch pieces"
+        },
+        {
+          "amount": "2",
+          "unit": "",
+          "item": "stalks celery",
+          "note": "thinly sliced"
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "red bell pepper",
+          "note": "thinly sliced"
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "madras curry powder",
+          "note": ""
+        },
+        {
+          "amount": "3",
+          "unit": "tbsp",
+          "item": "soy sauce",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "low-sodium chicken or vegetable broth",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "juice of 1/2 lime",
+          "note": "plus wedges for serving"
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "mung bean sprouts",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Put the noodles in a large bowl, cover with hot water and soak until just softened, about 4 minutes. Drain and rinse under cold water; set aside.",
+        "Meanwhile, heat 2 tablespoons vegetable oil in a large nonstick skillet over high heat. Add the tofu in a single layer and cook, undisturbed, until golden on the bottom, about 4 minutes. Toss gently with a spatula and cook, tossing occasionally, until golden all over, about 4 more minutes; season with salt. Add 1 more tablespoon oil, the scallions, celery and bell pepper and cook, stirring, until the vegetables are crisp-tender, about 2 minutes. Add 1 tablespoon curry powder and season with salt; stir until the vegetables are coated and the curry powder is lightly toasted, about 1 minute. Transfer the tofu and vegetables to a bowl.",
+        "Add the remaining 1 tablespoon vegetable oil and 1 tablespoon curry powder to the skillet. Add the drained noodles and cook, tossing, until they turn yellow, 1 to 2 minutes. Add the tofu mixture, soy sauce and chicken broth and cook, tossing, until most of the liquid evaporates, 1 to 2 minutes. Stir in the lime juice and season with salt. Divide among bowls; top with the bean sprouts and serve with lime wedges."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": "images/singapore-noodles-with-tofu-dish.jpg",
+  "images": [
+    "images/singapore-noodles-with-tofu.jpg",
+    "images/singapore-noodles-with-tofu-2.jpg"
+  ],
+  "originals": [
+    "originals/singapore-noodles-with-tofu.pdf"
+  ],
+  "added": "2026-12-02",
+  "photo_raw": "images/singapore-noodles-with-tofu-dish-raw.jpg"
+}

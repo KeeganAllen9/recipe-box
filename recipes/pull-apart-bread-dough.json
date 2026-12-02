@@ -1,0 +1,103 @@
+{
+  "id": "pull-apart-bread-dough",
+  "title": "Pull-Apart Bread Dough",
+  "description": "Enriched, overnight-rested dough that is the base for pull-apart breads.",
+  "cuisine": "American",
+  "type": "Bread dough",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Cookbook page (p. 95)",
+  "source_url": null,
+  "yield": "about 2 lbs [910 g] of dough",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "",
+  "tags": [
+    "bread",
+    "dough",
+    "sea level",
+    "yeast"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "[120 g] warm milk (100 to 110°F [35 to 42°C])",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tsp",
+          "item": "active dry yeast",
+          "note": ""
+        },
+        {
+          "amount": "3",
+          "unit": "",
+          "item": "large eggs",
+          "note": "at room temperature"
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "honey",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "granulated sugar",
+          "note": ""
+        },
+        {
+          "amount": "1 1/2",
+          "unit": "tsp",
+          "item": "salt",
+          "note": ""
+        },
+        {
+          "amount": "3",
+          "unit": "cup",
+          "item": "plus 2 tbsp all-purpose flour",
+          "note": "[444 g], plus more for dusting"
+        },
+        {
+          "amount": "8",
+          "unit": "tbsp",
+          "item": "unsalted butter",
+          "note": "[1 stick or 113 g], cut into 8 pieces, at room temperature"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Grease a large bowl. In the bowl of a stand mixer fitted with a paddle, combine the milk and yeast on low speed. Let sit until the yeast has dissolved, about 5 minutes.",
+        "Add the eggs, honey, granulated sugar, and salt and mix until well combined.",
+        "Add the flour, mixing on low speed until incorporated, 1 to 2 minutes.",
+        "Add the butter, one piece at a time. When all the butter has been added, increase the speed to medium and beat the butter into the dough until all the little butter pieces are incorporated, 1 minute.",
+        "Transfer the dough to the prepared bowl. The dough will be very sticky and you will need a spatula to scrape the dough into the bowl.",
+        "Cover the bowl with plastic wrap and let the dough rise for 30 minutes. Remove the plastic wrap and place your fingers or a spatula underneath the dough to gently pull the dough up and fold it over itself. Give the bowl a quarter turn and fold the dough over again. Repeat six to eight more times, until all the dough has been folded over on itself.",
+        "Cover the bowl with plastic wrap and let the dough rise for 30 minutes. Repeat this series of folding the dough three more times, every 30 minutes, for a rise time of 2 hours.",
+        "Tightly cover the bowl with plastic wrap and refrigerate overnight or up to 3 days."
+      ]
+    }
+  ],
+  "notes": [
+    "Carrot Sweet Dough variation: after the butter is incorporated into the dough, add 1 1/2 cups [150 g] finely grated carrots and mix until well distributed. Proceed with the recipe as written."
+  ],
+  "photo": null,
+  "images": [
+    "images/pull-apart-bread-dough.jpg"
+  ],
+  "originals": [
+    "originals/pull-apart-bread-dough.heic"
+  ],
+  "added": "2026-12-02"
+}

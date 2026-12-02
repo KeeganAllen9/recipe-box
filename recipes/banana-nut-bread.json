@@ -1,0 +1,104 @@
+{
+  "id": "banana-nut-bread",
+  "title": "Banana Nut Bread",
+  "description": "A simple banana bread with chopped nuts and a little sour cream, baked in a loaf pan.",
+  "cuisine": "American",
+  "type": "Quick Bread",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Handwritten card",
+  "source_url": null,
+  "yield": "",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "350°F",
+  "tags": [
+    "banana",
+    "bread",
+    "handwritten",
+    "nuts",
+    "sea level"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "sugar",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "butter",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "",
+          "item": "eggs",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "bananas",
+          "note": "about 3 bananas"
+        },
+        {
+          "amount": "4",
+          "unit": "tbsp",
+          "item": "sour cream",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "cup",
+          "item": "flour",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "tsp",
+          "item": "salt",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "baking soda",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "nuts",
+          "note": "chopped"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Heat oven to 350°F.",
+        "Mix all ingredients.",
+        "Bake in a greased and floured loaf pan for 1 hour.",
+        "Turn out on wax paper."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": null,
+  "images": [
+    "images/banana-nut-bread.jpg"
+  ],
+  "originals": [
+    "originals/banana-nut-bread.heic"
+  ],
+  "added": "2026-12-02"
+}

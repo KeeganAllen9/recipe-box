@@ -1,0 +1,110 @@
+{
+  "id": "peanut-butter-temptations",
+  "title": "Peanut Butter Temptations",
+  "description": "Peanut butter cookies baked in mini muffin tins with a Reese's cup pressed in the middle.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": null,
+  "author": "Sue Traux",
+  "source": "Cookbook page",
+  "source_url": null,
+  "yield": "48 cookies",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "375°",
+  "tags": [
+    "chocolate",
+    "cookies",
+    "peanut butter",
+    "sea level"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "butter",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "peanut butter",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "sugar",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "brown sugar",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "egg",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "vanilla",
+          "note": ""
+        },
+        {
+          "amount": "1 1/4",
+          "unit": "cup",
+          "item": "flour",
+          "note": ""
+        },
+        {
+          "amount": "3/4",
+          "unit": "tsp",
+          "item": "baking soda",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "tsp",
+          "item": "salt",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Preheat oven to 375°.",
+        "Cream together butter, peanut butter, sugar and brown sugar.",
+        "Beat in egg and vanilla.",
+        "In large mixing bowl mix flour, baking soda and salt.",
+        "Mix in creamed ingredients.",
+        "Shape dough into 1\" balls.",
+        "Place in ungreased mini muffin tins.",
+        "Bake 8-10 minutes.",
+        "Remove from oven immediately.",
+        "Press a mini Reeses cup into each until only the top shows.",
+        "Let set awhile before removing from tins."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": null,
+  "images": [
+    "images/peanut-butter-temptations.jpg"
+  ],
+  "originals": [
+    "originals/peanut-butter-temptations.pdf"
+  ],
+  "added": "2026-12-02"
+}
