@@ -111,7 +111,7 @@
       <a class="back" href="#/">&larr; All recipes</a>
       <article class="recipe">
         <header${r.photo ? ' class="has-photo"' : ''}>
-          ${r.photo ? `<img class="hero" src="${esc(r.photo)}" alt="${esc(r.title)}">` : ''}
+          ${r.photo ? `<img class="hero" src="${esc(r.photo)}" alt="${esc(r.title)}">` : ''}${r.photo && r.photo_generated ? `<p class="hero-note">Picture made by AI from the recipe, not a photo of this dish</p>` : ''}
           <p class="kicker">${esc([r.cuisine, r.type].filter(Boolean).join(DOT))}</p>
           <h1>${esc(r.title)}</h1>
           ${r.description ? `<p class="desc">${esc(r.description)}</p>` : ''}

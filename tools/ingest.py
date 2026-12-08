@@ -34,9 +34,14 @@ A photo of the finished dish can go in a recipe's subfolder as dish.jpg. Without
 model looks for a food photo on the recipe itself (magazine pages, printouts) and crops it.
 The untouched source files are moved to originals/, named after the recipe.
 
-Model settings: RECIPE_OLLAMA (default http://ihatewindows:11434), RECIPE_MODEL (default qwen3.5:9b).
+Reading and checking run through Claude Code in headless mode (claude -p), on the Claude plan it is signed in
+with. Settings: RECIPE_MODEL (default sonnet), RECIPE_CHECK_MODEL (default: same), RECIPE_CLAUDE (path to claude),
+RECIPE_IMAGES (the desktop GPU gate, for photo touch-ups and new dish pictures).
+
+    python tools/ingest.py --redo [IDS]   read published recipes again from their originals (no ids: all of them)
+    python tools/ingest.py --make-pictures [IDS]   AI dish picture, checked by Claude (no ids: recipes without a photo)
 """
-import argparse, base64, datetime, hashlib, html as htmllib, io, json, os, re, shutil, subprocess, sys, tempfile, unicodedata
+import argparse, base64, datetime, hashlib, html as htmllib, io, json, os, re, shutil, subprocess, sys, tempfile, time, unicodedata
 from urllib.parse import urljoin, urlparse
 from pathlib import Path
 
@@ -57,12 +62,14 @@ IMAGES = ROOT / "images"
 ORIGINALS = ROOT / "originals"
 REPO = "KeeganAllen9/recipe-box"
 GH_USER = "KeeganAllen9"
-OLLAMA = os.environ.get("RECIPE_OLLAMA", "http://ihatewindows:11434").rstrip("/")
-IMAGE_SERVER = os.environ.get("RECIPE_IMAGES", OLLAMA).rstrip("/")  # the GPU gate on the desktop
+IMAGE_SERVER = os.environ.get("RECIPE_IMAGES", "http://ihatewindows:11434").rstrip("/")  # the GPU gate on the desktop
+CLAUDE = os.environ.get("RECIPE_CLAUDE") or shutil.which("claude") or str(Path.home() / ".local/bin/claude")
 # how much the AI touch-up may change a photo (0-1). Above ~0.35 it starts changing the food itself.
 AI_STRENGTH = float(os.environ.get("RECIPE_AI_STRENGTH", "0.25"))
-MODEL = os.environ.get("RECIPE_MODEL", "qwen3.5:9b")
-NUM_CTX = int(os.environ.get("RECIPE_NUM_CTX", "32768"))  # match how the 9b is normally loaded, so it never has to reload
+MODEL = os.environ.get("RECIPE_MODEL", "sonnet")  # Haiku made real amount mistakes in testing (1/2 cup read as 1 1/2)
+CHECK_MODEL = os.environ.get("RECIPE_CHECK_MODEL", MODEL)
+OCR_CHECK = os.environ.get("RECIPE_OCR_CHECK", "0") == "1"  # the old OCR cross-check, built for the local 9b
+USAGE = {"calls": 0, "cost_usd": 0.0}  # what Claude Code reports, for the end-of-run line
 
 IMG_EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".gif", ".bmp", ".tif", ".tiff"}
 TXT_EXT = {".txt", ".md"}
@@ -135,7 +142,10 @@ Rules:
   serving suggestions or optional swaps.
 - notes: tips, variations, storage or substitutions actually written on the recipe (boxed tips count), each a short
   sentence. The story or intro paragraph above a recipe isn't a note, except for a concrete cooking tip inside it.
-  Never add your own tips, and never comment on the recipe itself. Usually this is [].
+  Never add your own tips, and never comment on the recipe itself. Nutrition facts and calorie counts are not
+  notes. Usually this is [].
+- Before answering, go through the original line by line and make sure every ingredient line is in ingredients,
+  including repeated items (salt in both the crust and the filling is two lines), optional parts and sub-recipes.
 - is_recipe: false only if the input clearly isn't a recipe."""
 
 
@@ -239,8 +249,9 @@ CHECK_SCHEMA = {
     "type": "object",
     "properties": {k: {"type": "array", "items": STR} for k in (
         "missing_ingredients", "invented_ingredients", "wrong_amounts", "missing_steps", "invented_steps", "other_problems")}
-    | {"verdict": {"type": "string", "enum": ["correct", "minor_issues", "wrong"]}},
-    "required": ["missing_ingredients", "invented_ingredients", "wrong_amounts", "missing_steps", "invented_steps",
+    | {"verdict": {"type": "string", "enum": ["correct", "minor_issues", "wrong"]},
+       "original_ingredient_lines": {"type": "array", "items": STR}},
+    "required": ["original_ingredient_lines", "missing_ingredients", "invented_ingredients", "wrong_amounts", "missing_steps", "invented_steps",
                  "other_problems", "verdict"],
 }
 CHECK_PROMPT = """You are proofreading someone else's transcription of a recipe. The ORIGINAL is attached (image or text).
@@ -248,7 +259,11 @@ Compare the transcription against the original line by line, and report only rea
 
 TRANSCRIPTION:
 {card}
-
+{hint}
+First, original_ingredient_lines: copy every ingredient line from the ORIGINAL yourself, exactly as written, in order,
+one per entry: every section, optional parts and sub-recipes, and repeated items each time they appear. Don't look
+at the transcription while doing this. Leave out headings and anything that isn't an ingredient line.
+Then compare:
 - missing_ingredients: ingredients on the original that the transcription left out.
 - invented_ingredients: ingredients in the transcription that are not on the original.
 - wrong_amounts: amounts that don't match the original, as "item: original X, transcription Y".
@@ -287,16 +302,82 @@ def card_text(r):
     return "\n".join(lines)
 
 
+PANTRY = ["salt", "pepper", "sugar", "brown sugar", "butter", "flour", "vanilla", "egg", "oil", "milk", "baking soda",
+          "baking powder", "cinnamon", "garlic", "onion", "honey", "lemon juice", "cornstarch", "nutmeg"]
+
+
+def unlisted_in_steps(r):
+    """Everyday ingredients the steps use that the ingredient list doesn't have: a hint for the checker."""
+    items = " ".join(i["item"] + " " + i["note"] for sec in r["ingredients"] for i in sec["items"]).lower()
+    steps = " ".join(st for sec in r["instructions"] for st in sec["steps"]).lower()
+    out = []
+    for w in PANTRY:
+        if re.search(rf"\b{w}s?\b", steps) and not re.search(rf"\b{w}", items) and not any(w in o and w != o for o in out):
+            if w == "salt" and re.search(r"salted water|pinch of salt|salt to taste|salt and pepper to taste", steps):
+                continue
+            out.append(w)
+    return out
+
+
+FRACS = {"\u00bd": " 1/2", "\u00bc": " 1/4", "\u00be": " 3/4", "\u2153": " 1/3", "\u2154": " 2/3", "\u215b": " 1/8",
+         "\u215c": " 3/8", "\u215d": " 5/8", "\u215e": " 7/8"}
+
+
+def lead_amount(t):
+    """The amount a line starts with, normalised: '1 1/2', '1/8', '2-3'. '' if it starts with a word."""
+    t = str(t or "")
+    for k, v in FRACS.items():
+        t = t.replace(k, v)
+    t = t.replace("\u2013", "-").replace("\u2044", "/")
+    m = re.match(r"\s*(\d+(?:\s*/\s*\d+)?(?:\s+\d+\s*/\s*\d+)?(?:\s*(?:-|to)\s*\d+(?:\s*/\s*\d+)?(?:\s+\d+/\d+)?)?)", t)
+    if not m:
+        return ""
+    a = re.sub(r"\s*/\s*", "/", m.group(1))
+    a = re.sub(r"\s*(?:-|to)\s*", "-", a)
+    return re.sub(r"\s+", " ", a).strip()
+
+
+def inventory_problems(r, lines):
+    """Compare the checker's own copy of the original's ingredient lines with the card. Returns (missing, wrong)."""
+    card = [(i, keywords(i["item"] + " " + i["note"]) or keywords(i["item"])) for sec in r["ingredients"] for i in sec["items"]]
+    used, missing, wrong = set(), [], []
+    for line in lines:
+        lw = keywords(line)
+        if not lw:
+            continue
+        best, bs = None, 0.0
+        for k, (i, iw) in enumerate(card):
+            if k in used or not iw:
+                continue
+            sc = len(lw & iw) / len(keywords(i["item"]) or iw)
+            if sc > bs:
+                best, bs = k, sc
+        if best is None or bs < 0.5:
+            missing.append(s(line))
+            continue
+        used.add(best)
+        i = card[best][0]
+        want, got = lead_amount(line), lead_amount(i["amount"])
+        if want and got and want != got:
+            wrong.append(f"{i['item']}: original '{s(line)}', card '{i['amount']} {i['unit']}'".strip())
+    return missing, wrong
+
+
 def check(r, imgs, texts):
-    """Second, separate pass: the model proofreads the transcription against the original.
-    Returns (ok, problems). ok means nothing serious was found."""
-    prompt = CHECK_PROMPT.format(card=card_text(r))
+    """Second, separate pass: the model proofreads the transcription against the original, and also copies out the
+    original's ingredient lines itself, which are matched against the card here. Returns (ok, problems)."""
+    unl = unlisted_in_steps(r)
+    hint = (f"\nNote: the steps use {', '.join(unl)}, which the transcription's ingredient list doesn't have. Look for "
+            "it on the original carefully (it may be listed twice, in different sections).\n") if unl else ""
+    prompt = CHECK_PROMPT.format(card=card_text(r), hint=hint)
     if texts:
         prompt += "\n\nORIGINAL (text):\n" + "\n\n".join(texts)[:20000]
     try:
-        d = ask(prompt, imgs, CHECK_SCHEMA)
+        d = ask(prompt, imgs, CHECK_SCHEMA, model=CHECK_MODEL)
     except Exception as e:
         return False, [f"the check itself failed ({e})"]
+    lines = d.get("original_ingredient_lines") or []
+    inv_missing, inv_wrong = inventory_problems(r, lines) if lines else ([], [])
     d = filter_check(d, r, texts)
     if d.get("wrong_amounts"):
         d["wrong_amounts"] = confirm_amounts(d["wrong_amounts"], r, imgs, texts)
@@ -309,6 +390,12 @@ def check(r, imgs, texts):
             if s(x):
                 problems.append(f"{label}: {s(x)}")
                 serious = serious or k in SERIOUS
+    for x in inv_missing:
+        problems.append(f"missing ingredient (in the checker's own read of the original): {x}")
+        serious = True
+    for x in inv_wrong:
+        problems.append(f"amount differs from the checker's own read: {x}")
+        serious = True
     if not r["ingredients"] or not r["instructions"]:
         problems.insert(0, "the ingredients or the steps came back empty")
         serious = True
@@ -907,7 +994,7 @@ def verify(r, imgs, texts, note=None, log=print):
     log("  Checking it against the original...")
     ok, problems = check(r, imgs, texts)
     blank_unstated_times(r, problems)
-    hard = crosscheck(r, imgs, texts, log)
+    hard = crosscheck(r, imgs, texts, log) if OCR_CHECK else []
     if hard:
         ok, problems = False, hard + problems
     if ok:
@@ -928,7 +1015,7 @@ def verify(r, imgs, texts, note=None, log=print):
     log("  Checking the second read...")
     ok, problems = check(r, imgs, texts)
     blank_unstated_times(r, problems)
-    hard = crosscheck(r, imgs, texts, log)
+    hard = crosscheck(r, imgs, texts, log) if OCR_CHECK else []
     if hard:
         ok, problems = False, hard + problems
     if ok:
@@ -955,15 +1042,74 @@ def hold(path, r, problems):
     print(f"  Held for review in drop/_review ({len(problems)} problem{'s' if len(problems) != 1 else ''}).")
 
 
-def ask(prompt, imgs, schema):
-    msg = {"role": "user", "content": prompt}
-    if imgs:
-        msg["images"] = [b64jpeg(im) for im in imgs]
-    body = {"model": MODEL, "messages": [msg], "stream": False, "think": False, "format": schema,
-            "options": {"temperature": 0, "num_ctx": NUM_CTX}}
-    r = requests.post(f"{OLLAMA}/api/chat", json=body, timeout=900)
-    r.raise_for_status()
-    return json.loads(r.json()["message"]["content"])
+TILE = 2200  # pages bigger than this (photos of magazine pages, scans) also go in as zoomed-in tiles of about this size
+
+
+def tiles(im, size=TILE, overlap=0.1):
+    """Overlapping pieces of a big page, so small print survives the model's ~1568 px image limit."""
+    W, H = im.size
+    cols, rows = max(1, -(-W // size)), max(1, -(-H // size))
+    if cols * rows == 1:
+        return []
+    tw, th = W / cols, H / rows
+    out = []
+    for y in range(rows):
+        for x in range(cols):
+            out.append(im.crop((int(max(0, x * tw - overlap * tw)), int(max(0, y * th - overlap * th)),
+                                int(min(W, (x + 1) * tw + overlap * tw)), int(min(H, (y + 1) * th + overlap * th)))))
+    return out[:12]
+
+
+def ask(prompt, imgs, schema, model=None, tries=3, zoom=True):
+    """One headless Claude Code call: the pictures and the prompt go in as a single message, and the
+    reply comes back as JSON matching schema. No tools, no session saved, run outside the repo."""
+    pics, zoomed = [], False
+    for im in imgs:
+        pics.append(im)
+        t = tiles(im) if zoom else []
+        pics += t
+        zoomed = zoomed or bool(t)
+    content = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": b64jpeg(im)}}
+               for im in pics]
+    if zoomed:
+        prompt = ("About the pictures: big pages are sent whole first, then as overlapping zoomed-in pieces of that "
+                  "same page, left to right and top to bottom, so small print can be read. Use the pieces to read "
+                  "every line, but they are the same page: never count a line twice because it appears in two "
+                  "pieces. The same line can legitimately appear twice on a page (salt in two sections); keep both "
+                  "when the whole page shows both.\n\n" + prompt)
+    content.append({"type": "text", "text": prompt})
+    msg = json.dumps({"type": "user", "message": {"role": "user", "content": content}})
+    cmd = [CLAUDE, "-p", "--model", model or MODEL, "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
+           "--json-schema", json.dumps(schema), "--tools", "", "--no-session-persistence",
+           "--system-prompt", "You turn recipes into structured data. Answer only with the requested JSON."]
+    last = None
+    for attempt in range(tries):
+        p = subprocess.run(cmd, input=msg + "\n", capture_output=True, text=True, encoding="utf-8",
+                           cwd=tempfile.gettempdir(), timeout=900)
+        try:
+            out = json.loads(p.stdout.strip().splitlines()[-1]) if p.stdout.strip() else {}
+        except json.JSONDecodeError:
+            out = {}
+        if isinstance(out, list):  # some versions print every event; the last one is the result
+            out = out[-1]
+        USAGE["calls"] += 1
+        USAGE["cost_usd"] += float(out.get("total_cost_usd") or 0)
+        if out.get("is_error") or p.returncode != 0:
+            last = (out.get("result") or p.stderr or p.stdout or f"exit {p.returncode}").strip()[-400:]
+            if re.search(r"limit|rate|overloaded|529|429", last, re.I) and attempt < tries - 1:
+                time.sleep(60 * (attempt + 1))
+            continue
+        d = out.get("structured_output")
+        if d is None:
+            t = (out.get("result") or "").strip()
+            t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
+            try:
+                d = json.loads(t)
+            except json.JSONDecodeError:
+                last = "the reply wasn't JSON: " + t[:200]
+                continue
+        return d
+    raise RuntimeError(f"Claude Code call failed: {last}")
 
 
 PHOTO_SCHEMA = {"type": "object", "properties": {"has_photo": {"type": "boolean"},
@@ -978,7 +1124,7 @@ def find_photo(pages):
     """Crop a photo of the finished dish out of the recipe pages, if there is one."""
     for im in pages[:4]:
         try:
-            r = ask(PHOTO_PROMPT, [im], PHOTO_SCHEMA)
+            r = ask(PHOTO_PROMPT, [im], PHOTO_SCHEMA, zoom=False)
         except Exception as e:
             print(f"  Couldn't look for a dish photo: {e}")
             return None
@@ -1595,7 +1741,7 @@ def touch_up(slugs, args):
     try:
         requests.get(f"{IMAGE_SERVER}/gate/status", timeout=5).raise_for_status()
     except Exception:
-        print("\nAI photo touch-up isn't set up on the desktop yet, keeping the photos as they are.")
+        print("\nThe desktop image server isn't reachable, keeping the photos as they are.")
         return 0
     recs, jobs = {}, []
     for slug in slugs:
@@ -1608,7 +1754,7 @@ def touch_up(slugs, args):
     if not jobs:
         return 0
     print(f"\nTouching up {len(jobs)} dish photo{'s' if len(jobs) > 1 else ''} on the desktop "
-          f"(the 9b steps aside meanwhile, anything asking it waits)...")
+          f"(checked by Claude afterwards)...")
     try:
         res = requests.post(f"{IMAGE_SERVER}/image/render", json={"images": jobs}, timeout=3600)
         res.raise_for_status()
@@ -1622,6 +1768,13 @@ def touch_up(slugs, args):
             print(f"  {r['title']}: {out.get('error')}")
             continue
         ai = Image.open(io.BytesIO(base64.b64decode(out["image"]))).convert("RGB")
+        try:
+            v = ask(TOUCH_CHECK_PROMPT, [raw, ai], PIC_CHECK_SCHEMA, model=CHECK_MODEL, zoom=False)
+        except Exception as e:
+            v = {"verdict": "wrong", "problems": [f"couldn't check it ({e})"]}
+        if v["verdict"] != "matches":
+            print(f"  {r['title']}: kept the original photo, the touch-up changed the food ({'; '.join(v['problems'][:3])})")
+            continue
         if not args.auto:
             compare(raw, ai)
             if input(f"  {r['title']} (original left, AI right): [Enter] use the AI one  [o]riginal > ").strip().lower() == "o":
@@ -1631,10 +1784,139 @@ def touch_up(slugs, args):
             fit(raw, 1400).save(ROOT / raw_rel, "JPEG", quality=84, optimize=True)
         fit(ai, 1400).save(IMAGES / f"{slug}-dish.jpg", "JPEG", quality=86, optimize=True)
         r["photo"], r["photo_raw"] = f"images/{slug}-dish.jpg", raw_rel
+        r.pop("photo_generated", None)
         (RECIPES / f"{slug}.json").write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         changed += 1
     print(f"  {changed} photo{'s' if changed != 1 else ''} updated.")
     return changed
+
+
+KEEP_TAGS = {"sea level", "high altitude"}  # tags people add on purpose that a re-read wouldn't come up with
+
+GEN_SCHEMA = {"type": "object", "properties": {"prompt": STR, "must_show": {"type": "array", "items": STR},
+              "must_not_show": {"type": "array", "items": STR}}, "required": ["prompt", "must_show", "must_not_show"]}
+GEN_PROMPT = """Write a prompt for an image model (FLUX) that will make a photo of this finished dish, the way this
+recipe leaves it when it's served. The picture goes on the recipe card, so it must match the recipe exactly:
+- Show only foods that are in the ingredient list, in the form the steps leave them (baked, sliced, mixed in, melted).
+- No garnishes, sides, sauces, drinks or toppings unless the recipe has them. Plain dishware is fine.
+- If the recipe makes a component (a dough, a sauce, a spice mix), show that component as the steps leave it.
+prompt: 40-80 words of concrete visual description: the food, its colors and textures, how it's cut or plated, in what
+pan or dish, then "food photography, natural light, shallow depth of field, plain neutral background". Describe the
+food literally; no brand names, no text or labels, no people or hands.
+must_show: the few things a viewer must be able to recognise in the picture.
+must_not_show: foods people often put with this dish that this recipe does not have.{extra}
+
+RECIPE:
+{card}"""
+PIC_CHECK_SCHEMA = {"type": "object", "properties": {"verdict": {"type": "string", "enum": ["matches", "wrong"]},
+                    "problems": {"type": "array", "items": STR}}, "required": ["verdict", "problems"]}
+PIC_CHECK_PROMPT = """This picture was generated to show the dish on the recipe card below. Check it strictly.
+- Does it look like this dish, the way this recipe makes it?
+- Is any food visible that is NOT in the recipe (garnish, side, topping, filling, sauce)?
+- Is a defining part missing or clearly wrong (chips missing from chocolate chip cookies, the wrong pasta shape,
+  a frosted cake when the recipe has no frosting)?
+- Any text, logos, hands, melted-looking or malformed food, or other obvious AI artifacts?
+verdict is "matches" only if nothing is wrong; otherwise list each problem in a few words.
+Must show: {must}
+Must not show: {must_not}
+
+RECIPE:
+{card}"""
+TOUCH_CHECK_PROMPT = """The first picture is a real photo of a dish. The second is a retouched version meant to only
+improve lighting, color and sharpness. Compare the food in them. verdict is "matches" if the second shows exactly the
+same food: nothing added, removed or turned into something else, and no text or AI artifacts. Otherwise "wrong", with
+the problems."""
+GEN_ROUNDS = int(os.environ.get("RECIPE_GEN_ROUNDS", "3"))
+GEN_PER_ROUND = int(os.environ.get("RECIPE_GEN_PER_ROUND", "2"))
+
+
+def gate_ok():
+    try:
+        requests.get(f"{IMAGE_SERVER}/gate/status", timeout=5).raise_for_status()
+        return True
+    except Exception:
+        return False
+
+
+def generate_pictures(slugs, args):
+    """Make a dish picture for recipes that have no photo: Claude writes the image prompt from the card, FLUX on
+    the desktop draws a few, and Claude checks each against the recipe. A picture is only used if it passes;
+    failures feed the next round's prompt. After GEN_ROUNDS rounds the recipe keeps its plain cover."""
+    slugs = [x for x in slugs if x]
+    if args.no_ai or not slugs:
+        return 0
+    if not gate_ok():
+        print("\nThe desktop image server isn't reachable, recipes without a photo keep the plain cover.")
+        return 0
+    recs = {slug: json.loads((RECIPES / f"{slug}.json").read_text("utf-8")) for slug in slugs}
+    todo, feedback, specs, done = list(slugs), {}, {}, 0
+    print(f"\nMaking dish pictures for {len(todo)} recipe{'s' if len(todo) > 1 else ''} (FLUX on the desktop, checked by Claude)...")
+    for rnd in range(GEN_ROUNDS):
+        if not todo:
+            break
+        items, owners = [], []
+        for slug in todo:
+            r = recs[slug]
+            extra = ""
+            if feedback.get(slug):
+                extra = ("\n\nEarlier pictures from your prompt had these problems, write the prompt so they can't happen:\n- "
+                         + "\n- ".join(feedback[slug]) + f"\nEarlier prompt: {specs[slug]['prompt']}")
+            try:
+                specs[slug] = ask(GEN_PROMPT.format(card=card_text(r), extra=extra), [], GEN_SCHEMA)
+            except Exception as e:
+                print(f"  {r['title']}: couldn't write an image prompt ({e})")
+                continue
+            for k in range(GEN_PER_ROUND):
+                items.append({"prompt": specs[slug]["prompt"], "seed": int(hashlib.md5(f"{slug}{rnd}{k}".encode()).hexdigest()[:8], 16),
+                              "width": 1024, "height": 768})
+                owners.append(slug)
+        if not items:
+            break
+        try:
+            res = requests.post(f"{IMAGE_SERVER}/image/render", json={"images": [{"mode": "generate", "items": items}]},
+                                timeout=7200)
+            res.raise_for_status()
+            outs = res.json()["images"][0]
+            if "images" not in outs:
+                raise RuntimeError(outs.get("error") or outs)
+            outs = outs["images"]
+        except Exception as e:
+            print(f"  Picture generation failed ({e}).")
+            break
+        passed = set()
+        for slug, out in zip(owners, outs):
+            if slug in passed:
+                continue
+            r = recs[slug]
+            if "image" not in out:
+                print(f"  {r['title']}: {out.get('error')}")
+                continue
+            im = Image.open(io.BytesIO(base64.b64decode(out["image"]))).convert("RGB")
+            sp = specs[slug]
+            try:
+                v = ask(PIC_CHECK_PROMPT.format(card=card_text(r), must=", ".join(sp["must_show"]) or "-",
+                                                must_not=", ".join(sp["must_not_show"]) or "-"), [im], PIC_CHECK_SCHEMA,
+                        model=CHECK_MODEL, zoom=False)
+            except Exception as e:
+                print(f"  {r['title']}: couldn't check the picture ({e})")
+                continue
+            if v["verdict"] != "matches":
+                feedback.setdefault(slug, [])
+                feedback[slug] += [s(x) for x in v["problems"] if s(x) and s(x) not in feedback[slug]]
+                continue
+            passed.add(slug)
+            fit(im, 1400).save(IMAGES / f"{slug}-dish.jpg", "JPEG", quality=86, optimize=True)
+            old_raw = r.pop("photo_raw", None)
+            if old_raw and (ROOT / old_raw).exists():
+                (ROOT / old_raw).unlink()
+            r["photo"], r["photo_generated"] = f"images/{slug}-dish.jpg", True
+            (RECIPES / f"{slug}.json").write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            done += 1
+            print(f"  {r['title']}: picture made (round {rnd + 1})")
+        todo = [x for x in todo if x not in passed]
+    for slug in todo:
+        print(f"  {recs[slug]['title']}: no picture passed the check ({'; '.join(feedback.get(slug, [])[:4]) or 'none made'}), keeping the plain cover")
+    return done
 
 
 EDITABLE = ["title", "description", "cuisine", "type", "uploaded_by", "author", "source", "source_url", "yield", "prep_time",
@@ -1778,7 +2060,7 @@ def handle(job, args):
     if path.is_dir():
         shutil.rmtree(path, ignore_errors=True)  # only meta.json is left
     print(f"  Saved as recipes/{slug}.json, originals kept in originals/")
-    return r["title"], (slug if photo else None)
+    return r["title"], (slug if photo else None), (None if photo else slug)
 
 
 def set_photo(slug, file):
@@ -1808,6 +2090,70 @@ def set_photo(slug, file):
     p.write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"  {slug}: photo saved")
     return True
+
+
+def redo(args):
+    """Read published recipes again from their originals with the current model and check. A recipe whose new read
+    doesn't pass keeps its old card (listed in logs/redo-held.log). Then photos: real photos get the touch-up
+    again from the untouched original, and recipes without one get a picture made."""
+    if not args.no_push:
+        git("pull", "-q", "--rebase", check=False)
+    slugs = args.redo or [p.stem for p in sorted(RECIPES.glob("*.json")) if p.name != "index.json"]
+    redone, held, touch, gen = [], [], [], []
+    hold_log = ROOT / "logs" / "redo-held.log"
+    hold_log.parent.mkdir(exist_ok=True)
+    for k, slug in enumerate(slugs, 1):
+        p = RECIPES / f"{slug}.json"
+        if not p.exists():
+            print(f"[{k}/{len(slugs)}] {slug}: no such recipe")
+            continue
+        old = json.loads(p.read_text("utf-8"))
+        print(f"\n[{k}/{len(slugs)}] {old['title']}: reading again with Claude ({MODEL})...")
+        srcs = [ROOT / o for o in old.get("originals") or [] if not is_dish(ROOT / o) and (ROOT / o).exists()]
+        imgs, texts, pages = load_inputs(srcs)
+        if not imgs and not texts:
+            held.append((slug, ["no readable originals"]))
+            continue
+        try:
+            r = clean(extract(imgs, texts, None))
+            r, ok, problems = verify(r, imgs, texts)
+        except Exception as e:
+            ok, problems = False, [f"model call failed: {e}"]
+        if not ok:
+            print("  Didn't pass the check, keeping the current card.")
+            held.append((slug, problems))
+            with open(hold_log, "a", encoding="utf-8") as f:
+                f.write(f"=== {datetime.datetime.now():%Y-%m-%d %H:%M} {slug}\n- " + "\n- ".join(problems) + "\n\n")
+            continue
+        r.pop("is_recipe", None)
+        r["tags"] = list(dict.fromkeys(r["tags"] + [t for t in old.get("tags") or [] if t in KEEP_TAGS]))
+        if old.get("source_url") and (not r["source"] or r["source"].lower() in ("handwritten card", "web page", "website")):
+            r["source"] = urlparse(old["source_url"]).netloc.replace("www.", "")
+        new = dict(old)
+        for key in EDITABLE:
+            if key not in ("uploaded_by", "source_url"):
+                new[key] = r.get(key)
+        p.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        redone.append(slug)
+        if old.get("photo") and not old.get("photo_generated"):
+            touch.append(slug)
+        else:
+            photo = find_photo(pages) if pages else None  # a real dish photo on the original beats a made one
+            if photo:
+                new["photo"] = save_photo(slug, photo)
+                new.pop("photo_generated", None)
+                p.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                touch.append(slug)
+            else:
+                gen.append(slug)
+    touch_up(touch, args)
+    generate_pictures(gen, args)
+    total = build_index()
+    print(f"\nRead again: {len(redone)} of {len(slugs)}. Claude usage this run: {USAGE['calls']} calls, about ${USAGE['cost_usd']:.2f} at API prices.")
+    for slug, probs in held:
+        print(f"  kept the old card for {slug}: {'; '.join(probs[:3])}")
+    if (redone or touch or gen) and not args.no_push and publish(f"Re-read {len(redone)} recipes with Claude, redo photos"):
+        print(f"Published ({total} in the box).")
 
 
 def publish(msg):
@@ -1851,6 +2197,10 @@ def main():
     ap.add_argument("--reindex", action="store_true", help="only rebuild recipes/index.json")
     ap.add_argument("--photo", nargs=2, metavar=("RECIPE_ID", "FILE"),
                     help="give a recipe a dish photo; FILE can be 'auto' to crop one from its originals")
+    ap.add_argument("--make-pictures", nargs="*", metavar="RECIPE_ID",
+                    help="make a checked AI dish picture for these recipes (no ids: every recipe without a photo)")
+    ap.add_argument("--redo", nargs="*", metavar="RECIPE_ID",
+                    help="read published recipes again from their originals and redo their photos (no ids: all of them)")
     ap.add_argument("--find-photos", action="store_true", help="look for dish photos for every recipe without one")
     args = ap.parse_args()
     args.auto = not args.review
@@ -1901,6 +2251,19 @@ def main():
         if changed and not args.no_push and publish(msg):
             print("Published. The site updates in a minute or two.")
         return
+    if args.make_pictures is not None:
+        if not args.no_push:
+            git("pull", "-q", "--rebase", check=False)
+        slugs = args.make_pictures or [p.stem for p in sorted(RECIPES.glob("*.json")) if p.name != "index.json"
+                                       and not json.loads(p.read_text("utf-8")).get("photo")]
+        done = generate_pictures(slugs, args)
+        build_index()
+        if done and not args.no_push and publish(f"Add {done} dish picture{'s' if done > 1 else ''}"):
+            print("Published.")
+        return
+    if args.redo is not None:
+        redo(args)
+        return
     if args.photo or args.find_photos:
         if args.photo:
             slugs = [(args.photo[0], args.photo[1])]
@@ -1934,20 +2297,20 @@ def main():
         return
     if args.quiet and not n:
         print(f"=== {started:%Y-%m-%d %H:%M}")
-    try:
-        requests.get(f"{OLLAMA}/api/tags", timeout=5).raise_for_status()
-    except Exception:
-        print(f"Can't reach Ollama at {OLLAMA}. Is the desktop on and Tailscale connected?")
+    if not Path(CLAUDE).exists() and not shutil.which(CLAUDE):
+        print(f"Can't find Claude Code ({CLAUDE}). Install it, sign in once with  claude , or set RECIPE_CLAUDE.")
         sys.exit(1)
 
-    added, photos = [], []
+    added, photos, missing = [], [], []
     for k, job in enumerate(jobs, 1):
-        print(f"\n[{k}/{len(jobs)}] {job[0].name}: reading with {MODEL}...")
+        print(f"\n[{k}/{len(jobs)}] {job[0].name}: reading with Claude ({MODEL})...")
         got = handle(job, args)
         if got:
             added.append(got[0])
             photos.append(got[1])
-    touch_up(photos, args)  # all at once at the end, so the 9b only steps aside once
+            missing.append(got[2])
+    touch_up(photos, args)  # all at once at the end, so Ollama only steps off the GPU once per kind
+    generate_pictures(missing, args)
 
     total = build_index()
     waiting_note()
