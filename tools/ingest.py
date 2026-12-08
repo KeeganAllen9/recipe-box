@@ -36,7 +36,9 @@ The untouched source files are moved to originals/, named after the recipe.
 
 Reading and checking run through Claude Code in headless mode (claude -p), on the Claude plan it is signed in
 with. Settings: RECIPE_MODEL (default sonnet), RECIPE_CHECK_MODEL (default: same), RECIPE_CLAUDE (path to claude),
-RECIPE_IMAGES (the desktop GPU gate, for photo touch-ups and new dish pictures).
+RECIPE_IMAGES (the desktop GPU gate, for photo touch-ups and new dish pictures), RECIPE_USAGE_CAP (default 0.70:
+stop using Claude once the plan's 5-hour session is 70% used; long runs wait for the reset, the hourly run tries again
+next hour).
 
     python tools/ingest.py --redo [IDS]   read published recipes again from their originals (no ids: all of them)
     python tools/ingest.py --make-pictures [IDS]   AI dish picture, checked by Claude (no ids: recipes without a photo)
@@ -69,7 +71,14 @@ AI_STRENGTH = float(os.environ.get("RECIPE_AI_STRENGTH", "0.25"))
 MODEL = os.environ.get("RECIPE_MODEL", "sonnet")  # Haiku made real amount mistakes in testing (1/2 cup read as 1 1/2)
 CHECK_MODEL = os.environ.get("RECIPE_CHECK_MODEL", MODEL)
 OCR_CHECK = os.environ.get("RECIPE_OCR_CHECK", "0") == "1"  # the old OCR cross-check, built for the local 9b
-USAGE = {"calls": 0, "cost_usd": 0.0}  # what Claude Code reports, for the end-of-run line
+USAGE = {"calls": 0, "cost_usd": 0.0, "five_hour": None, "resets_at": None}  # what Claude Code reports
+# Leave the rest of the Claude plan's 5-hour session for Corn: stop calling Claude once it's this full (0-1).
+USAGE_CAP = float(os.environ.get("RECIPE_USAGE_CAP", "0.70"))
+WAIT_AT_CAP = True  # long runs wait for the session to reset; the hourly run (--quiet) stops and tries next hour
+
+
+class UsageCapped(Exception):
+    pass
 
 IMG_EXT = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif", ".gif", ".bmp", ".tif", ".tiff"}
 TXT_EXT = {".txt", ".md"}
@@ -375,6 +384,8 @@ def check(r, imgs, texts):
         prompt += "\n\nORIGINAL (text):\n" + "\n\n".join(texts)[:20000]
     try:
         d = ask(prompt, imgs, CHECK_SCHEMA, model=CHECK_MODEL)
+    except UsageCapped:
+        raise
     except Exception as e:
         return False, [f"the check itself failed ({e})"]
     lines = d.get("original_ingredient_lines") or []
@@ -1017,6 +1028,8 @@ def verify(r, imgs, texts, note=None, log=print):
     first, first_problems = r, problems
     try:
         r = clean(extract(imgs, texts, note, feedback=problems))
+    except UsageCapped:
+        raise
     except Exception as e:
         log(f"  Model call failed: {e}")
         return first, False, first_problems
@@ -1087,6 +1100,19 @@ def wait_for_reset(msg):
     time.sleep(wait)
 
 
+def respect_cap():
+    """Before a call: if the 5-hour session is past USAGE_CAP, wait for it to reset (or stop, for the hourly run)."""
+    u, reset = USAGE["five_hour"], USAGE["resets_at"]
+    if u is None or u < USAGE_CAP:
+        return
+    if not WAIT_AT_CAP:
+        raise UsageCapped(f"Claude session usage is at {u:.0%} (cap {USAGE_CAP:.0%})")
+    wait = max(60, min(6 * 3600, (reset or time.time() + 3600) - time.time() + 180))
+    print(f"  Claude session usage is at {u:.0%} (cap {USAGE_CAP:.0%}); waiting {wait / 3600:.1f} h for it to reset.", flush=True)
+    time.sleep(wait)
+    USAGE["five_hour"] = None
+
+
 def ask(prompt, imgs, schema, model=None, tries=3, zoom=True):
     """One headless Claude Code call: the pictures and the prompt go in as a single message, and the
     reply comes back as JSON matching schema. No tools, no session saved, run outside the repo."""
@@ -1112,18 +1138,27 @@ def ask(prompt, imgs, schema, model=None, tries=3, zoom=True):
     last, waited, attempt = None, 0, -1
     while attempt < tries - 1:
         attempt += 1
+        respect_cap()
         p = subprocess.run(cmd, input=msg + "\n", capture_output=True, text=True, encoding="utf-8",
                            cwd=tempfile.gettempdir(), timeout=900)
-        try:
-            out = json.loads(p.stdout.strip().splitlines()[-1]) if p.stdout.strip() else {}
-        except json.JSONDecodeError:
-            out = {}
-        if isinstance(out, list):  # some versions print every event; the last one is the result
-            out = out[-1]
+        out = {}
+        for line in p.stdout.splitlines():  # one JSON event per line
+            try:
+                ev = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if ev.get("type") == "result":
+                out = ev
+            elif ev.get("type") == "rate_limit_event":
+                w = ((ev.get("rate_limit_info") or {}).get("unifiedWindows") or {}).get("five_hour") or {}
+                if w.get("utilization") is not None:
+                    USAGE["five_hour"], USAGE["resets_at"] = float(w["utilization"]), w.get("resetsAt")
         USAGE["calls"] += 1
         USAGE["cost_usd"] += float(out.get("total_cost_usd") or 0)
         if out.get("is_error") or p.returncode != 0:
             last = (out.get("result") or p.stderr or p.stdout or f"exit {p.returncode}").strip()[-400:]
+            if re.search(r"hit your .*limit", last, re.I) and not WAIT_AT_CAP:
+                raise UsageCapped("the Claude plan's usage limit is reached")
             if re.search(r"hit your .*limit", last, re.I) and waited < 2:
                 wait_for_reset(last)  # the Claude plan's usage limit: sleep until it resets, then carry on
                 waited += 1
@@ -2038,6 +2073,8 @@ def handle(job, args):
                 if r["is_recipe"] and not (r["ingredients"] and r["instructions"]):
                     print("  Came back missing ingredients or steps, reading it again...")
                     r = clean(extract(imgs, texts, note))
+            except UsageCapped:
+                raise
             except Exception as e:
                 print(f"  Model call failed: {e}")
                 if args.auto or input("  [r]etry or [s]kip > ").strip().lower() != "r":
@@ -2184,7 +2221,8 @@ def redo(args):
     touch_up(touch, args)
     generate_pictures(gen, args)
     total = build_index()
-    print(f"\nRead again: {len(redone)} of {len(slugs)}. Claude usage this run: {USAGE['calls']} calls, about ${USAGE['cost_usd']:.2f} at API prices.")
+    print(f"\nRead again: {len(redone)} of {len(slugs)}. Claude usage this run: {USAGE['calls']} calls, about ${USAGE['cost_usd']:.2f} at API prices"
+          + (f", session at {USAGE['five_hour']:.0%}." if USAGE["five_hour"] is not None else "."))
     for slug, probs in held:
         print(f"  kept the old card for {slug}: {'; '.join(probs[:3])}")
     if (redone or touch or gen) and not args.no_push and publish(f"Re-read {len(redone)} recipes with Claude, redo photos"):
@@ -2337,15 +2375,24 @@ def main():
         sys.exit(1)
 
     added, photos, missing = [], [], []
+    global WAIT_AT_CAP
+    WAIT_AT_CAP = not args.quiet
     for k, job in enumerate(jobs, 1):
         print(f"\n[{k}/{len(jobs)}] {job[0].name}: reading with Claude ({MODEL})...")
-        got = handle(job, args)
+        try:
+            got = handle(job, args)
+        except UsageCapped as e:
+            print(f"  Stopping here: {e}. The rest stay in drop/ for the next run.")
+            break
         if got:
             added.append(got[0])
             photos.append(got[1])
             missing.append(got[2])
-    touch_up(photos, args)  # all at once at the end, so Ollama only steps off the GPU once per kind
-    generate_pictures(missing, args)
+    try:
+        touch_up(photos, args)  # all at once at the end, so Ollama only steps off the GPU once per kind
+        generate_pictures(missing, args)
+    except UsageCapped as e:
+        print(f"  Photos wait for the next run ({e}).")
 
     total = build_index()
     waiting_note()
