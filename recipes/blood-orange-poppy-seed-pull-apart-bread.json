@@ -1,40 +1,40 @@
 {
   "id": "blood-orange-poppy-seed-pull-apart-bread",
   "title": "Blood Orange Poppy Seed Pull-Apart Bread",
-  "description": "A yeasted pull-apart loaf layered with blood orange zest, sugar and poppy seeds, finished with a blood orange icing.",
+  "description": "A layered pull-apart loaf filled with blood orange zest, sugar and poppy seeds, topped with blood orange icing.",
   "cuisine": "American",
   "type": "Bread",
   "uploaded_by": null,
   "author": "",
-  "source": "Cookbook page",
+  "source": "Cookbook",
   "source_url": null,
   "yield": "One 9 in [23 cm] loaf",
   "prep_time": "",
-  "cook_time": "",
+  "cook_time": "40 to 50 min",
   "total_time": "",
-  "oven": "350°F [180°C]",
+  "oven": "350°F",
   "tags": [
     "blood orange",
-    "citrus",
+    "make-ahead",
     "poppy seed",
-    "sea level",
-    "yeast bread"
+    "yeast bread",
+    "sea level"
   ],
   "ingredients": [
     {
-      "section": "FILLING",
+      "section": "Filling",
       "items": [
         {
           "amount": "3/4",
           "unit": "cup",
           "item": "granulated sugar",
-          "note": "(150 g)"
+          "note": "150 g"
         },
         {
           "amount": "2",
           "unit": "tbsp",
-          "item": "grated blood orange zest",
-          "note": ""
+          "item": "blood orange zest",
+          "note": "grated"
         },
         {
           "amount": "2",
@@ -43,7 +43,7 @@
           "note": ""
         },
         {
-          "amount": "",
+          "amount": "1",
           "unit": "pinch",
           "item": "salt",
           "note": ""
@@ -51,7 +51,7 @@
       ]
     },
     {
-      "section": "ASSEMBLY",
+      "section": "Assembly",
       "items": [
         {
           "amount": "",
@@ -63,7 +63,7 @@
           "amount": "1",
           "unit": "",
           "item": "recipe Pull-Apart Bread Dough",
-          "note": "(page 269)"
+          "note": "see below"
         },
         {
           "amount": "2",
@@ -74,12 +74,12 @@
       ]
     },
     {
-      "section": "ICING",
+      "section": "Icing",
       "items": [
         {
-          "amount": "2",
-          "unit": "",
-          "item": "to 4 tbsp blood orange juice",
+          "amount": "2-4",
+          "unit": "tbsp",
+          "item": "blood orange juice",
           "note": ""
         },
         {
@@ -92,7 +92,7 @@
           "amount": "1",
           "unit": "tbsp",
           "item": "triple sec",
-          "note": "(optional)"
+          "note": "optional"
         },
         {
           "amount": "1",
@@ -101,7 +101,7 @@
           "note": ""
         },
         {
-          "amount": "",
+          "amount": "1",
           "unit": "pinch",
           "item": "salt",
           "note": ""
@@ -110,40 +110,116 @@
           "amount": "1 1/2",
           "unit": "cup",
           "item": "confectioners' sugar",
-          "note": "(180 g)"
+          "note": "180 g"
+        }
+      ]
+    },
+    {
+      "section": "Pull-Apart Bread Dough",
+      "items": [
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "warm milk",
+          "note": "120 g; 100 to 110°F [35 to 42°C]"
+        },
+        {
+          "amount": "2",
+          "unit": "tsp",
+          "item": "active dry yeast",
+          "note": ""
+        },
+        {
+          "amount": "3",
+          "unit": "",
+          "item": "large eggs",
+          "note": "at room temperature"
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "honey",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "granulated sugar",
+          "note": ""
+        },
+        {
+          "amount": "1 1/2",
+          "unit": "tsp",
+          "item": "salt",
+          "note": ""
+        },
+        {
+          "amount": "3 cups plus 2",
+          "unit": "tbsp",
+          "item": "all-purpose flour",
+          "note": "444 g, plus more for dusting"
+        },
+        {
+          "amount": "8",
+          "unit": "tbsp",
+          "item": "unsalted butter",
+          "note": "1 stick or 113 g, cut into 8 pieces, at room temperature"
         }
       ]
     }
   ],
   "instructions": [
     {
-      "section": "FOR THE FILLING",
+      "section": "Pull-Apart Bread Dough",
+      "steps": [
+        "Grease a large bowl. In the bowl of a stand mixer fitted with a paddle, combine the milk and yeast on low speed and let sit until the yeast has dissolved, about 5 minutes.",
+        "Add the eggs, honey, granulated sugar, and salt and mix until well combined.",
+        "Add the flour, mixing on low speed until incorporated, 1 to 2 minutes.",
+        "Add the butter, one piece at a time. When all the butter has been added, increase the speed to medium and beat until all the little butter pieces are incorporated, 1 minute.",
+        "Transfer the dough to the prepared bowl; it will be very sticky, so use a spatula to scrape it into the bowl.",
+        "Cover the bowl with plastic wrap and let the dough rise for 30 minutes.",
+        "Remove the plastic wrap and place your fingers or a spatula underneath the dough to gently pull it up and fold it over itself. Give the bowl a quarter turn and fold again, repeating six to eight more times until all the dough has been folded over on itself.",
+        "Cover the bowl with plastic wrap and let the dough rise for 30 minutes. Repeat this series of folding three more times, every 30 minutes, for a rise time of 2 hours.",
+        "Tightly cover the bowl with plastic wrap and refrigerate overnight or up to 3 days."
+      ]
+    },
+    {
+      "section": "Filling",
       "steps": [
         "In a small bowl, mix together the granulated sugar, orange zest, poppy seeds, and salt."
       ]
     },
     {
-      "section": "TO ASSEMBLE AND BAKE",
+      "section": "Assemble and Bake",
       "steps": [
-        "Line a 9 by 4 by 4 in [23 by 10 by 10 cm] Pullman pan with a parchment sling (see page 14).",
-        "Generously flour your work surface. Roll out the dough into a 12 by 20 in [30.5 by 50 cm] rectangle with a short edge facing you. With a pastry brush, spread the melted butter evenly over the dough. Sprinkle the filling over the dough evenly and press gently into the butter so it adheres.",
+        "Line a 9 by 4 by 4 in [23 by 10 by 10 cm] Pullman pan with a parchment sling.",
+        "Generously flour your work surface. Roll out the dough into a 12 by 20 in [30.5 by 50 cm] rectangle with a short edge facing you.",
+        "With a pastry brush, spread the melted butter evenly over the dough. Sprinkle the filling evenly over the dough and press gently into the butter so it adheres.",
         "Using a pastry wheel or pizza cutter, cut the dough crosswise into five strips about 4 by 12 in [10 by 30.5 cm] each. Stack the five rectangles on top of each other.",
-        "Slice the stack of rectangles crosswise to create six equal strips, about 4 in [10 cm] long and 2 in [5 cm] wide. Fit these layered strips into the prepared loaf pan side by side, cut edges facing up (it will be a tight fit, but it is okay to press them close together). See how-to photos, page 140. Loosely cover the pan with plastic wrap and let the dough rise in a warm place until almost doubled in size, 45 to 60 minutes. (The bread can also do a slow rise in the refrigerator overnight; see page 136.)",
+        "Slice the stack crosswise into six equal strips, about 4 in [10 cm] long and 2 in [5 cm] wide.",
+        "Fit the layered strips into the prepared pan side by side, cut edges facing up; it will be a tight fit, but it is okay to press them close together.",
+        "Loosely cover the pan with plastic wrap and let the dough rise in a warm place until almost doubled in size, 45 to 60 minutes.",
         "Position an oven rack in the middle of the oven and preheat the oven to 350°F [180°C].",
-        "Bake the bread until the top is golden brown and the bread registers 195°F [92°C] on an instant-read thermometer, 40 to 50 minutes. Check the bread halfway through baking; if the top is browning too quickly, cover loosely with a piece of foil. Transfer the pan to a wire rack set over a piece of parchment paper."
+        "Bake until the top is golden brown and the bread registers 195°F [92°C] on an instant-read thermometer, 40 to 50 minutes. Check halfway through baking; if the top is browning too quickly, cover loosely with foil.",
+        "Transfer the pan to a wire rack set over a piece of parchment paper."
       ]
     },
     {
-      "section": "FOR THE ICING",
+      "section": "Icing",
       "steps": [
-        "While the bread is baking, in a medium bowl, whisk together 2 tablespoons of the orange juice, the melted butter, triple sec, if using, vanilla, and salt. Add the confectioners' sugar and mix together, then whisk until well combined and smooth. Add more orange juice, 1 tablespoon at a time, to thin the icing, if desired; it should be thick but pourable.",
-        "Immediately after transferring the pan to the wire rack, set over a piece of parchment paper to catch any drips. Pour half of the icing over the bread, then let it sit in the pan for 15 minutes. Use the sling to gently remove the loaf from the pan, then drizzle the remaining icing over the loaf. Let cool slightly before pulling apart and eating."
+        "While the bread is baking, whisk together 2 tablespoons of the orange juice, the melted butter, triple sec (if using), vanilla, and salt in a medium bowl.",
+        "Add the confectioners' sugar and mix, then whisk until well combined and smooth. Add more orange juice, 1 tablespoon at a time, to thin the icing if desired; it should be thick but pourable.",
+        "Immediately after transferring the pan to the rack, pour half of the icing over the bread and let it sit in the pan for 15 minutes.",
+        "Use the sling to gently remove the loaf from the pan, then drizzle the remaining icing over the loaf. Let cool slightly before pulling apart and eating."
       ]
     }
   ],
   "notes": [
+    "The shaped bread can also do a slow rise in the refrigerator overnight.",
     "This bread is best eaten the same day it's made, but it can be stored in an airtight container in the refrigerator for up to 2 days.",
-    "Variation, Lemon Poppy Seed Pull-Apart Bread: replace the orange zest and juice with lemon."
+    "Lemon Poppy Seed Pull-Apart Bread: Replace the orange zest and juice with lemon.",
+    "Carrot Sweet Dough: After the butter is incorporated into the dough, add 1 1/2 cups [150 g] finely grated carrots and mix until well distributed, then proceed as written.",
+    "The dough recipe makes about 2 lbs of dough."
   ],
   "photo": "images/blood-orange-poppy-seed-pull-apart-bread-dish.jpg",
   "images": [

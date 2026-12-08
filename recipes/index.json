@@ -284,94 +284,92 @@
  },
  {
   "id": "chicken-stroganoff",
-  "title": "CHICKEN STROGANOFF",
-  "description": "A slow cooker chicken stroganoff with mushroom soup and sour cream, served over wide egg noodles.",
+  "title": "Chicken Stroganoff",
+  "description": "Slow cooker chicken in a creamy mushroom and sour cream sauce, served over egg noodles.",
   "cuisine": "American",
-  "type": "Slow Cooker",
+  "type": "Main",
   "uploaded_by": null,
   "tags": [
    "chicken",
-   "comfort food"
+   "mushroom",
+   "slow cooker"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-12-02",
-  "search": "chicken stroganoff a slow cooker chicken stroganoff with mushroom soup and sour cream, served over wide egg noodles. american slow cooker   chicken comfort food to 3 boneless mushroom pieces cream of mushroom soup soy sauce carton sour cream"
+  "search": "chicken stroganoff slow cooker chicken in a creamy mushroom and sour cream sauce, served over egg noodles. american main   chicken mushroom slow cooker boneless, skinless chicken breasts mushroom pieces cream of mushroom soup soy sauce sour cream"
  },
  {
   "id": "blueberry-muffins",
   "title": "Blueberry Muffins",
-  "description": "Classic bakery-style blueberry muffins with a sugar-sprinkled top.",
+  "description": "Blueberry muffins made with creamed butter and sugar and topped with a sprinkle of sugar.",
   "cuisine": "American",
   "type": "Muffin",
   "uploaded_by": null,
   "tags": [
    "blueberry",
-   "breakfast",
-   "muffins",
+   "freezer-friendly",
    "sea level"
   ],
   "total_time": "",
   "photo": "images/blueberry-muffins-dish.jpg",
   "added": "2026-12-02",
-  "search": "blueberry muffins classic bakery-style blueberry muffins with a sugar-sprinkled top. american muffin   blueberry breakfast muffins sea level unsalted butter plus 2 tablespoons all-purpose flour baking powder salt sugar large egg large egg yolks pure vanilla extract milk blueberries"
+  "search": "blueberry muffins blueberry muffins made with creamed butter and sugar and topped with a sprinkle of sugar. american muffin  martha stewart blueberry freezer-friendly sea level unsalted butter all-purpose flour baking powder salt sugar large egg large egg yolks pure vanilla extract milk blueberries"
  },
  {
   "id": "blood-orange-poppy-seed-pull-apart-bread",
   "title": "Blood Orange Poppy Seed Pull-Apart Bread",
-  "description": "A yeasted pull-apart loaf layered with blood orange zest, sugar and poppy seeds, finished with a blood orange icing.",
+  "description": "A layered pull-apart loaf filled with blood orange zest, sugar and poppy seeds, topped with blood orange icing.",
   "cuisine": "American",
   "type": "Bread",
   "uploaded_by": null,
   "tags": [
    "blood orange",
-   "citrus",
+   "make-ahead",
    "poppy seed",
-   "sea level",
-   "yeast bread"
+   "yeast bread",
+   "sea level"
   ],
   "total_time": "",
   "photo": "images/blood-orange-poppy-seed-pull-apart-bread-dish.jpg",
   "added": "2026-12-02",
-  "search": "blood orange poppy seed pull-apart bread a yeasted pull-apart loaf layered with blood orange zest, sugar and poppy seeds, finished with a blood orange icing. american bread   blood orange citrus poppy seed sea level yeast bread granulated sugar grated blood orange zest poppy seeds salt all-purpose flour recipe pull-apart bread dough unsalted butter to 4 tbsp blood orange juice unsalted butter triple sec pure vanilla extract salt confectioners' sugar"
+  "search": "blood orange poppy seed pull-apart bread a layered pull-apart loaf filled with blood orange zest, sugar and poppy seeds, topped with blood orange icing. american bread   blood orange make-ahead poppy seed yeast bread sea level granulated sugar blood orange zest poppy seeds salt all-purpose flour recipe pull-apart bread dough unsalted butter blood orange juice unsalted butter triple sec pure vanilla extract salt confectioners' sugar warm milk active dry yeast large eggs honey granulated sugar salt all-purpose flour unsalted butter"
  },
  {
   "id": "banana-nut-bread",
   "title": "Banana Nut Bread",
-  "description": "A simple banana bread with chopped nuts and a little sour cream, baked in a loaf pan.",
+  "description": "A quick loaf bread made with bananas, sour cream and chopped nuts.",
   "cuisine": "American",
-  "type": "Quick Bread",
+  "type": "Bread",
   "uploaded_by": null,
   "tags": [
    "banana",
-   "bread",
-   "handwritten",
    "nuts",
+   "quick bread",
    "sea level"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-12-02",
-  "search": "banana nut bread a simple banana bread with chopped nuts and a little sour cream, baked in a loaf pan. american quick bread   banana bread handwritten nuts sea level sugar butter eggs bananas sour cream flour salt baking soda nuts"
+  "search": "banana nut bread a quick loaf bread made with bananas, sour cream and chopped nuts. american bread   banana nuts quick bread sea level sugar butter eggs bananas sour cream flour salt baking soda nuts"
  },
  {
   "id": "banana-crumb-pudding",
   "title": "Banana Crumb Pudding",
-  "description": "A thick, creamy southern banana pudding layered with vanilla wafers and fresh bananas, topped with whipped cream.",
-  "cuisine": "American",
-  "type": "Pudding",
+  "description": "A layered banana pudding made with homemade vanilla custard, sliced bananas and vanilla wafers, topped with whipped cream.",
+  "cuisine": "Southern",
+  "type": "Dessert",
   "uploaded_by": null,
   "tags": [
    "banana",
-   "dessert",
-   "make ahead",
-   "sea level",
-   "vanilla wafers"
+   "make-ahead",
+   "vanilla wafers",
+   "sea level"
   ],
   "total_time": "",
   "photo": "images/banana-crumb-pudding-dish.jpg",
   "added": "2026-12-02",
-  "search": "banana crumb pudding a thick, creamy southern banana pudding layered with vanilla wafers and fresh bananas, topped with whipped cream. american pudding  yvonnia butner banana dessert make ahead sea level vanilla wafers sugar cornstarch 2% milk large egg yolks butter vanilla extract kosher salt vanilla wafers medium bananas heavy whipping cream sugar"
+  "search": "banana crumb pudding a layered banana pudding made with homemade vanilla custard, sliced bananas and vanilla wafers, topped with whipped cream. southern dessert  yvonnia butner, pinnacle, nc banana make-ahead vanilla wafers sea level sugar cornstarch 2% milk large egg yolks butter vanilla extract kosher salt vanilla wafers medium bananas heavy whipping cream sugar"
  },
  {
   "id": "roasted-garlic-tzatziki",
@@ -425,39 +423,34 @@
  {
   "id": "chocolate-chip-cookies",
   "title": "Chocolate Chip Cookies",
-  "description": "Rich and crunchy chocolate chip cookies made with butter, sugars, egg yolk, and mini chocolate chips.",
+  "description": "Crunchy cookies made with melted butter and mini chocolate chips.",
   "cuisine": "American",
   "type": "Cookie",
   "uploaded_by": null,
   "tags": [
-   "baking",
    "chocolate",
-   "dessert",
-   "sea level",
-   "snack"
-  ],
-  "total_time": "",
-  "photo": null,
-  "added": "2026-12-01",
-  "search": "chocolate chip cookies rich and crunchy chocolate chip cookies made with butter, sugars, egg yolk, and mini chocolate chips. american cookie   baking chocolate dessert sea level snack all-purpose flour cornstarch baking soda salt unsalted butter granulated sugar packed brown sugar large egg yolk nonfat milk vanilla extract mini chocolate chips"
- },
- {
-  "id": "ambrosia-chocolate-chip-cookies",
-  "title": "Ambrosia Chocolate Chip Cookies",
-  "description": "A classic chocolate chip cookie recipe using Ambrosia semi-sweet chocolate chips.",
-  "cuisine": "American",
-  "type": "Cookie",
-  "uploaded_by": null,
-  "tags": [
-   "baking",
-   "chocolate",
-   "dessert",
    "sea level"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-12-01",
-  "search": "ambrosia chocolate chip cookies a classic chocolate chip cookie recipe using ambrosia semi-sweet chocolate chips. american cookie   baking chocolate dessert sea level butter brown sugar granulated sugar egg vanilla flour baking soda salt ambrosia semi-sweet chocolate chips"
+  "search": "chocolate chip cookies crunchy cookies made with melted butter and mini chocolate chips. american cookie   chocolate sea level all-purpose flour cornstarch baking soda salt unsalted butter granulated sugar brown sugar large egg yolk nonfat milk vanilla extract mini chocolate chips"
+ },
+ {
+  "id": "ambrosia-chocolate-chip-cookies",
+  "title": "Ambrosia Chocolate Chip Cookies",
+  "description": "Classic drop cookies made with semi-sweet chocolate chips.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": null,
+  "tags": [
+   "chocolate",
+   "sea level"
+  ],
+  "total_time": "",
+  "photo": null,
+  "added": "2026-12-01",
+  "search": "ambrosia chocolate chip cookies classic drop cookies made with semi-sweet chocolate chips. american cookie   chocolate sea level butter brown sugar granulated sugar egg vanilla flour baking soda salt ambrosia semi-sweet chocolate chips"
  },
  {
   "id": "watermelon-rind-stir-fry",
@@ -517,82 +510,75 @@
  {
   "id": "chocolate-peanut-butter-pie",
   "title": "Chocolate Peanut Butter Pie",
-  "description": "Super Easy No Bake Chocolate Peanut Butter Pie with Oreo Cookie Crust, peanut butter filling, and chocolate ganache.",
+  "description": "A no-bake pie with an Oreo cookie crust, a peanut butter filling and a chocolate ganache topping.",
   "cuisine": "American",
   "type": "Pie",
   "uploaded_by": null,
   "tags": [
    "chocolate",
-   "dessert",
    "no-bake",
+   "oreo",
    "peanut butter",
    "sea level"
   ],
-  "total_time": "",
+  "total_time": "20 min",
   "photo": null,
   "added": "2026-11-30",
-  "search": "chocolate peanut butter pie super easy no bake chocolate peanut butter pie with oreo cookie crust, peanut butter filling, and chocolate ganache. american pie   chocolate dessert no-bake peanut butter sea level oreos about 3/4 of a full package unsalted butter melted creamy peanut butter 1 stick unsalted butter powdered sugar vanilla extract semi sweet chocolate chips creamy peanut butter heavy whipping cream"
+  "search": "chocolate peanut butter pie a no-bake pie with an oreo cookie crust, a peanut butter filling and a chocolate ganache topping. american pie  chef savvy chocolate no-bake oreo peanut butter sea level oreos unsalted butter creamy peanut butter unsalted butter powdered sugar vanilla extract semi sweet chocolate chips creamy peanut butter heavy whipping cream"
  },
  {
   "id": "chicken-parmesan",
   "title": "Chicken Parmesan",
-  "description": "A heart-healthy chicken parmesan with pasta sauce and broccoli.",
-  "cuisine": "American",
+  "description": "Breaded chicken breast pieces browned in a skillet, simmered in pasta sauce, topped with parmesan, and served over spaghetti.",
+  "cuisine": "Italian",
   "type": "Main",
   "uploaded_by": null,
   "tags": [
-   "broccoli",
-   "chicken",
-   "heart-healthy",
-   "italian-seasoning",
-   "pasta"
+   "chicken"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-11-30",
-  "search": "chicken parmesan a heart-healthy chicken parmesan with pasta sauce and broccoli. american main  michele magner broccoli chicken heart-healthy italian-seasoning pasta boneless skinless chicken breast spaghetti (i love smart taste ronzoni for the added fiber and protein) pasta sauce (i use ragu 'lite') plain panko breadcrumbs italian seasoning (more if you'd like) egg butter olive oil grated parmesan (i like the stuff in the bag or fresh grated)"
+  "search": "chicken parmesan breaded chicken breast pieces browned in a skillet, simmered in pasta sauce, topped with parmesan, and served over spaghetti. italian main  michele magner chicken boneless skinless chicken breast spaghetti pasta sauce plain panko breadcrumbs italian seasoning egg butter olive oil grated parmesan"
  },
  {
   "id": "butter-chicken",
   "title": "Butter Chicken",
-  "description": "Creamy and easy to make right at home in one pan with simple ingredients.",
+  "description": "Marinated chicken pieces browned and finished in a creamy, spiced tomato curry sauce.",
   "cuisine": "Indian",
   "type": "Main",
   "uploaded_by": null,
   "tags": [
    "chicken",
-   "dinner",
+   "curry",
    "one-pan"
   ],
-  "total_time": "45 mins",
+  "total_time": "45 min",
   "photo": "images/butter-chicken-dish.jpg",
   "added": "2026-11-30",
-  "search": "butter chicken creamy and easy to make right at home in one pan with simple ingredients. indian main  karina chicken dinner one-pan boneless and skinless chicken thighs or breasts cut into bite-sized pieces plain yogurt minced garlic minced ginger garam masala turmeric ground cumin red chili powder salt olive oil ghee large onion garlic ginger ground cumin garam masala ground coriander crushed tomatoes red chili powder salt heavy or thickened cream sugar kasoori methi"
+  "search": "butter chicken marinated chicken pieces browned and finished in a creamy, spiced tomato curry sauce. indian main  karina chicken curry one-pan boneless and skinless chicken thighs or breasts plain yogurt garlic ginger garam masala turmeric ground cumin red chili powder salt olive oil ghee large onion garlic ginger ground cumin garam masala ground coriander crushed tomatoes red chili powder salt heavy or thickened cream sugar kasoori methi"
  },
  {
   "id": "brown-butter-snickerdoodle-cookies",
   "title": "Brown Butter Snickerdoodle Cookies",
-  "description": "These brown butter snickerdoodle cookies are easy to make and are a no chill recipe.",
+  "description": "Chewy brown butter cookies with crisp edges, rolled in cinnamon sugar.",
   "cuisine": "American",
   "type": "Cookie",
   "uploaded_by": null,
   "tags": [
    "brown butter",
-   "chewy",
-   "crisp edges",
-   "no chill",
-   "sea level",
-   "snickerdoodle"
+   "cinnamon",
+   "sea level"
   ],
-  "total_time": "44 mins",
+  "total_time": "44 min",
   "photo": null,
   "added": "2026-11-30",
-  "search": "brown butter snickerdoodle cookies these brown butter snickerdoodle cookies are easy to make and are a no chill recipe. american cookie   brown butter chewy crisp edges no chill sea level snickerdoodle all-purpose flour cream of tartar cornstarch baking soda baking powder salt unsalted butter browned white granulated sugar large eggs room temperature pure vanilla extract white granulated sugar ground cinnamon"
+  "search": "brown butter snickerdoodle cookies chewy brown butter cookies with crisp edges, rolled in cinnamon sugar. american cookie   brown butter cinnamon sea level all-purpose flour cream of tartar cornstarch baking soda baking powder salt unsalted butter white granulated sugar large eggs pure vanilla extract white granulated sugar ground cinnamon"
  },
  {
   "id": "beef-with-broccoli",
-  "title": "Beef With Broccoli",
-  "description": "A traditional Chinese stir-fry with beef and broccoli.",
+  "title": "Beef with Broccoli",
+  "description": "Thinly sliced marinated rump steak stir-fried with ginger and broccoli.",
   "cuisine": "Chinese",
   "type": "Main",
   "uploaded_by": null,
@@ -604,7 +590,7 @@
   "total_time": "",
   "photo": null,
   "added": "2026-11-30",
-  "search": "beef with broccoli a traditional chinese stir-fry with beef and broccoli. chinese main   beef broccoli stir-fry rump steak, partially frozen dark soy sauce cornstarch dry sherry sugar fresh broccoli piece ginger oil salt and pepper"
+  "search": "beef with broccoli thinly sliced marinated rump steak stir-fried with ginger and broccoli. chinese main   beef broccoli stir-fry rump steak dark soy sauce cornstarch dry sherry sugar fresh broccoli ginger oil salt and pepper"
  },
  {
   "id": "spicy-stir-fried-chicken-and-shredded-brussels-bowls",
@@ -630,18 +616,17 @@
  {
   "id": "chicken-pot-pie",
   "title": "Chicken Pot Pie",
-  "description": "A family-friendly chicken pot pie with a buttery puff pastry crust and tender chicken and vegetables in a velvety sauce.",
+  "description": "Shredded chicken and vegetables in a creamy sauce, baked under a flaky puff pastry topping.",
   "cuisine": "American",
   "type": "Pie",
   "uploaded_by": "Kim",
   "tags": [
    "chicken",
-   "comfort food",
-   "family meal"
+   "puff pastry"
   ],
   "total_time": "",
   "photo": "images/chicken-pot-pie-dish.jpg",
   "added": "2026-11-29",
-  "search": "chicken pot pie a family-friendly chicken pot pie with a buttery puff pastry crust and tender chicken and vegetables in a velvety sauce. american pie kim  chicken comfort food family meal sheet puff pastry all-purpose flour canola oil onion celery rib salt and pepper unsalted chicken broth low-sodium soy sauce boneless, skinless chicken breasts carrots 1 percent low-fat milk frozen peas minced fresh parsley lemon juice"
+  "search": "chicken pot pie shredded chicken and vegetables in a creamy sauce, baked under a flaky puff pastry topping. american pie kim  chicken puff pastry sheet puff pastry all-purpose flour canola oil onion celery rib salt and pepper unsalted chicken broth low-sodium soy sauce boneless, skinless chicken breasts carrots 1 percent low-fat milk frozen peas fresh parsley lemon juice"
  }
 ]

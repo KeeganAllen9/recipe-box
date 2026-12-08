@@ -1,16 +1,16 @@
 {
   "id": "beef-with-broccoli",
-  "title": "Beef With Broccoli",
-  "description": "A traditional Chinese stir-fry with beef and broccoli.",
+  "title": "Beef with Broccoli",
+  "description": "Thinly sliced marinated rump steak stir-fried with ginger and broccoli.",
   "cuisine": "Chinese",
   "type": "Main",
   "uploaded_by": null,
   "author": "",
-  "source": "Handwritten card",
+  "source": "Cookbook (Meat chapter, p. 118)",
   "source_url": null,
   "yield": "Serves 2-3",
-  "prep_time": "",
-  "cook_time": "",
+  "prep_time": "25 min",
+  "cook_time": "4 min",
   "total_time": "",
   "oven": "",
   "tags": [
@@ -25,12 +25,12 @@
         {
           "amount": "1",
           "unit": "lb",
-          "item": "rump steak, partially frozen",
-          "note": ""
+          "item": "rump steak",
+          "note": "partially frozen"
         },
         {
           "amount": "4",
-          "unit": "tbsps",
+          "unit": "tbsp",
           "item": "dark soy sauce",
           "note": ""
         },
@@ -42,9 +42,9 @@
         },
         {
           "amount": "1",
-          "unit": "tbp",
+          "unit": "tbsp",
           "item": "dry sherry",
-          "note": "Narsala / Rice wine Vinegar"
+          "note": "or Marsala / rice wine vinegar (handwritten)"
         },
         {
           "amount": "1",
@@ -60,13 +60,13 @@
         },
         {
           "amount": "1-inch",
-          "unit": "",
-          "item": "piece ginger",
+          "unit": "piece",
+          "item": "ginger",
           "note": "peeled and shredded"
         },
         {
           "amount": "6",
-          "unit": "tbsps",
+          "unit": "tbsp",
           "item": "oil",
           "note": ""
         },
@@ -83,17 +83,21 @@
     {
       "section": "",
       "steps": [
-        "Trim any fat from the meat and cut into very thin strips across the grain. Strips should be about 3-inches long.",
+        "Trim any fat from the meat and cut into very thin strips across the grain. Strips should be about 3 inches long.",
         "Combine the meat with the soy sauce, cornstarch, sherry and sugar. Stir well and leave long enough for the meat to completely defrost.",
         "Trim the florets from the stalks of the broccoli and cut them into even-sized pieces. Peel the stalks of the broccoli and cut into thin, diagonal slices.",
-        "Slice the ginger into shreds. Heat a wok and add 2 tbsps of the oil to it. Add the broccoli and sprinkle with salt and pepper. Stir-fry, turning constantly, until the broccoli is dark green. Do not cook for longer than 2 minutes. Remove from the wok and set aside.",
-        "Place the remaining oil in the wok and add the ginger and beef. Stir-fry, turning constantly, for about 2 minutes. Return the broccoli to the pan and mix well. Heat through for 30 seconds and serve immediately."
+        "Slice the ginger into shreds. Heat a wok and add 2 tbsp of the oil to it.",
+        "Add the broccoli and sprinkle with salt and pepper. Stir-fry, turning constantly, until the broccoli is dark green; do not cook for longer than 2 minutes.",
+        "Remove the broccoli from the wok and set aside.",
+        "Place the remaining oil in the wok and add the ginger and beef. Stir-fry, turning constantly, for about 2 minutes.",
+        "Return the broccoli to the pan and mix well. Heat through for 30 seconds and serve immediately."
       ]
     }
   ],
   "notes": [
     "Using meat that is partially frozen makes it easier to get very thin slices.",
-    "If more sauce is desired, double the quantities of soy sauce, cornstarch, dry sherry and sugar."
+    "If more sauce is desired, double the quantities of soy sauce, cornstarch, dry sherry and sugar.",
+    "Handwritten substitution: Marsala or rice wine vinegar for the dry sherry."
   ],
   "photo": null,
   "images": [

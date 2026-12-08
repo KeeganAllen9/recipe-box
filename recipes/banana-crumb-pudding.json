@@ -1,24 +1,23 @@
 {
   "id": "banana-crumb-pudding",
   "title": "Banana Crumb Pudding",
-  "description": "A thick, creamy southern banana pudding layered with vanilla wafers and fresh bananas, topped with whipped cream.",
-  "cuisine": "American",
-  "type": "Pudding",
+  "description": "A layered banana pudding made with homemade vanilla custard, sliced bananas and vanilla wafers, topped with whipped cream.",
+  "cuisine": "Southern",
+  "type": "Dessert",
   "uploaded_by": null,
-  "author": "Yvonnia Butner",
-  "source": "Taste of Home",
+  "author": "Yvonnia Butner, Pinnacle, NC",
+  "source": "Taste of Home magazine",
   "source_url": null,
-  "yield": "15 servings",
+  "yield": "Serves 15",
   "prep_time": "15 min",
   "cook_time": "20 min + chilling",
   "total_time": "",
   "oven": "",
   "tags": [
     "banana",
-    "dessert",
-    "make ahead",
-    "sea level",
-    "vanilla wafers"
+    "make-ahead",
+    "vanilla wafers",
+    "sea level"
   ],
   "ingredients": [
     {
@@ -70,7 +69,7 @@
           "amount": "2",
           "unit": "package",
           "item": "vanilla wafers",
-          "note": "(11 oz. each)"
+          "note": "11 oz. each"
         },
         {
           "amount": "7",
@@ -81,7 +80,7 @@
       ]
     },
     {
-      "section": "TOPPING",
+      "section": "Topping",
       "items": [
         {
           "amount": "2",
@@ -102,22 +101,22 @@
     {
       "section": "",
       "steps": [
-        "In a large heavy saucepan, mix sugar and cornstarch. Whisk in milk. Cook and stir over medium heat until thickened and bubbly.",
-        "Reduce heat to low; cook and stir 2 minutes longer. Remove from heat.",
-        "In a bowl, whisk a small amount of hot mixture into egg yolks; return all to pan, whisking constantly. Bring to a gentle boil; cook and stir 2 minutes. Remove from heat.",
+        "In a large heavy saucepan, mix sugar and cornstarch. Whisk in milk.",
+        "Cook and stir over medium heat until thickened and bubbly. Reduce heat to low; cook and stir 2 minutes longer. Remove from heat.",
+        "In a bowl, whisk a small amount of hot mixture into egg yolks; return all to pan, whisking constantly.",
+        "Bring to a gentle boil; cook and stir 2 minutes. Remove from heat.",
         "Stir in the butter, vanilla and salt. Cool for 15 minutes, stirring occasionally.",
         "Reserve 1 banana and 1 cup whole wafers for the topping. Crush 2 cups wafers and set aside.",
-        "In a 13x9-in. baking dish, place a single layer of whole wafers, filling gaps with the crushed wafers.",
-        "Layer with a third of the bananas and pudding. Repeat layers twice.",
-        "Press plastic onto the surface of pudding. Refrigerate, covered, overnight.",
+        "In a 13x9-in. baking dish, place a single layer of whole wafers, filling gaps with the crushed wafers. Layer with a third of the bananas and pudding.",
+        "Repeat layers twice. Press plastic onto the surface of pudding. Refrigerate, covered, overnight.",
         "In a bowl, beat heavy cream until it begins to thicken. Add sugar; beat until soft peaks form (do not overmix).",
         "Just before serving, spread whipped cream over pudding; top with reserved banana and wafers."
       ]
     }
   ],
   "notes": [
-    "You can also top the classic southern treat with meringue instead of whipped cream.",
-    "Want to change things up a bit in this pudding? For a boost of flavor, add 2 Tbsp. spiced rum at the same time you add the vanilla extract."
+    "You can top the pudding with meringue instead of whipped cream.",
+    "For a boost of flavor, add 2 Tbsp. spiced rum at the same time you add the vanilla extract."
   ],
   "photo": "images/banana-crumb-pudding-dish.jpg",
   "images": [

@@ -1,23 +1,22 @@
 {
   "id": "banana-nut-bread",
   "title": "Banana Nut Bread",
-  "description": "A simple banana bread with chopped nuts and a little sour cream, baked in a loaf pan.",
+  "description": "A quick loaf bread made with bananas, sour cream and chopped nuts.",
   "cuisine": "American",
-  "type": "Quick Bread",
+  "type": "Bread",
   "uploaded_by": null,
   "author": "",
   "source": "Handwritten card",
   "source_url": null,
   "yield": "",
   "prep_time": "",
-  "cook_time": "",
+  "cook_time": "1 hr",
   "total_time": "",
   "oven": "350°F",
   "tags": [
     "banana",
-    "bread",
-    "handwritten",
     "nuts",
+    "quick bread",
     "sea level"
   ],
   "ingredients": [
@@ -46,7 +45,7 @@
           "amount": "1",
           "unit": "cup",
           "item": "bananas",
-          "note": "about 3 bananas"
+          "note": "3 bananas"
         },
         {
           "amount": "4",
@@ -88,7 +87,7 @@
         "Heat oven to 350°F.",
         "Mix all ingredients.",
         "Bake in a greased and floured loaf pan for 1 hour.",
-        "Turn out on wax paper."
+        "Cool in the pan, then turn out onto wax paper."
       ]
     }
   ],

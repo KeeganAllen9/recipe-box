@@ -1,37 +1,38 @@
 {
   "id": "chicken-stroganoff",
-  "title": "CHICKEN STROGANOFF",
-  "description": "A slow cooker chicken stroganoff with mushroom soup and sour cream, served over wide egg noodles.",
+  "title": "Chicken Stroganoff",
+  "description": "Slow cooker chicken in a creamy mushroom and sour cream sauce, served over egg noodles.",
   "cuisine": "American",
-  "type": "Slow Cooker",
+  "type": "Main",
   "uploaded_by": null,
   "author": "",
-  "source": "Cookbook page",
+  "source": "Cookbook (page 74)",
   "source_url": null,
-  "yield": "4-6 servings",
+  "yield": "Serves 4-6",
   "prep_time": "",
-  "cook_time": "",
+  "cook_time": "6-8 hr on low or 3-4 hr on high, plus 15-30 min",
   "total_time": "",
   "oven": "",
   "tags": [
     "chicken",
-    "comfort food"
+    "mushroom",
+    "slow cooker"
   ],
   "ingredients": [
     {
       "section": "",
       "items": [
         {
-          "amount": "2",
+          "amount": "2-3",
           "unit": "",
-          "item": "to 3 boneless",
-          "note": "skinless chicken breasts"
+          "item": "boneless, skinless chicken breasts",
+          "note": ""
         },
         {
           "amount": "1",
           "unit": "can",
           "item": "mushroom pieces",
-          "note": "(4 ounces), drained"
+          "note": "4 ounces, drained"
         },
         {
           "amount": "1",
@@ -47,8 +48,8 @@
         },
         {
           "amount": "1",
-          "unit": "",
-          "item": "carton sour cream",
+          "unit": "carton",
+          "item": "sour cream",
           "note": "16 ounces"
         }
       ]
@@ -58,18 +59,17 @@
     {
       "section": "",
       "steps": [
-        "Place chicken in greased 2 1/2 to 4-quart slow cooker.",
+        "Place chicken in a greased 2 1/2 to 4-quart slow cooker.",
         "Pour mushrooms, soup, and soy sauce over chicken.",
         "Cover and cook on low heat 6-8 hours or on high heat 3-4 hours.",
         "Break up chicken with two forks.",
-        "Stir in sour cream.",
-        "Cover and cook on low heat 15-30 minutes.",
+        "Stir in sour cream. Cover and cook on low heat 15-30 minutes.",
         "Serve over hot cooked wide egg noodles."
       ]
     }
   ],
   "notes": [
-    "1/2 cup fresh sliced mushrooms can be substituted for the canned mushrooms."
+    "1/2 cup fresh sliced mushrooms can be substituted for the canned mushroom pieces."
   ],
   "photo": null,
   "images": [

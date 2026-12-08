@@ -1,11 +1,11 @@
 {
   "id": "blueberry-muffins",
   "title": "Blueberry Muffins",
-  "description": "Classic bakery-style blueberry muffins with a sugar-sprinkled top.",
+  "description": "Blueberry muffins made with creamed butter and sugar and topped with a sprinkle of sugar.",
   "cuisine": "American",
   "type": "Muffin",
   "uploaded_by": null,
-  "author": "",
+  "author": "Martha Stewart",
   "source": "Martha Stewart",
   "source_url": null,
   "yield": "",
@@ -15,8 +15,7 @@
   "oven": "375°F",
   "tags": [
     "blueberry",
-    "breakfast",
-    "muffins",
+    "freezer-friendly",
     "sea level"
   ],
   "ingredients": [
@@ -30,9 +29,9 @@
           "note": "room temperature"
         },
         {
-          "amount": "3",
-          "unit": "cup",
-          "item": "plus 2 tablespoons all-purpose flour",
+          "amount": "3 cups plus 2",
+          "unit": "tbsp",
+          "item": "all-purpose flour",
           "note": ""
         },
         {
@@ -90,20 +89,20 @@
     {
       "section": "",
       "steps": [
-        "Preheat the oven to 375 degrees. Grease muffin tins, and set aside.",
+        "Preheat the oven to 375°F. Grease muffin tins and set aside.",
         "In a large bowl, sift together flour, baking powder, and salt; set aside.",
         "In the bowl of an electric mixer fitted with the paddle attachment, cream butter and sugar on medium speed until fluffy, about 3 minutes.",
         "Add egg, egg yolks, and vanilla; mix until well combined.",
-        "Reduce speed to low; alternate adding reserved flour mixture and milk to mixer, beginning and ending with flour.",
+        "Reduce speed to low; alternate adding the reserved flour mixture and milk to the mixer, beginning and ending with flour.",
         "Remove bowl from mixer; gently fold in berries by hand.",
         "Divide batter among muffin tins; sprinkle generously with sugar.",
         "Bake until light golden brown, about 25-30 minutes.",
-        "Remove from pan; transfer to wire rack, and let cool completely."
+        "Remove from pan; transfer to a wire rack and let cool completely."
       ]
     }
   ],
   "notes": [
-    "Freezer friendly tip: freeze muffins in a ziploc bag, and allow to come to room temperature overnight before eating."
+    "Freezer friendly: freeze muffins in a ziplock bag, and allow to come to room temperature overnight before eating."
   ],
   "photo": "images/blueberry-muffins-dish.jpg",
   "images": [

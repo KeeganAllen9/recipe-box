@@ -1,22 +1,20 @@
 {
   "id": "ambrosia-chocolate-chip-cookies",
   "title": "Ambrosia Chocolate Chip Cookies",
-  "description": "A classic chocolate chip cookie recipe using Ambrosia semi-sweet chocolate chips.",
+  "description": "Classic drop cookies made with semi-sweet chocolate chips.",
   "cuisine": "American",
   "type": "Cookie",
   "uploaded_by": null,
   "author": "",
-  "source": "COOKS.COM",
+  "source": "Cooks.com",
   "source_url": null,
   "yield": "3 dozen cookies",
   "prep_time": "",
-  "cook_time": "",
+  "cook_time": "10 to 15 min",
   "total_time": "",
   "oven": "375°F",
   "tags": [
-    "baking",
     "chocolate",
-    "dessert",
     "sea level"
   ],
   "ingredients": [
@@ -84,14 +82,12 @@
     {
       "section": "",
       "steps": [
-        "Preheat oven to 375 degrees.",
+        "Preheat oven to 375°F.",
         "In a small mixing bowl, stir together flour, baking soda and salt.",
         "In a large mixing bowl, cream butter and sugars together until light and fluffy.",
         "Add egg and vanilla. Beat well.",
-        "Add dry ingredients to creamed mixture and blend.",
-        "Stir Ambrosia chips into mixture.",
-        "Roll a heaping teaspoon of dough into a ball.",
-        "Place each ball 2 inches apart on an ungreased baking sheet.",
+        "Add dry ingredients to creamed mixture and blend. Stir Ambrosia chips into mixture.",
+        "Roll a heaping teaspoon of dough into a ball. Place each ball 2 inches apart on an ungreased baking sheet.",
         "Bake for 10 to 15 minutes.",
         "Remove sheet from the oven and place cookies on a cooling rack."
       ]

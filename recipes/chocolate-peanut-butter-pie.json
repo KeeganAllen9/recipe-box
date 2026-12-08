@@ -1,22 +1,22 @@
 {
   "id": "chocolate-peanut-butter-pie",
   "title": "Chocolate Peanut Butter Pie",
-  "description": "Super Easy No Bake Chocolate Peanut Butter Pie with Oreo Cookie Crust, peanut butter filling, and chocolate ganache.",
+  "description": "A no-bake pie with an Oreo cookie crust, a peanut butter filling and a chocolate ganache topping.",
   "cuisine": "American",
   "type": "Pie",
   "uploaded_by": null,
-  "author": "",
+  "author": "Chef Savvy",
   "source": "https://chefsavvy.com/chocolate-peanut-butter-pie/",
   "source_url": null,
-  "yield": "1 PIE",
-  "prep_time": "20 MINUTES",
+  "yield": "1 pie",
+  "prep_time": "20 min",
   "cook_time": "",
-  "total_time": "",
+  "total_time": "20 min",
   "oven": "",
   "tags": [
     "chocolate",
-    "dessert",
     "no-bake",
+    "oreo",
     "peanut butter",
     "sea level"
   ],
@@ -27,14 +27,14 @@
         {
           "amount": "20",
           "unit": "",
-          "item": "oreos about 3/4 of a full package",
-          "note": ""
+          "item": "oreos",
+          "note": "about 3/4 of a full package"
         },
         {
           "amount": "5",
           "unit": "tbsp",
-          "item": "unsalted butter melted",
-          "note": ""
+          "item": "unsalted butter",
+          "note": "melted"
         }
       ]
     },
@@ -50,8 +50,8 @@
         {
           "amount": "1/2",
           "unit": "cup",
-          "item": "1 stick unsalted butter",
-          "note": "softened"
+          "item": "unsalted butter",
+          "note": "1 stick, softened"
         },
         {
           "amount": "1",
@@ -96,24 +96,24 @@
       "section": "Oreo Crust",
       "steps": [
         "Add Oreos to a food processor and pulse until you have fine crumbs.",
-        "Add the melted butter to the food processor and pulse a couple more times to combine. (If your food processor is not big enough you can do this in two batches or mix in a small bowl)",
-        "Press into a 9 inch pie pan and place crust in the freezer for 10 minutes to set."
+        "Add the melted butter to the food processor and pulse a couple more times to combine. If your food processor is not big enough, do this in two batches or mix in a small bowl.",
+        "Press into a 9 inch pie pan and place the crust in the freezer for 10 minutes to set."
       ]
     },
     {
       "section": "Peanut Butter Filling",
       "steps": [
-        "In a stand mixer fitted with the paddle attachment cream butter and peanut butter until smooth.",
-        "Add in powdered sugar and vanilla and beat on low speed until incorporated.",
-        "Spoon the peanut butter mixture into the crust. Place in the refrigerator while you are working on your ganache."
+        "In a stand mixer fitted with the paddle attachment, cream the butter and peanut butter until smooth.",
+        "Add the powdered sugar and vanilla and beat on low speed until incorporated.",
+        "Spoon the peanut butter mixture into the crust. Place in the refrigerator while you work on the ganache."
       ]
     },
     {
       "section": "Chocolate Ganache",
       "steps": [
-        "Add chocolate chips, peanut butter and heavy cream to a microwave safe bowl. Heat in 15 second intervals until fully melted.",
-        "Allow the ganache to cool for about 2-3 minutes. Pour and spread ontop of the peanut butter layer.",
-        "Place back in the refrigerator for at least 1 hours to set."
+        "Add the chocolate chips, peanut butter and heavy cream to a microwave safe bowl. Heat in 15 second intervals until fully melted.",
+        "Allow the ganache to cool for about 2-3 minutes. Pour and spread on top of the peanut butter layer.",
+        "Place back in the refrigerator for at least 1 hour to set."
       ]
     }
   ],
