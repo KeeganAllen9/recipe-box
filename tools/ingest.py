@@ -126,6 +126,7 @@ Rules:
   Use sections only if the recipe does (like "Crust" and "Filling"), otherwise one section with section "".
   amount: as written, with numerals and simple fractions ("1 1/2", "2-3").
   unit: one of cup, tbsp, tsp, oz, lb, g, kg, ml, l, qt, pt, pinch, dash, clove, can, package, stick, slice, piece,
+  box, jar, carton, bag, bottle, packet, bunch, sprig, head,
   or "" when the item is just counted ("2 eggs" is amount "2", unit "", item "eggs").
   item: the ingredient name in lowercase, except proper nouns (Brussels sprouts, Dijon, Shaoxing). note: prep or extra detail ("softened", "divided", "or to taste").
 - instructions: sections only if the recipe has them. Each step is one or two clear sentences in imperative voice,
@@ -981,11 +982,21 @@ def crosscheck(r, imgs, texts, log=print):
     return problems
 
 
+FIELD_WORDS = {"prep": "prep_time", "cook": "cook_time", "bake": "cook_time", "total": "total_time", "makes": "yield",
+               "yield": "yield", "serves": "yield", "servings": "yield", "oven": "oven"}
+
+
 def blank_unstated_times(r, problems):
-    for x in problems:  # times the checker says aren't on the original get cleared rather than published
-        m = re.match(r"other: (Prep|Cook|Total)\b.*\bnot (?:in|on|stated|shown)", x, re.I)
-        if m:
-            r[{"prep": "prep_time", "cook": "cook_time", "total": "total_time"}[m.group(1).lower()]] = ""
+    """Times, yield and oven temperature the checker says aren't on the original get cleared rather than published."""
+    for x in problems:
+        if not x.lower().startswith("other:") or not re.search(
+                r"\b(?:not|isn't|aren't|wasn't|doesn't|never)\b.{0,25}\b(?:in|on|stated|shown|written|given|appear|mention|listed|inferred)"
+                r"|\binferred\b|\bnot on the original\b", x, re.I):
+            continue
+        for w in re.findall(r"[a-z]+", x.lower())[:12]:
+            if w in FIELD_WORDS and r.get(FIELD_WORDS[w]):
+                r[FIELD_WORDS[w]] = ""
+                break
 
 
 def verify(r, imgs, texts, note=None, log=print):
@@ -1060,6 +1071,22 @@ def tiles(im, size=TILE, overlap=0.1):
     return out[:12]
 
 
+def wait_for_reset(msg):
+    """'You've hit your 5-hour limit · resets 7:30am (UTC)': sleep until a few minutes after that time."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    m = re.search(r"resets\s+(\d{1,2})(?::(\d{2}))?\s*(am|pm)", msg, re.I)
+    wait = 3600
+    if m:
+        h = int(m.group(1)) % 12 + (12 if m.group(3).lower() == "pm" else 0)
+        t = now.replace(hour=h, minute=int(m.group(2) or 0), second=0, microsecond=0)
+        if t <= now:
+            t += datetime.timedelta(days=1)
+        wait = (t - now).total_seconds() + 180
+    wait = min(wait, 6 * 3600)
+    print(f"  Claude usage limit reached; waiting {wait / 3600:.1f} h for it to reset ({msg.strip()[:80]})", flush=True)
+    time.sleep(wait)
+
+
 def ask(prompt, imgs, schema, model=None, tries=3, zoom=True):
     """One headless Claude Code call: the pictures and the prompt go in as a single message, and the
     reply comes back as JSON matching schema. No tools, no session saved, run outside the repo."""
@@ -1082,8 +1109,9 @@ def ask(prompt, imgs, schema, model=None, tries=3, zoom=True):
     cmd = [CLAUDE, "-p", "--model", model or MODEL, "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
            "--json-schema", json.dumps(schema), "--tools", "", "--no-session-persistence",
            "--system-prompt", "You turn recipes into structured data. Answer only with the requested JSON."]
-    last = None
-    for attempt in range(tries):
+    last, waited, attempt = None, 0, -1
+    while attempt < tries - 1:
+        attempt += 1
         p = subprocess.run(cmd, input=msg + "\n", capture_output=True, text=True, encoding="utf-8",
                            cwd=tempfile.gettempdir(), timeout=900)
         try:
@@ -1096,6 +1124,10 @@ def ask(prompt, imgs, schema, model=None, tries=3, zoom=True):
         USAGE["cost_usd"] += float(out.get("total_cost_usd") or 0)
         if out.get("is_error") or p.returncode != 0:
             last = (out.get("result") or p.stderr or p.stdout or f"exit {p.returncode}").strip()[-400:]
+            if re.search(r"hit your .*limit", last, re.I) and waited < 2:
+                wait_for_reset(last)  # the Claude plan's usage limit: sleep until it resets, then carry on
+                waited += 1
+                continue
             if re.search(r"limit|rate|overloaded|529|429", last, re.I) and attempt < tries - 1:
                 time.sleep(60 * (attempt + 1))
             continue
@@ -1153,6 +1185,9 @@ UNITS = {
     "pinch": "pinch", "dash": "dash", "clove": "clove", "cloves": "clove", "can": "can", "cans": "can",
     "package": "package", "packages": "package", "pkg": "package", "pkg.": "package",
     "stick": "stick", "sticks": "stick", "slice": "slice", "slices": "slice", "piece": "piece", "pieces": "piece",
+    "box": "box", "boxes": "box", "jar": "jar", "jars": "jar", "carton": "carton", "cartons": "carton", "bag": "bag",
+    "bags": "bag", "bottle": "bottle", "bottles": "bottle", "packet": "packet", "packets": "packet", "bunch": "bunch",
+    "bunches": "bunch", "sprig": "sprig", "sprigs": "sprig", "head": "head", "heads": "head",
 }
 
 
