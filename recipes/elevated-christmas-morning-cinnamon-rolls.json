@@ -1,0 +1,81 @@
+{
+  "id": "elevated-christmas-morning-cinnamon-rolls",
+  "title": "Elevated Christmas Morning Cinnamon Rolls",
+  "description": "Canned cinnamon rolls baked in heavy cream with a cinnamon brown sugar butter topping.",
+  "cuisine": "American",
+  "type": "Breakfast",
+  "uploaded_by": null,
+  "author": "",
+  "source": "Instagram",
+  "source_url": null,
+  "yield": "",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "350°F",
+  "tags": [
+    "christmas",
+    "cinnamon"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1",
+          "unit": "can",
+          "item": "pillsbury Grands cinnamon rolls",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "heavy cream",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "stick",
+          "item": "butter",
+          "note": "melted"
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "brown sugar",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "cinnamon",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Pour the heavy cream over the rolls.",
+        "Mix the butter, brown sugar, and cinnamon, and pour on top.",
+        "Cover with parchment and foil and bake at 350°F for 25 minutes.",
+        "Uncover and bake 5 more minutes.",
+        "Add the icing and enjoy."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": "images/elevated-christmas-morning-cinnamon-rolls-dish.jpg",
+  "images": [
+    "images/elevated-christmas-morning-cinnamon-rolls.jpg",
+    "images/elevated-christmas-morning-cinnamon-rolls-2.jpg"
+  ],
+  "originals": [
+    "originals/elevated-christmas-morning-cinnamon-rolls-page1.png",
+    "originals/elevated-christmas-morning-cinnamon-rolls-page2.jpeg",
+    "originals/elevated-christmas-morning-cinnamon-rolls-dish.png"
+  ],
+  "added": "2026-12-14"
+}

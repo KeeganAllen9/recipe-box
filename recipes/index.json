@@ -1,5 +1,21 @@
 [
  {
+  "id": "elevated-christmas-morning-cinnamon-rolls",
+  "title": "Elevated Christmas Morning Cinnamon Rolls",
+  "description": "Canned cinnamon rolls baked in heavy cream with a cinnamon brown sugar butter topping.",
+  "cuisine": "American",
+  "type": "Breakfast",
+  "uploaded_by": null,
+  "tags": [
+   "christmas",
+   "cinnamon"
+  ],
+  "total_time": "",
+  "photo": "images/elevated-christmas-morning-cinnamon-rolls-dish.jpg",
+  "added": "2026-12-14",
+  "search": "elevated christmas morning cinnamon rolls canned cinnamon rolls baked in heavy cream with a cinnamon brown sugar butter topping. american breakfast   christmas cinnamon pillsbury grands cinnamon rolls heavy cream butter brown sugar cinnamon"
+ },
+ {
   "id": "traditional-cheesecake",
   "title": "Traditional Cheesecake",
   "description": "A basic cheesecake with a graham cracker crust that tastes great alone or with a berry drizzle.",
