@@ -1,0 +1,46 @@
+# Cloud run (no desktop, no laptop)
+
+A scheduled Claude Code session in the cloud does what the desktop's hourly job did: it pulls uploads from the
+website inbox, reads each recipe into a card, checks the card against the original, makes dish pictures and
+publishes. The cloud machine can't run `claude -p` (it isn't signed in there) and has no GPU, so two things change:
+
+- **Reading and checking:** `RECIPE_ASK=relay` makes `ingest.py` write each question (pictures, prompt, JSON
+  schema) to `/tmp/recipe-relay/<n>/` and wait. The Claude session running the job answers it with
+  `tools/relay.py`, which checks the answer against the schema before handing it over. All the pipeline's own
+  rules and checks (the proofreading pass, the independent ingredient list, the amount re-reads, holding what
+  doesn't pass) are unchanged.
+- **Pictures:** `RECIPE_IMAGE_BACKEND=auto` uses the desktop's GPU gate when it answers, otherwise Google's Gemini
+  image model when `GEMINI_API_KEY` is set (one picture per round, up to 3 rounds, each checked by Claude),
+  otherwise none, and the card keeps its plain cover. The SDXL touch-up of real dish photos only runs on the
+  desktop; in the cloud, real photos are kept as cropped.
+
+A cloud machine starts empty every time, so with `--cloud` anything left in `drop/` (not read yet, held for
+review, skipped) is kept on the **inbox branch under `drop/`** and brought back at the start of the next run.
+Uploads are moved there in the same commit that takes them out of `inbox/`, so nothing is lost if a run stops.
+
+**Usage cap:** the cloud session can't see the plan's 5-hour percentage the way `claude -p` reported it, so the
+cap is a count instead: `--max 4` reads at most 4 recipes per run (each is roughly 3 to 6 questions), and the rest
+wait for the next run.
+
+## Run it by hand
+
+    pip install requests pillow pymupdf pillow-heif
+    RECIPE_ASK=relay python tools/ingest.py --cloud --max 4 &
+    python tools/relay.py pending      # what's waiting
+    python tools/relay.py show 3       # the full question; look at every picture it lists
+    python tools/relay.py answer 3 answer.json
+
+## The scheduled task's prompt
+
+> Run the Recipe Box cloud job in keeganallen9/recipe-box (instructions in CLOUD_RUN.md).
+> 1. Clone the repo (main branch), `pip install requests pillow pymupdf pillow-heif`, and set git's user to
+>    "Recipe Box cloud run".
+> 2. Start `RECIPE_ASK=relay python tools/ingest.py --cloud --max 4 --log logs/cloud.log` in the background.
+> 3. Until it exits: run `python tools/relay.py pending`. For each question, run `relay.py show N`, look at
+>    every picture it lists with the Read tool, and answer exactly what the prompt asks with `relay.py answer N`.
+>    Transcribe only what is on the original; never guess or fill gaps. For a proofreading question, read the
+>    original again yourself line by line, as if you hadn't seen the transcription, and report every difference.
+>    If an answer is refused, fix it and send it again.
+> 4. When it exits, read logs/cloud.log. If nothing was waiting, end without a message. Otherwise say in a few
+>    lines what was published, held for review (with the reasons) or left for the next run.
+> Don't change code, don't push anything yourself (the script publishes), and don't touch recipes it didn't add.

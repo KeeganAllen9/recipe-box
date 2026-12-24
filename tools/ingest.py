@@ -76,6 +76,18 @@ USAGE = {"calls": 0, "cost_usd": 0.0, "five_hour": None, "resets_at": None}  # w
 USAGE_CAP = float(os.environ.get("RECIPE_USAGE_CAP", "0.70"))
 WAIT_AT_CAP = True  # long runs wait for the session to reset; the hourly run (--quiet) stops and tries next hour
 
+# Cloud run (see CLOUD_RUN.md). RECIPE_ASK=relay: instead of starting claude -p, each question is written to RELAY_DIR
+# (pictures, prompt, schema) and the Claude session driving the run answers it with tools/relay.py.
+ASK_MODE = os.environ.get("RECIPE_ASK", "claude")
+RELAY_DIR = Path(os.environ.get("RECIPE_RELAY_DIR", tempfile.gettempdir())) / "recipe-relay"
+RELAY_TIMEOUT = float(os.environ.get("RECIPE_RELAY_TIMEOUT", "1800"))
+# Where dish pictures come from: gate (the desktop), gemini (Google's image API, needs GEMINI_API_KEY), none,
+# or auto (the desktop if it answers, else Gemini if there's a key, else none).
+IMAGE_BACKEND = os.environ.get("RECIPE_IMAGE_BACKEND", "auto")
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.environ.get("RECIPE_GEMINI_MODEL", "gemini-2.5-flash-image")
+MAX_PER_RUN = int(os.environ.get("RECIPE_MAX_PER_RUN", "0"))  # 0: no limit. The cloud run uses this as its usage cap.
+
 
 class UsageCapped(Exception):
     pass
@@ -1113,6 +1125,32 @@ def respect_cap():
     USAGE["five_hour"] = None
 
 
+def relay_ask(prompt, pics, schema, model):
+    """Cloud run: write the question to RELAY_DIR/<n>/ and wait for the driving Claude session to answer it."""
+    RELAY_DIR.mkdir(parents=True, exist_ok=True)
+    n = 1 + max([int(d.name) for d in RELAY_DIR.iterdir() if d.name.isdigit()], default=0)
+    q = RELAY_DIR / f"{n:04d}"
+    tmp = RELAY_DIR / f".{n:04d}"
+    tmp.mkdir()
+    names = []
+    for k, im in enumerate(pics):
+        name = f"pic{k:02d}.jpg"
+        fit(im, 2400).save(tmp / name, "JPEG", quality=90)
+        names.append(name)
+    (tmp / "prompt.txt").write_text(prompt, encoding="utf-8")
+    (tmp / "schema.json").write_text(json.dumps(schema, indent=1), encoding="utf-8")
+    (tmp / "request.json").write_text(json.dumps({"model": model or MODEL, "pictures": names}), encoding="utf-8")
+    tmp.rename(q)  # appears all at once
+    print(f"  (question {q.name} waiting for an answer)", flush=True)
+    ans, start = q / "answer.json", time.time()
+    while not ans.exists():
+        if time.time() - start > RELAY_TIMEOUT:
+            raise RuntimeError(f"no answer to question {q.name} within {RELAY_TIMEOUT / 60:.0f} min")
+        time.sleep(2)
+    USAGE["calls"] += 1
+    return json.loads(ans.read_text("utf-8"))
+
+
 def ask(prompt, imgs, schema, model=None, tries=3, zoom=True):
     """One headless Claude Code call: the pictures and the prompt go in as a single message, and the
     reply comes back as JSON matching schema. No tools, no session saved, run outside the repo."""
@@ -1130,6 +1168,8 @@ def ask(prompt, imgs, schema, model=None, tries=3, zoom=True):
                   "every line, but they are the same page: never count a line twice because it appears in two "
                   "pieces. The same line can legitimately appear twice on a page (salt in two sections); keep both "
                   "when the whole page shows both.\n\n" + prompt)
+    if ASK_MODE == "relay":
+        return relay_ask(prompt, pics, schema, model)
     content.append({"type": "text", "text": prompt})
     msg = json.dumps({"type": "user", "message": {"role": "user", "content": content}})
     cmd = [CLAUDE, "-p", "--model", model or MODEL, "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
@@ -1498,7 +1538,8 @@ def pull_inbox():
             (dest / p.rsplit("/", 1)[1]).write_bytes(data)
         done_paths += paths
         got += 1
-    if done_paths and not clear_inbox(done_paths, f"Pulled {got} upload{'s' if got > 1 else ''}"):
+    msg = f"Pulled {got} upload{'s' if got > 1 else ''}"
+    if done_paths and not (save_drop_state(msg, done_paths) if CLOUD else clear_inbox(done_paths, msg)):
         print("  Couldn't clear those from the website inbox, they may come through again next time.")
     return got
 
@@ -1518,6 +1559,59 @@ def clear_inbox(paths, msg):
             return True
         except subprocess.CalledProcessError:
             git("fetch", "-q", "origin", "inbox", check=False)  # someone uploaded meanwhile, try on top of that
+        finally:
+            idx.unlink(missing_ok=True)
+    return False
+
+
+# ---------------------------------------------------------------- cloud run: drop/ lives on the inbox branch
+# A cloud machine starts empty every time, so anything still in drop/ (not read yet, held for review, skipped)
+# is kept on the inbox branch under drop/ and brought back at the start of the next run.
+
+CLOUD = False
+
+
+def restore_drop_state():
+    """Bring drop/ back from the inbox branch. Returns how many files came back."""
+    if git("fetch", "-q", "origin", "inbox", check=False).returncode != 0:
+        return 0
+    n = 0
+    for row in git("ls-tree", "-r", "origin/inbox", "--", "drop").stdout.splitlines():
+        meta, _, path = row.partition("\t")
+        dest = ROOT / path
+        if dest.exists():
+            continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(subprocess.run(["git", "cat-file", "blob", meta.split()[2]], cwd=ROOT, capture_output=True,
+                                        check=True).stdout)
+        n += 1
+    return n
+
+
+def save_drop_state(msg, remove=()):
+    """Make the inbox branch's drop/ match the local drop/, and remove `remove` (pulled uploads), in one commit."""
+    idx = ROOT / ".git" / "inbox-index"
+    env = {**os.environ, "GIT_INDEX_FILE": str(idx)}
+    files = [f for f in sorted(DROP.rglob("*")) if f.is_file()]
+    for _ in range(3):
+        try:
+            run = lambda *a: subprocess.run(["git", *a], cwd=ROOT, env=env, capture_output=True, text=True,
+                                            check=True).stdout.strip()
+            run("read-tree", "origin/inbox")
+            run("rm", "--cached", "-r", "-q", "--ignore-unmatch", "--", "drop", *remove)
+            for f in files:
+                sha = run("hash-object", "-w", "--", str(f))
+                run("update-index", "--add", "--cacheinfo", f"100644,{sha},{f.relative_to(ROOT).as_posix()}")
+            tree = run("write-tree")
+            if tree == run("rev-parse", "origin/inbox^{tree}"):
+                return True
+            commit = run("commit-tree", tree, "-p", "origin/inbox", "-m", msg)
+            run("push", "-q", "origin", f"{commit}:refs/heads/inbox")
+            git("fetch", "-q", "origin", "inbox", check=False)
+            return True
+        except subprocess.CalledProcessError as e:
+            print(f"  (saving drop/ to the inbox branch failed, retrying: {(e.stderr or '').strip()[:200]})")
+            git("fetch", "-q", "origin", "inbox", check=False)
         finally:
             idx.unlink(missing_ok=True)
     return False
@@ -1865,7 +1959,7 @@ KEEP_TAGS = {"sea level", "high altitude"}  # tags people add on purpose that a 
 
 GEN_SCHEMA = {"type": "object", "properties": {"prompt": STR, "must_show": {"type": "array", "items": STR},
               "must_not_show": {"type": "array", "items": STR}}, "required": ["prompt", "must_show", "must_not_show"]}
-GEN_PROMPT = """Write a prompt for an image model (FLUX) that will make a photo of this finished dish, the way this
+GEN_PROMPT = """Write a prompt for an image model that will make a photo of this finished dish, the way this
 recipe leaves it when it's served. The picture goes on the recipe card, so it must match the recipe exactly:
 - Show only foods that are in the ingredient list, in the form the steps leave them (baked, sliced, mixed in, melted).
 - No garnishes, sides, sauces, drinks or toppings unless the recipe has them. Plain dishware is fine.
@@ -1898,6 +1992,7 @@ same food: nothing added, removed or turned into something else, and no text or 
 the problems."""
 GEN_ROUNDS = int(os.environ.get("RECIPE_GEN_ROUNDS", "3"))
 GEN_PER_ROUND = int(os.environ.get("RECIPE_GEN_PER_ROUND", "2"))
+GEN_PER_ROUND_PAID = int(os.environ.get("RECIPE_GEN_PER_ROUND_PAID", "1"))  # Gemini charges per picture
 
 
 def gate_ok():
@@ -1908,6 +2003,59 @@ def gate_ok():
         return False
 
 
+def image_backend():
+    """Which picture maker this run uses: 'gate', 'gemini' or None."""
+    b = IMAGE_BACKEND.lower()
+    if b == "none":
+        return None
+    if b in ("gate", "auto") and gate_ok():
+        return "gate"
+    if b in ("gemini", "auto") and GEMINI_KEY:
+        return "gemini"
+    return None
+
+
+def gemini_picture(prompt, width, height):
+    """One picture from Google's Gemini image model. Returns {"image": base64 jpeg} or {"error": ...}."""
+    ratio = "4:3" if width > height else ("3:4" if height > width else "1:1")
+    body = {"contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": ratio}}}
+    for attempt in range(3):
+        try:
+            res = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent",
+                                headers={"x-goog-api-key": GEMINI_KEY}, json=body, timeout=180)
+            if res.status_code in (429, 500, 503) and attempt < 2:
+                time.sleep(20 * (attempt + 1))
+                continue
+            if res.status_code >= 400:
+                return {"error": f"Gemini said {res.status_code}: {res.text[:200]}"}
+            for part in (res.json().get("candidates") or [{}])[0].get("content", {}).get("parts", []):
+                data = (part.get("inlineData") or part.get("inline_data") or {}).get("data")
+                if data:
+                    im = Image.open(io.BytesIO(base64.b64decode(data))).convert("RGB")
+                    return {"image": b64jpeg(im)}
+            return {"error": "Gemini sent no picture (" + json.dumps(res.json())[:200] + ")"}
+        except Exception as e:
+            err = str(e).replace(GEMINI_KEY, "***") if GEMINI_KEY else str(e)
+            if attempt == 2:
+                return {"error": f"Gemini failed: {err[:200]}"}
+            time.sleep(10)
+    return {"error": "Gemini failed"}
+
+
+def render_pictures(backend, items):
+    """Draw every item ({prompt, seed, width, height}); returns one {"image"} or {"error"} per item, in order."""
+    if backend == "gemini":
+        return [gemini_picture(i["prompt"], i["width"], i["height"]) for i in items]
+    res = requests.post(f"{IMAGE_SERVER}/image/render", json={"images": [{"mode": "generate", "items": items}]},
+                        timeout=7200)
+    res.raise_for_status()
+    outs = res.json()["images"][0]
+    if "images" not in outs:
+        raise RuntimeError(outs.get("error") or outs)
+    return outs["images"]
+
+
 def generate_pictures(slugs, args):
     """Make a dish picture for recipes that have no photo: Claude writes the image prompt from the card, FLUX on
     the desktop draws a few, and Claude checks each against the recipe. A picture is only used if it passes;
@@ -1915,12 +2063,15 @@ def generate_pictures(slugs, args):
     slugs = [x for x in slugs if x]
     if args.no_ai or not slugs:
         return 0
-    if not gate_ok():
-        print("\nThe desktop image server isn't reachable, recipes without a photo keep the plain cover.")
+    backend = image_backend()
+    if not backend:
+        print("\nNo picture maker is available (the desktop isn't reachable and there's no GEMINI_API_KEY), "
+              "recipes without a photo keep the plain cover.")
         return 0
     recs = {slug: json.loads((RECIPES / f"{slug}.json").read_text("utf-8")) for slug in slugs}
     todo, feedback, specs, done = list(slugs), {}, {}, 0
-    print(f"\nMaking dish pictures for {len(todo)} recipe{'s' if len(todo) > 1 else ''} (FLUX on the desktop, checked by Claude)...")
+    maker = "FLUX on the desktop" if backend == "gate" else f"Gemini ({GEMINI_MODEL})"
+    print(f"\nMaking dish pictures for {len(todo)} recipe{'s' if len(todo) > 1 else ''} ({maker}, checked by Claude)...")
     for rnd in range(GEN_ROUNDS):
         if not todo:
             break
@@ -1936,20 +2087,14 @@ def generate_pictures(slugs, args):
             except Exception as e:
                 print(f"  {r['title']}: couldn't write an image prompt ({e})")
                 continue
-            for k in range(GEN_PER_ROUND):
+            for k in range(GEN_PER_ROUND if backend == "gate" else GEN_PER_ROUND_PAID):
                 items.append({"prompt": specs[slug]["prompt"], "seed": int(hashlib.md5(f"{slug}{rnd}{k}".encode()).hexdigest()[:8], 16),
                               "width": 1024, "height": 768})
                 owners.append(slug)
         if not items:
             break
         try:
-            res = requests.post(f"{IMAGE_SERVER}/image/render", json={"images": [{"mode": "generate", "items": items}]},
-                                timeout=7200)
-            res.raise_for_status()
-            outs = res.json()["images"][0]
-            if "images" not in outs:
-                raise RuntimeError(outs.get("error") or outs)
-            outs = outs["images"]
+            outs = render_pictures(backend, items)
         except Exception as e:
             print(f"  Picture generation failed ({e}).")
             break
@@ -2275,7 +2420,13 @@ def main():
     ap.add_argument("--redo", nargs="*", metavar="RECIPE_ID",
                     help="read published recipes again from their originals and redo their photos (no ids: all of them)")
     ap.add_argument("--find-photos", action="store_true", help="look for dish photos for every recipe without one")
+    ap.add_argument("--cloud", action="store_true",
+                    help="cloud run (CLOUD_RUN.md): keep drop/ on the inbox branch between runs, no prompts")
+    ap.add_argument("--max", type=int, default=MAX_PER_RUN, metavar="N",
+                    help="read at most N recipes this run; the rest wait for the next run (0: no limit)")
     args = ap.parse_args()
+    global CLOUD
+    CLOUD = args.cloud
     args.auto = not args.review
     if args.log:
         log = Path(args.log)
@@ -2354,6 +2505,10 @@ def main():
     if not args.no_push:
         git("pull", "-q", "--rebase", check=False)
     started = datetime.datetime.now()
+    if CLOUD and not args.no_push:
+        back = restore_drop_state()
+        if back:
+            print(f"Brought back {back} file{'s' if back != 1 else ''} waiting in drop/ from earlier runs.")
     n = pull_inbox()
     if n or args.url or (not args.quiet):
         print(f"=== {started:%Y-%m-%d %H:%M}")
@@ -2370,10 +2525,13 @@ def main():
         return
     if args.quiet and not n:
         print(f"=== {started:%Y-%m-%d %H:%M}")
-    if not Path(CLAUDE).exists() and not shutil.which(CLAUDE):
+    if ASK_MODE != "relay" and not Path(CLAUDE).exists() and not shutil.which(CLAUDE):
         print(f"Can't find Claude Code ({CLAUDE}). Install it, sign in once with  claude , or set RECIPE_CLAUDE.")
         sys.exit(1)
 
+    if args.max and len(jobs) > args.max:
+        print(f"{len(jobs)} recipes waiting; reading {args.max} this run, the rest wait for the next one.")
+        jobs = jobs[:args.max]
     added, photos, missing = [], [], []
     global WAIT_AT_CAP
     WAIT_AT_CAP = not args.quiet
@@ -2398,13 +2556,17 @@ def main():
     waiting_note()
     if not added:
         print("\nNothing new saved.")
-        return
-    if args.no_push:
+    elif args.no_push:
         print(f"\nSaved {len(added)} locally ({total} in the box). Not pushed.")
-        return
-    msg = "Add " + ", ".join(added) if len(added) <= 3 else f"Add {len(added)} recipes"
-    if publish(msg):
-        print(f"\nPublished {len(added)} recipe{'s' if len(added) > 1 else ''} ({total} in the box). The site updates in a minute or two.")
+    else:
+        msg = "Add " + ", ".join(added) if len(added) <= 3 else f"Add {len(added)} recipes"
+        if publish(msg):
+            print(f"\nPublished {len(added)} recipe{'s' if len(added) > 1 else ''} ({total} in the box). The site updates in a minute or two.")
+        elif CLOUD:
+            print("  Not published, so nothing is taken out of the waiting list.")
+            return
+    if CLOUD and not args.no_push and not save_drop_state("Update recipes waiting in drop/"):
+        print("  Couldn't save what's left in drop/ to the inbox branch; it may be read again next run.")
 
 
 if __name__ == "__main__":

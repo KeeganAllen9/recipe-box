@@ -41,6 +41,10 @@ Dish photos get cleaned up by SDXL-Turbo on the desktop, through the GPU gate in
 untouched crop stays as `images/<id>-dish-raw.jpg` and shows under "See the originals".
 Until the gate is set up, this step is skipped. `RECIPE_AI_STRENGTH` (default 0.25) sets how much it may change\na photo. Around 0.4 it starts changing the food itself.
 
+## Cloud run
+
+A scheduled Claude session can run the job without the desktop or laptop. See `CLOUD_RUN.md`.
+
 ## Hourly run on the desktop
 
 The desktop (`~/recipe-box`) runs `tools/ingest.py --quiet` at 23 minutes past every hour from cron,
