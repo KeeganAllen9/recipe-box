@@ -13,7 +13,7 @@ publishes. The cloud machine can't run `claude -p` (it isn't signed in there) an
   image model when `GEMINI_API_KEY` is set (one picture per round, up to 3 rounds, each checked by Claude),
   otherwise none. If no picture passes its check (or there's no picture maker), Claude draws the dish as a
   detailed SVG illustration as a last resort, checked against the recipe the same way; the site labels it
-  "Drawing made by AI from the recipe". Set `RECIPE_DRAWN_COVERS=0` to turn drawings off. The SDXL touch-up of real dish photos only runs on the
+  "Picture from recipe instructions, made with AI". Set `RECIPE_DRAWN_COVERS=0` to turn drawings off. The SDXL touch-up of real dish photos only runs on the
   desktop; in the cloud, real photos are kept as cropped.
 
 A cloud machine starts empty every time, so with `--cloud` anything left in `drop/` (not read yet, held for
