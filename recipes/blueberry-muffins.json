@@ -1,7 +1,7 @@
 {
   "id": "blueberry-muffins",
   "title": "Blueberry Muffins",
-  "description": "Blueberry muffins made with creamed butter and sugar and topped with a sprinkle of sugar.",
+  "description": "Sugar-topped muffins filled with fresh blueberries.",
   "cuisine": "American",
   "type": "Muffin",
   "uploaded_by": null,
@@ -15,6 +15,7 @@
   "oven": "375°F",
   "tags": [
     "berries",
+    "make-ahead",
     "sea level"
   ],
   "ingredients": [
@@ -28,10 +29,10 @@
           "note": "room temperature"
         },
         {
-          "amount": "3 cups plus 2",
-          "unit": "tbsp",
+          "amount": "3",
+          "unit": "cup",
           "item": "all-purpose flour",
-          "note": ""
+          "note": "plus 2 tbsp"
         },
         {
           "amount": "3",
@@ -89,14 +90,14 @@
       "section": "",
       "steps": [
         "Preheat the oven to 375°F. Grease muffin tins and set aside.",
-        "In a large bowl, sift together flour, baking powder, and salt; set aside.",
-        "In the bowl of an electric mixer fitted with the paddle attachment, cream butter and sugar on medium speed until fluffy, about 3 minutes.",
-        "Add egg, egg yolks, and vanilla; mix until well combined.",
-        "Reduce speed to low; alternate adding the reserved flour mixture and milk to the mixer, beginning and ending with flour.",
-        "Remove bowl from mixer; gently fold in berries by hand.",
-        "Divide batter among muffin tins; sprinkle generously with sugar.",
+        "In a large bowl, sift together the flour, baking powder and salt; set aside.",
+        "In the bowl of an electric mixer fitted with the paddle attachment, cream the butter and sugar on medium speed until fluffy, about 3 minutes.",
+        "Add the egg, egg yolks and vanilla; mix until well combined.",
+        "Reduce the speed to low; alternate adding the reserved flour mixture and milk to the mixer, beginning and ending with flour.",
+        "Remove the bowl from the mixer; gently fold in the berries by hand.",
+        "Divide the batter among the muffin tins; sprinkle generously with sugar.",
         "Bake until light golden brown, about 25-30 minutes.",
-        "Remove from pan; transfer to a wire rack and let cool completely."
+        "Remove from the pan; transfer to a wire rack and let cool completely."
       ]
     }
   ],
@@ -113,11 +114,13 @@
   "added": "2026-12-02",
   "photo_raw": "images/blueberry-muffins-dish-raw.jpg",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-5",
     "card_last_changed": "2026-12-08",
     "card_last_commit": "Re-read 13 recipes with Claude (Sonnet), checked against their originals",
     "picture_by": "photo from the original, AI touch-up on the desktop (details not recorded)",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T17:40Z",
+    "pipeline": "ingest.py ad3b538"
   }
 }

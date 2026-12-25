@@ -1,7 +1,7 @@
 {
   "id": "banana-nut-bread",
   "title": "Banana Nut Bread",
-  "description": "A quick loaf bread made with bananas, sour cream and chopped nuts.",
+  "description": "A loaf of banana bread made with sour cream and chopped nuts.",
   "cuisine": "American",
   "type": "Bread",
   "uploaded_by": null,
@@ -59,7 +59,7 @@
           "note": ""
         },
         {
-          "amount": "1/2",
+          "amount": "1 1/2",
           "unit": "tsp",
           "item": "salt",
           "note": ""
@@ -83,15 +83,15 @@
     {
       "section": "",
       "steps": [
-        "Heat oven to 350°F.",
-        "Mix all ingredients.",
+        "Heat the oven to 350°F.",
+        "Mix all the ingredients.",
         "Bake in a greased and floured loaf pan for 1 hour.",
-        "Cool in the pan, then turn out onto wax paper."
+        "Cool in the pan, then turn out on wax paper."
       ]
     }
   ],
   "notes": [],
-  "photo": null,
+  "photo": "images/banana-nut-bread-dish.jpg",
   "images": [
     "images/banana-nut-bread.jpg"
   ],
@@ -100,10 +100,15 @@
   ],
   "added": "2026-12-02",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-5",
     "card_last_changed": "2026-12-08",
     "card_last_commit": "Re-read 13 recipes with Claude (Sonnet), checked against their originals",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
-  }
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T17:37Z",
+    "pipeline": "ingest.py ad3b538",
+    "picture_date": "2026-12-25T17:41Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-5"
+  },
+  "photo_generated": true
 }

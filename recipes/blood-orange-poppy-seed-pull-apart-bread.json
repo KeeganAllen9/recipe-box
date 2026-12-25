@@ -1,7 +1,7 @@
 {
   "id": "blood-orange-poppy-seed-pull-apart-bread",
   "title": "Blood Orange Poppy Seed Pull-Apart Bread",
-  "description": "A layered pull-apart loaf filled with blood orange zest, sugar and poppy seeds, topped with blood orange icing.",
+  "description": "A layered yeast loaf filled with blood orange zest, sugar and poppy seeds, finished with a blood orange icing.",
   "cuisine": "American",
   "type": "Bread",
   "uploaded_by": null,
@@ -62,7 +62,7 @@
           "amount": "1",
           "unit": "",
           "item": "recipe Pull-Apart Bread Dough",
-          "note": "see below"
+          "note": ""
         },
         {
           "amount": "2",
@@ -120,7 +120,7 @@
           "amount": "1/2",
           "unit": "cup",
           "item": "warm milk",
-          "note": "120 g; 100 to 110°F [35 to 42°C]"
+          "note": "120 g, 100 to 110°F [35 to 42°C]"
         },
         {
           "amount": "2",
@@ -153,10 +153,10 @@
           "note": ""
         },
         {
-          "amount": "3 cups plus 2",
-          "unit": "tbsp",
+          "amount": "3",
+          "unit": "cup",
           "item": "all-purpose flour",
-          "note": "444 g, plus more for dusting"
+          "note": "plus 2 tbsp [444 g], plus more for dusting"
         },
         {
           "amount": "8",
@@ -169,56 +169,45 @@
   ],
   "instructions": [
     {
-      "section": "Pull-Apart Bread Dough",
+      "section": "Bread",
       "steps": [
-        "Grease a large bowl. In the bowl of a stand mixer fitted with a paddle, combine the milk and yeast on low speed and let sit until the yeast has dissolved, about 5 minutes.",
-        "Add the eggs, honey, granulated sugar, and salt and mix until well combined.",
-        "Add the flour, mixing on low speed until incorporated, 1 to 2 minutes.",
-        "Add the butter, one piece at a time. When all the butter has been added, increase the speed to medium and beat until all the little butter pieces are incorporated, 1 minute.",
-        "Transfer the dough to the prepared bowl; it will be very sticky, so use a spatula to scrape it into the bowl.",
-        "Cover the bowl with plastic wrap and let the dough rise for 30 minutes.",
-        "Remove the plastic wrap and place your fingers or a spatula underneath the dough to gently pull it up and fold it over itself. Give the bowl a quarter turn and fold again, repeating six to eight more times until all the dough has been folded over on itself.",
-        "Cover the bowl with plastic wrap and let the dough rise for 30 minutes. Repeat this series of folding three more times, every 30 minutes, for a rise time of 2 hours.",
-        "Tightly cover the bowl with plastic wrap and refrigerate overnight or up to 3 days."
-      ]
-    },
-    {
-      "section": "Filling",
-      "steps": [
-        "In a small bowl, mix together the granulated sugar, orange zest, poppy seeds, and salt."
-      ]
-    },
-    {
-      "section": "Assemble and Bake",
-      "steps": [
+        "For the filling: In a small bowl, mix together the granulated sugar, orange zest, poppy seeds and salt.",
         "Line a 9 by 4 by 4 in [23 by 10 by 10 cm] Pullman pan with a parchment sling.",
         "Generously flour your work surface. Roll out the dough into a 12 by 20 in [30.5 by 50 cm] rectangle with a short edge facing you.",
-        "With a pastry brush, spread the melted butter evenly over the dough. Sprinkle the filling evenly over the dough and press gently into the butter so it adheres.",
+        "With a pastry brush, spread the melted butter evenly over the dough. Sprinkle the filling over the dough evenly and press gently into the butter so it adheres.",
         "Using a pastry wheel or pizza cutter, cut the dough crosswise into five strips about 4 by 12 in [10 by 30.5 cm] each. Stack the five rectangles on top of each other.",
-        "Slice the stack crosswise into six equal strips, about 4 in [10 cm] long and 2 in [5 cm] wide.",
-        "Fit the layered strips into the prepared pan side by side, cut edges facing up; it will be a tight fit, but it is okay to press them close together.",
-        "Loosely cover the pan with plastic wrap and let the dough rise in a warm place until almost doubled in size, 45 to 60 minutes.",
+        "Slice the stack of rectangles crosswise to create six equal strips, about 4 in [10 cm] long and 2 in [5 cm] wide.",
+        "Fit these layered strips into the prepared loaf pan side by side, cut edges facing up (it will be a tight fit, but it is okay to press them close together).",
+        "Loosely cover the pan with plastic wrap and let the dough rise in a warm place until almost doubled in size, 45 to 60 minutes. (The bread can also do a slow rise in the refrigerator overnight.)",
         "Position an oven rack in the middle of the oven and preheat the oven to 350°F [180°C].",
-        "Bake until the top is golden brown and the bread registers 195°F [92°C] on an instant-read thermometer, 40 to 50 minutes. Check halfway through baking; if the top is browning too quickly, cover loosely with foil.",
-        "Transfer the pan to a wire rack set over a piece of parchment paper."
+        "Bake the bread until the top is golden brown and the bread registers 195°F [92°C] on an instant-read thermometer, 40 to 50 minutes. Check the bread halfway through baking; if the top is browning too quickly, cover loosely with a piece of foil.",
+        "Transfer the pan to a wire rack set over a piece of parchment paper.",
+        "For the icing: While the bread is baking, in a medium bowl, whisk together 2 tbsp of the orange juice, the melted butter, triple sec (if using), vanilla and salt. Add the confectioners' sugar and mix together, then whisk until well combined and smooth.",
+        "Add more orange juice, 1 tbsp at a time, to thin the icing, if desired; it should be thick but pourable.",
+        "Immediately after transferring the pan to the wire rack, pour half of the icing over the bread, then let it sit in the pan for 15 minutes.",
+        "Use the sling to gently remove the loaf from the pan, then drizzle the remaining icing over the loaf. Let cool slightly before pulling apart and eating."
       ]
     },
     {
-      "section": "Icing",
+      "section": "Pull-Apart Bread Dough",
       "steps": [
-        "While the bread is baking, whisk together 2 tablespoons of the orange juice, the melted butter, triple sec (if using), vanilla, and salt in a medium bowl.",
-        "Add the confectioners' sugar and mix, then whisk until well combined and smooth. Add more orange juice, 1 tablespoon at a time, to thin the icing if desired; it should be thick but pourable.",
-        "Immediately after transferring the pan to the rack, pour half of the icing over the bread and let it sit in the pan for 15 minutes.",
-        "Use the sling to gently remove the loaf from the pan, then drizzle the remaining icing over the loaf. Let cool slightly before pulling apart and eating."
+        "Grease a large bowl.",
+        "In the bowl of a stand mixer fitted with a paddle, combine the milk and yeast on low speed. Let sit until the yeast has dissolved, about 5 minutes.",
+        "Add the eggs, honey, granulated sugar and salt and mix until well combined.",
+        "Add the flour, mixing on low speed until incorporated, 1 to 2 minutes.",
+        "Add the butter, one piece at a time. When all the butter has been added, increase the speed to medium and beat the butter into the dough until all the little butter pieces are incorporated, 1 minute.",
+        "Transfer the dough to the prepared bowl. The dough will be very sticky and you will need a spatula to scrape the dough into the bowl.",
+        "Cover the bowl with plastic wrap and let the dough rise for 30 minutes.",
+        "Remove the plastic wrap and place your fingers or a spatula underneath the dough to gently pull the dough up and fold it over itself. Give the bowl a quarter turn and fold the dough over again. Repeat six to eight more times, until all the dough has been folded over on itself.",
+        "Cover the bowl with plastic wrap and let the dough rise for 30 minutes. Repeat this series of folding the dough three more times, every 30 minutes, for a rise time of 2 hours.",
+        "Tightly cover the bowl with plastic wrap and refrigerate overnight or up to 3 days."
       ]
     }
   ],
   "notes": [
-    "The shaped bread can also do a slow rise in the refrigerator overnight.",
     "This bread is best eaten the same day it's made, but it can be stored in an airtight container in the refrigerator for up to 2 days.",
     "Lemon Poppy Seed Pull-Apart Bread: Replace the orange zest and juice with lemon.",
-    "Carrot Sweet Dough: After the butter is incorporated into the dough, add 1 1/2 cups [150 g] finely grated carrots and mix until well distributed, then proceed as written.",
-    "The dough recipe makes about 2 lbs of dough."
+    "Carrot Sweet Dough: After the butter is incorporated into the dough, add 1 1/2 cups [150 g] finely grated carrots and mix until well distributed. Proceed with the recipe as written."
   ],
   "photo": "images/blood-orange-poppy-seed-pull-apart-bread-dish.jpg",
   "images": [
@@ -230,11 +219,13 @@
   "added": "2026-12-02",
   "photo_raw": "images/blood-orange-poppy-seed-pull-apart-bread-dish-raw.jpg",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-5",
     "card_last_changed": "2026-12-08",
     "card_last_commit": "Re-read 13 recipes with Claude (Sonnet), checked against their originals",
     "picture_by": "photo from the original, AI touch-up on the desktop (details not recorded)",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T17:39Z",
+    "pipeline": "ingest.py ad3b538"
   }
 }

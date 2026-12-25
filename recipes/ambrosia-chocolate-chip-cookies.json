@@ -1,7 +1,7 @@
 {
   "id": "ambrosia-chocolate-chip-cookies",
   "title": "Ambrosia Chocolate Chip Cookies",
-  "description": "Classic drop cookies made with semi-sweet chocolate chips.",
+  "description": "Classic chocolate chip cookies made with Ambrosia semi-sweet chocolate chips.",
   "cuisine": "American",
   "type": "Cookie",
   "uploaded_by": null,
@@ -73,7 +73,7 @@
           "amount": "2",
           "unit": "cup",
           "item": "ambrosia semi-sweet chocolate chips",
-          "note": "12 oz."
+          "note": "12 oz"
         }
       ]
     }
@@ -82,19 +82,20 @@
     {
       "section": "",
       "steps": [
-        "Preheat oven to 375°F.",
-        "In a small mixing bowl, stir together flour, baking soda and salt.",
-        "In a large mixing bowl, cream butter and sugars together until light and fluffy.",
-        "Add egg and vanilla. Beat well.",
-        "Add dry ingredients to creamed mixture and blend. Stir Ambrosia chips into mixture.",
-        "Roll a heaping teaspoon of dough into a ball. Place each ball 2 inches apart on an ungreased baking sheet.",
+        "Preheat the oven to 375°F.",
+        "In a small mixing bowl, stir together the flour, baking soda and salt.",
+        "In a large mixing bowl, cream the butter and sugars together until light and fluffy.",
+        "Add the egg and vanilla and beat well.",
+        "Add the dry ingredients to the creamed mixture and blend.",
+        "Stir the Ambrosia chips into the mixture.",
+        "Roll a heaping teaspoon of dough into a ball and place each ball 2 inches apart on an ungreased baking sheet.",
         "Bake for 10 to 15 minutes.",
-        "Remove sheet from the oven and place cookies on a cooling rack."
+        "Remove the sheet from the oven and place the cookies on a cooling rack."
       ]
     }
   ],
   "notes": [],
-  "photo": null,
+  "photo": "images/ambrosia-chocolate-chip-cookies-dish.jpg",
   "images": [
     "images/ambrosia-chocolate-chip-cookies.jpg"
   ],
@@ -103,10 +104,15 @@
   ],
   "added": "2026-12-01",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-5",
     "card_last_changed": "2026-12-08",
     "card_last_commit": "Re-read 13 recipes with Claude (Sonnet), checked against their originals",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
-  }
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T17:36Z",
+    "pipeline": "ingest.py ad3b538",
+    "picture_date": "2026-12-25T17:41Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-5"
+  },
+  "photo_generated": true
 }
