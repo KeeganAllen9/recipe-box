@@ -20,9 +20,9 @@ A cloud machine starts empty every time, so with `--cloud` anything left in `dro
 review, skipped) is kept on the **inbox branch under `drop/`** and brought back at the start of the next run.
 Uploads are moved there in the same commit that takes them out of `inbox/`, so nothing is lost if a run stops.
 
-**Usage cap:** the cloud session can't see the plan's 5-hour percentage the way `claude -p` reported it, so the
-cap is a count instead: `--max 4` reads at most 4 recipes per run (each is roughly 3 to 6 questions), and the rest
-wait for the next run.
+**Batches:** the cloud session can't see the plan's 5-hour percentage the way `claude -p` reported it, so it
+works in counted batches instead: `--max 8` reads at most 8 recipes per pass (each is roughly 3 to 6 questions)
+and publishes them; the scheduled job runs passes until nothing is left.
 
 **Re-reading published recipes:** `python tools/ingest.py --queue-redo [IDS]` (no ids: every recipe) puts
 markers in `drop/_redo/` on the inbox branch and stops; it reads nothing. Each cloud run then spends whatever is
@@ -47,18 +47,27 @@ which people add on purpose). Add a word there to allow a new tag.
 
 ## The scheduled task's prompt
 
+Runs every 4 hours and empties whatever is waiting (new uploads first, then the re-read queue). It works in
+batches of 8 so each batch publishes as soon as it's done.
+
 > Run the Recipe Box cloud job in keeganallen9/recipe-box (instructions in CLOUD_RUN.md).
 > 1. Clone the repo (main branch), `pip install requests pillow pymupdf pillow-heif cairosvg`, and set git's user to
 >    "Recipe Box cloud run".
-> 2. Start `RECIPE_ASK=relay RECIPE_READER="<your model id>" python tools/ingest.py --cloud --max 4 --log logs/cloud.log`
+> 2. Start `RECIPE_ASK=relay RECIPE_READER="<your model id>" python tools/ingest.py --cloud --max 8 --log logs/cloud.log`
 >    in the background, with your own model id (for example claude-opus-5-5).
 > 3. Until it exits: run `python tools/relay.py pending`. For each question, run `relay.py show N`, look at
 >    every picture it lists with the Read tool, and answer exactly what the prompt asks with `relay.py answer N`.
->    Transcribe only what is on the original; never guess or fill gaps. For a proofreading question, read the
->    original again yourself line by line, as if you hadn't seen the transcription, and report every difference.
->    If an answer is refused, fix it and send it again.
-> For a drawing question, write the whole SVG yourself: a detailed illustration built from many shapes with
-> gradients, shading, highlights and texture, matching the recipe exactly.
-> 4. When it exits, read logs/cloud.log. If nothing was waiting, end without a message. Otherwise say in a few
->    lines what was published, held for review (with the reasons) or left for the next run.
+>    Look at the whole page first (picture 0); if it's sideways, rotate it before reading. Transcribe only what is
+>    on the original; never guess or fill gaps. For a proofreading question, read the original again yourself
+>    line by line, as if you hadn't seen the transcription, and report every difference. If an answer is
+>    refused, fix it and send it again.
+>    For a picture prompt, name what must not appear (sides, garnishes, toppings the recipe doesn't have). For a
+>    picture check, look honestly: any food the recipe doesn't have (a side of rice, an herb garnish, nuts) is
+>    "wrong", with the reason.
+>    For a drawing question, write the whole SVG yourself: a detailed illustration built from many shapes with
+>    gradients, shading, highlights and texture, matching the recipe exactly.
+> 4. When it exits, read the end of logs/cloud.log. If it says recipes are still waiting or still queued, delete
+>    /tmp/recipe-relay and start step 2 again. Repeat until nothing is left.
+> 5. Then, if nothing was waiting at the start, end without a message. Otherwise say in a few lines what was
+>    published, held for review (with the reasons) or left for the next run.
 > Don't change code, don't push anything yourself (the script publishes), and don't touch recipes it didn't add.
