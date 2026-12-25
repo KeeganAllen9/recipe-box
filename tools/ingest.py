@@ -365,6 +365,7 @@ def lead_amount(t):
         t = t.replace(k, v)
     t = t.replace("\u2013", "-").replace("\u2044", "/")
     t = re.sub(r"^(\s*\d+)\s+and\s+(\d+\s*/\s*\d+)", r"\1 \2", t)  # "1 and 1/4 cups"
+    t = re.sub(r"^(\s*\d+)-(\d+/\d+)(?!\s*(?:-|to))", r"\1 \2", t)  # "1-1/2 cups" is 1 1/2, not a range
     m = re.match(r"\s*(\d+(?:\s*/\s*\d+)?(?:\s+\d+\s*/\s*\d+)?(?:\s*(?:-|to)\s*\d+(?:\s*/\s*\d+)?(?:\s+\d+/\d+)?)?)", t)
     if not m:
         return ""
