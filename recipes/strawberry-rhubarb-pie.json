@@ -1,16 +1,16 @@
 {
   "id": "strawberry-rhubarb-pie",
   "title": "Strawberry-Rhubarb Pie",
-  "description": "Lattice-topped pie of strawberries and rhubarb thickened with tapioca flour, with a basic pie dough recipe.",
+  "description": "Lattice-topped pie with a sweet-tart strawberry and rhubarb filling in a homemade butter crust.",
   "cuisine": "American",
   "type": "Pie",
   "uploaded_by": null,
   "author": "",
-  "source": "Cookbook page",
+  "source": "Cookbook",
   "source_url": null,
   "yield": "1 (9-inch) pie",
   "prep_time": "",
-  "cook_time": "30-40 min",
+  "cook_time": "30 to 40 minutes",
   "total_time": "",
   "oven": "350°F (180°C)",
   "tags": [
@@ -19,107 +19,117 @@
   ],
   "ingredients": [
     {
-      "section": "PIE",
+      "section": "Pie",
       "items": [
         {
           "amount": "2",
           "unit": "",
           "item": "recipes Basic Pie Dough",
-          "note": "(recipe follows)"
+          "note": "recipe follows"
         },
         {
           "amount": "1",
           "unit": "lb",
           "item": "quartered fresh strawberries",
-          "note": "(680 g)"
+          "note": "680 grams"
         },
         {
           "amount": "1 1/4",
           "unit": "cup",
           "item": "chopped fresh rhubarb",
-          "note": "(125 g)"
+          "note": "125 grams"
         },
         {
           "amount": "1",
           "unit": "cup",
           "item": "granulated sugar",
-          "note": "(200 g), divided"
+          "note": "200 grams, divided"
         },
         {
           "amount": "1/4",
           "unit": "cup",
-          "item": "plus 3 tbsp tapioca flour",
-          "note": "(61 g)"
+          "item": "tapioca flour",
+          "note": "plus 3 tablespoons (61 grams)"
         },
         {
           "amount": "1/2",
           "unit": "tsp",
           "item": "kosher salt",
-          "note": "(1.5 g)"
+          "note": "1.5 grams"
         }
       ]
     },
     {
-      "section": "BASIC PIE DOUGH",
+      "section": "Basic Pie Dough (makes 1 (9-inch) crust)",
       "items": [
         {
           "amount": "1 1/4",
           "unit": "cup",
           "item": "all-purpose flour",
-          "note": "(156 g)"
+          "note": "156 grams"
         },
         {
           "amount": "1 1/2",
           "unit": "tsp",
           "item": "granulated sugar",
-          "note": "(6 g)"
+          "note": "6 grams"
         },
         {
           "amount": "1",
           "unit": "tsp",
           "item": "kosher salt",
-          "note": "(3 g)"
+          "note": "3 grams"
         },
         {
           "amount": "1/2",
           "unit": "cup",
           "item": "cold unsalted butter",
-          "note": "(113 g), cubed"
+          "note": "113 grams, cubed"
         },
         {
           "amount": "1/4",
           "unit": "cup",
           "item": "ice water",
-          "note": "(60 g)"
+          "note": "60 grams"
         }
       ]
     }
   ],
   "instructions": [
     {
-      "section": "PIE",
+      "section": "Pie",
       "steps": [
         "Preheat oven to 350°F (180°C).",
-        "Let Basic Pie Dough stand at room temperature until slightly softened, about 5 minutes. On a lightly floured surface, roll half of dough into a 12-inch circle. Transfer to a 9-inch pie plate, pressing into bottom and up sides. Fold edges under.",
-        "In a large saucepan, heat strawberries, rhubarb, and 1/2 cup (100 grams) sugar over medium heat. Cook, stirring occasionally, until berries are tender, about 8 minutes. Strain fruit through a fine-mesh sieve into a medium bowl; reserve 1 cup (221 grams) fruit juice.",
-        "In another medium bowl, whisk together reserved 1 cup (221 grams) fruit juice, tapioca flour, salt, and remaining 1/2 cup (100 grams) sugar. Add fruit to juice mixture, stirring gently to combine. Pour into prepared crust.",
-        "On a lightly floured surface, roll remaining dough into a 12-inch circle. Using a sharp knife, cut seven (1/2-inch-wide) strips. Create a lattice design by laying 3 strips horizontally on top of filling, evenly spaced apart. Fold back top and bottom strip. Place another strip vertically over horizontal strip. Unfold folded strips. Fold back center horizontal strip. Place another strip vertically over horizontal strips, evenly spaced apart. Unfold folded strip. Repeat with remaining strips. Trim edges of strips to 1/2 inch beyond edge of plate. Tuck strips under bottom crust.",
-        "With remaining dough, cut three (1 1/2-inch-wide) strips. Lay strips on edges to form a triangle on top of lattice design. Trim edges as necessary.",
-        "Bake until crust is golden brown and filling is bubbly, 30 to 40 minutes, loosely covering with foil to prevent excess browning, if necessary. Let cool to room temperature before serving."
+        "Let Basic Pie Dough stand at room temperature until slightly softened, about 5 minutes.",
+        "On a lightly floured surface, roll half of dough into a 12-inch circle. Transfer to a 9-inch pie plate, pressing into bottom and up sides, and fold edges under.",
+        "In a large saucepan, heat strawberries, rhubarb, and 1/2 cup (100 grams) sugar over medium heat. Cook, stirring occasionally, until berries are tender, about 8 minutes.",
+        "Strain fruit through a fine-mesh sieve into a medium bowl; reserve 1 cup (221 grams) fruit juice.",
+        "In another medium bowl, whisk together reserved 1 cup (221 grams) fruit juice, flour, salt, and remaining 1/2 cup (100 grams) sugar.",
+        "Add fruit to juice mixture, stirring gently to combine. Pour into prepared crust.",
+        "On a lightly floured surface, roll remaining dough into a 12-inch circle. Using a sharp knife, cut seven (1/2-inch-wide) strips.",
+        "Create a lattice design by laying 3 strips horizontally on top of filling, evenly spaced apart. Fold back top and bottom strip.",
+        "Place another strip vertically over horizontal strip. Unfold folded strips.",
+        "Fold back center horizontal strip. Place another strip vertically over horizontal strips, evenly spaced apart.",
+        "Unfold folded strip. Repeat with remaining strips.",
+        "Trim edges of strips to 1/2 inch beyond edge of plate. Tuck strips under bottom crust.",
+        "With remaining dough, cut three (1 1/2-inch-wide) strips. Lay strips on edges to form a triangle on top of lattice design, and trim edges as necessary.",
+        "Bake until crust is golden brown and filling is bubbly, 30 to 40 minutes, loosely covering with foil to prevent excess browning, if necessary.",
+        "Let cool to room temperature before serving."
       ]
     },
     {
-      "section": "BASIC PIE DOUGH",
+      "section": "Basic Pie Dough",
       "steps": [
-        "In the work bowl of a food processor, place flour, sugar, and salt; pulse until combined. Add cold butter, pulsing until mixture is crumbly. Gradually add 1/4 cup (60 grams) ice water, pulsing until a dough forms.",
+        "In the work bowl of a food processor, place flour, sugar, and salt; pulse until combined.",
+        "Add cold butter, pulsing until mixture is crumbly. Gradually add 1/4 cup (60 grams) ice water, pulsing until a dough forms.",
         "Turn out dough onto a lightly floured surface, and shape into a disk. Wrap tightly in plastic wrap, and refrigerate for at least 30 minutes."
       ]
     }
   ],
   "notes": [
-    "Pro tip: you can also make this recipe using three (5-inch) pie plates."
+    "Pro Tip: You can also make this recipe using three (5-inch) pie plates."
   ],
-  "photo": null,
+  "photo": "images/strawberry-rhubarb-pie-dish.jpg",
   "images": [
     "images/strawberry-rhubarb-pie.jpg"
   ],
@@ -128,10 +138,15 @@
   ],
   "added": "2026-12-02",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-6",
     "card_last_changed": "2026-12-02",
     "card_last_commit": "Add 21 recipes",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
-  }
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T20:26Z",
+    "pipeline": "ingest.py 2f6eeec",
+    "picture_date": "2026-12-25T20:29Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-6"
+  },
+  "photo_generated": true
 }

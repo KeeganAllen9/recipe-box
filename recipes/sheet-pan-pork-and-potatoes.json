@@ -1,18 +1,18 @@
 {
   "id": "sheet-pan-pork-and-potatoes",
-  "title": "Sheet-Pan Pork And Potatoes",
-  "description": "Roasted potatoes and peppers with broiled pork tenderloin and a garlicky cilantro sauce.",
+  "title": "Sheet-Pan Pork and Potatoes",
+  "description": "Sheet-pan pork tenderloin with roasted red-skinned potatoes and bell peppers, topped with a garlicky cilantro sauce.",
   "cuisine": "American",
-  "type": "Sheet pan dinner",
+  "type": "Main",
   "uploaded_by": null,
   "author": "",
-  "source": "Food Network Magazine",
+  "source": "Food Network Magazine, Oct/Nov 2026",
   "source_url": null,
   "yield": "Serves 4",
-  "prep_time": "30 min",
+  "prep_time": "30 min active",
   "cook_time": "",
   "total_time": "40 min",
-  "oven": "450°",
+  "oven": "450°F",
   "tags": [
     "one-pan",
     "pork"
@@ -22,7 +22,7 @@
       "section": "",
       "items": [
         {
-          "amount": "1¼",
+          "amount": "1 1/4",
           "unit": "lb",
           "item": "small red-skinned potatoes",
           "note": "halved or quartered"
@@ -34,7 +34,7 @@
           "note": "sliced"
         },
         {
-          "amount": "¼",
+          "amount": "1/4",
           "unit": "cup",
           "item": "fresh cilantro",
           "note": "chopped (leaves and tender stems separated)"
@@ -46,7 +46,7 @@
           "note": ""
         },
         {
-          "amount": "1½",
+          "amount": "1 1/2",
           "unit": "tsp",
           "item": "dried oregano",
           "note": ""
@@ -60,14 +60,14 @@
         {
           "amount": "1",
           "unit": "",
-          "item": "pork tenderloin (about 1¼ pounds)",
-          "note": ""
+          "item": "pork tenderloin",
+          "note": "about 1 1/4 pounds"
         },
         {
           "amount": "4",
           "unit": "clove",
-          "item": "garlic (1 grated",
-          "note": "3 whole)"
+          "item": "garlic",
+          "note": "1 grated, 3 whole"
         },
         {
           "amount": "1",
@@ -76,7 +76,7 @@
           "note": ""
         },
         {
-          "amount": "¼",
+          "amount": "1/4",
           "unit": "tsp",
           "item": "grated lemon zest",
           "note": "plus 1 tablespoon lemon juice"
@@ -94,13 +94,14 @@
     {
       "section": "",
       "steps": [
-        "Place a baking sheet on the middle oven rack; preheat to 450°.",
-        "Toss the potatoes, bell peppers, cilantro stems, 2 tablespoons olive oil, ¾ teaspoon oregano and ½ teaspoon each salt and pepper in a large bowl. Spread on the hot baking sheet; reserve the bowl.",
-        "Roast until the potatoes are just tender but not fully cooked, about 15 minutes.",
-        "Meanwhile, cut the pork on an angle into 4 pieces. Add to the reserved bowl along with the grated garlic, remaining ¾ teaspoon oregano, ¾ teaspoon cumin and a pinch each of salt and pepper; toss, then set aside to marinate.",
-        "Put the remaining 3 whole garlic cloves in a mini food processor and add the remaining ¼ teaspoon cumin, a pinch of salt, the remaining 3 tablespoons olive oil and the lemon juice. Process until the garlic is finely chopped; pulse in the cilantro leaves and lemon zest. Season the cilantro sauce with salt and pepper.",
+        "Place a baking sheet on the middle oven rack and preheat the oven to 450°F.",
+        "Toss the potatoes, bell peppers, cilantro stems, 2 tablespoons olive oil, 3/4 teaspoon oregano and 1/2 teaspoon each salt and pepper in a large bowl.",
+        "Spread on the hot baking sheet; reserve the bowl. Roast until the potatoes are just tender but not fully cooked, about 15 minutes.",
+        "Meanwhile, cut the pork on an angle into 4 pieces. Add to the reserved bowl along with the grated garlic, remaining 3/4 teaspoon oregano, 3/4 teaspoon cumin and a pinch each of salt and pepper; toss, then set aside to marinate.",
+        "Put the remaining 3 whole garlic cloves in a mini food processor and add the remaining 1/4 teaspoon cumin, a pinch of salt, the remaining 3 tablespoons olive oil and the lemon juice. Process until the garlic is finely chopped.",
+        "Pulse in the cilantro leaves and lemon zest. Season the cilantro sauce with salt and pepper.",
         "Remove the baking sheet from the oven and stir the vegetables, leaving 4 open spots. Add the pork to the open spots and return to the oven.",
-        "Turn on the broiler and cook until the vegetables are lightly browned and a thermometer inserted into the pork registers 140° to 145°, 10 to 15 minutes.",
+        "Turn on the broiler and cook until the vegetables are lightly browned and a thermometer inserted into the pork registers 140°F to 145°F, 10 to 15 minutes.",
         "Let the pork rest 5 to 10 minutes, then slice and top with the cilantro sauce. Serve with the vegetables and top with scallions."
       ]
     }
@@ -116,11 +117,13 @@
   "added": "2026-12-02",
   "photo_raw": "images/sheet-pan-pork-and-potatoes-dish-raw.jpg",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-6",
     "card_last_changed": "2026-12-02",
     "card_last_commit": "Add 21 recipes",
     "picture_by": "photo from the original, AI touch-up on the desktop (details not recorded)",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T20:25Z",
+    "pipeline": "ingest.py 2f6eeec"
   }
 }

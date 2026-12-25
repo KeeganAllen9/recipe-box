@@ -1,8 +1,8 @@
 {
   "id": "watermelon-rind-stir-fry",
   "title": "Watermelon Rind Stir-Fry",
-  "description": "A stir-fried side dish made with watermelon rind, carrots, and herbs in a savory-sweet sauce.",
-  "cuisine": "American",
+  "description": "Julienned watermelon rind and carrots stir-fried in a honey-soy-ginger sauce, tossed with chives, basil, mint and cilantro.",
+  "cuisine": "Asian",
   "type": "Side",
   "uploaded_by": null,
   "author": "",
@@ -95,8 +95,8 @@
         {
           "amount": "",
           "unit": "",
-          "item": "serving crushed red pepper flakes",
-          "note": "(optional)"
+          "item": "crushed red pepper flakes",
+          "note": "for serving (optional)"
         }
       ]
     }
@@ -105,7 +105,8 @@
     {
       "section": "",
       "steps": [
-        "Heat sesame oil in a wok over high heat. Add the watermelon rind and carrots and stir fry, stirring constantly, for 1-2 minutes. Let sit over high heat for 1 additional minute without stirring.",
+        "Heat sesame oil in a wok over high heat.",
+        "Add the watermelon rind and carrots and stir fry, stirring constantly, for 1-2 minutes. Let sit over high heat for 1 additional minute without stirring.",
         "Add the chives and stir to combine.",
         "In a small bowl, whisk together the honey, soy sauce, fish sauce, garlic and ginger.",
         "Pour the sauce over the watermelon rind and cook, stirring, 30 seconds to 1 minute until fragrant.",
@@ -115,7 +116,7 @@
     }
   ],
   "notes": [],
-  "photo": null,
+  "photo": "images/watermelon-rind-stir-fry-dish.jpg",
   "images": [
     "images/watermelon-rind-stir-fry.jpg"
   ],
@@ -124,10 +125,15 @@
   ],
   "added": "2026-11-30",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-6",
     "card_last_changed": "2026-11-30",
     "card_last_commit": "Add 8 recipes",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
-  }
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T20:28Z",
+    "pipeline": "ingest.py 2f6eeec",
+    "picture_date": "2026-12-25T20:29Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-6"
+  },
+  "photo_generated": true
 }

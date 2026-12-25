@@ -1,21 +1,20 @@
 {
   "id": "spicy-stir-fried-chicken-and-shredded-brussels-bowls",
   "title": "Spicy Stir-Fried Chicken and Shredded Brussels Bowls",
-  "description": "A low-carb stir-fry with shredded Brussels sprouts, chicken, and vegetables.",
+  "description": "Low-carb ground chicken stir-fry with browned shredded Brussels sprouts, carrots, bell pepper and shiitake mushrooms.",
   "cuisine": "Chinese",
   "type": "Main",
   "uploaded_by": "Kim",
   "author": "",
-  "source": "",
+  "source": "Cookbook",
   "source_url": null,
-  "yield": "Serves 2",
+  "yield": "Serves 2 (1 3/4 cups per serving)",
   "prep_time": "",
   "cook_time": "",
   "total_time": "",
   "oven": "",
   "tags": [
     "chicken",
-    "dairy-free",
     "gluten-free",
     "stir-fry"
   ],
@@ -39,7 +38,7 @@
           "amount": "3",
           "unit": "tbsp",
           "item": "reduced-sodium soy sauce",
-          "note": "read the label to be sure it's gluten-free"
+          "note": "read the label to be sure this product is gluten-free"
         },
         {
           "amount": "1/4",
@@ -55,8 +54,8 @@
         },
         {
           "amount": "2",
-          "unit": "",
-          "item": "garlic cloves",
+          "unit": "clove",
+          "item": "garlic",
           "note": "minced"
         },
         {
@@ -69,7 +68,7 @@
           "amount": "3",
           "unit": "cup",
           "item": "shredded Brussels sprouts",
-          "note": "about 7 ounces"
+          "note": "7 ounces"
         },
         {
           "amount": "1/2",
@@ -92,7 +91,7 @@
         {
           "amount": "1/2",
           "unit": "tbsp",
-          "item": "Shaoxing (Chinese rice wine), mirin, or dry sherry",
+          "item": "shaoxing (Chinese rice wine), mirin, or dry sherry",
           "note": ""
         },
         {
@@ -116,12 +115,9 @@
       "steps": [
         "In a large nonstick skillet or wok, heat 1/2 teaspoon of the grapeseed oil over high heat.",
         "When the pan is hot and almost smoking, add the chicken, 1/2 tablespoon of the soy sauce, and the pepper flakes and brown the chicken, using a wooden spoon to break it into small pieces as it cooks, 3 to 4 minutes.",
-        "Add the onion, garlic, and ginger and cook, stirring, until softened, 2 to 3 minutes.",
-        "Transfer to a medium bowl.",
-        "To the pan, add the remaining 1/2 teaspoon grapeseed oil, the Brussels sprouts, and carrots.",
-        "Cook, stirring, until browned, about 5 minutes.",
-        "Add the bell pepper and mushrooms.",
-        "Pour in the remaining 2 1/2 tablespoons soy sauce, rice wine, and sesame oil.",
+        "Add the onion, garlic, and ginger and cook, stirring, until softened, 2 to 3 minutes. Transfer to a medium bowl.",
+        "To the pan, add the remaining 1/2 teaspoon grapeseed oil, the Brussels sprouts, and carrots. Cook, stirring, until browned, about 5 minutes.",
+        "Add the bell pepper and mushrooms. Pour in the remaining 2 1/2 tablespoons soy sauce, rice wine, and sesame oil.",
         "Cook, stirring occasionally, until the vegetables are crisp-tender, about 2 minutes.",
         "Return the chicken to the skillet, stir, and reheat for about 30 seconds.",
         "Remove the pan from the heat, garnish with the scallion, and divide between 2 bowls."
@@ -130,9 +126,9 @@
   ],
   "notes": [
     "Shred the sprouts very thinly with a sharp knife or buy them pre-shredded, and make sure your pan is really hot so that they brown a little on the edges.",
-    "Have all your ingredients prepped and ready before you start."
+    "Skinny Scoop: The trick to a stress-free stir-fry? Have all your ingredients prepped and ready before you start."
   ],
-  "photo": null,
+  "photo": "images/spicy-stir-fried-chicken-and-shredded-brussels-bowls-dish.jpg",
   "images": [
     "images/spicy-stir-fried-chicken-and-shredded-brussels-bowls.jpg"
   ],
@@ -141,10 +137,15 @@
   ],
   "added": "2026-11-29",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-6",
     "card_last_changed": "2026-11-29",
     "card_last_commit": "Checker confirms amounts before failing, safer ingredient cleanup, prompt tweaks; corrections to both recipes after audit",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
-  }
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T20:26Z",
+    "pipeline": "ingest.py 2f6eeec",
+    "picture_date": "2026-12-25T20:29Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-6"
+  },
+  "photo_generated": true
 }

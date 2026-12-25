@@ -1,12 +1,12 @@
 {
   "id": "traditional-cheesecake",
   "title": "Traditional Cheesecake",
-  "description": "A basic cheesecake with a graham cracker crust that tastes great alone or with a berry drizzle.",
+  "description": "Classic baked cheesecake on a graham cracker crust, with an optional homemade raspberry sauce.",
   "cuisine": "American",
-  "type": "Cheesecake",
+  "type": "Cake",
   "uploaded_by": null,
   "author": "Taste of Home Test Kitchen",
-  "source": "Taste of Home",
+  "source": "Taste of Home cookbook, page 85",
   "source_url": null,
   "yield": "12 servings",
   "prep_time": "20 min",
@@ -14,13 +14,12 @@
   "total_time": "",
   "oven": "350°F",
   "tags": [
-    "berries",
     "make-ahead",
     "sea level"
   ],
   "ingredients": [
     {
-      "section": "",
+      "section": "Crust",
       "items": [
         {
           "amount": "1",
@@ -43,13 +42,13 @@
       ]
     },
     {
-      "section": "FILLING",
+      "section": "Filling",
       "items": [
         {
           "amount": "4",
           "unit": "package",
-          "item": "(8 oz. each) cream cheese",
-          "note": "softened"
+          "item": "cream cheese",
+          "note": "8 oz. each, softened"
         },
         {
           "amount": "1 1/4",
@@ -74,11 +73,17 @@
           "unit": "",
           "item": "large eggs",
           "note": "room temperature, lightly beaten"
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "homemade Raspberry Sauce",
+          "note": "optional"
         }
       ]
     },
     {
-      "section": "HOMEMADE RASPBERRY SAUCE (OPTIONAL, TAKES 15 MIN, MAKES ABOUT 1 CUP)",
+      "section": "Homemade Raspberry Sauce (makes about 1 cup)",
       "items": [
         {
           "amount": "2/3",
@@ -115,38 +120,32 @@
   ],
   "instructions": [
     {
-      "section": "",
+      "section": "Cheesecake",
       "steps": [
         "In a small bowl, combine cracker crumbs and sugar; cut in butter until crumbly.",
-        "Grease sides only of a 9-in. springform pan; press crumb mixture onto bottom of pan.",
-        "Place on a baking sheet.",
-        "Bake at 350° for 10 minutes.",
-        "Cool on a wire rack.",
-        "In a large bowl, beat the cream cheese and sugar until smooth.",
-        "Beat in lemon juice and vanilla.",
-        "Add eggs; beat on low speed just until combined.",
-        "Pour filling onto crust.",
-        "Return pan to baking sheet.",
-        "Bake at 350° 45-55 minutes or until center is almost set.",
-        "Cool on a wire rack 10 minutes.",
+        "Grease sides only of a 9-in. springform pan; press crumb mixture onto bottom of pan. Place on a baking sheet.",
+        "Bake at 350°F for 10 minutes. Cool on a wire rack.",
+        "In a large bowl, beat the cream cheese and sugar until smooth. Beat in lemon juice and vanilla.",
+        "Add eggs; beat on low speed just until combined. Pour filling onto crust and return pan to baking sheet.",
+        "Bake at 350°F 45-55 minutes or until center is almost set. Cool on a wire rack 10 minutes.",
         "Carefully run a knife around edge of pan to loosen; cool 1 hour longer.",
-        "Refrigerate cake overnight.",
-        "Serve with the Homemade Raspberry Sauce if desired.",
-        "Refrigerate the leftovers."
+        "Refrigerate cake overnight. Serve with Homemade Raspberry Sauce if desired, and refrigerate the leftovers."
       ]
     },
     {
-      "section": "HOMEMADE RASPBERRY SAUCE",
+      "section": "Homemade Raspberry Sauce (takes 15 min.)",
       "steps": [
-        "In a saucepan, combine sugar and cornstarch; stir in water until smooth.",
-        "Add berries. Bring to a boil; cook and stir for 2 minutes or until thickened.",
-        "Remove from the heat; strain to remove seeds.",
-        "Stir in lemon juice. Transfer to a bowl.",
-        "Store in the refrigerator."
+        "In a saucepan, combine sugar and cornstarch; stir in water until smooth. Add berries.",
+        "Bring to a boil; cook and stir for 2 minutes or until thickened.",
+        "Remove from the heat; strain to remove seeds. Stir in lemon juice.",
+        "Transfer to a bowl. Store in refrigerator."
       ]
     }
   ],
-  "notes": [],
+  "notes": [
+    "Tastes great alone or with a berry drizzle.",
+    "Use the raspberry sauce to garnish any number of desserts."
+  ],
   "photo": "images/traditional-cheesecake-dish.jpg",
   "images": [
     "images/traditional-cheesecake.jpg"
@@ -157,11 +156,13 @@
   "added": "2026-12-02",
   "photo_raw": "images/traditional-cheesecake-dish-raw.jpg",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-6",
     "card_last_changed": "2026-12-02",
     "card_last_commit": "Add 21 recipes",
     "picture_by": "photo from the original, AI touch-up on the desktop (details not recorded)",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T20:27Z",
+    "pipeline": "ingest.py 2f6eeec"
   }
 }
