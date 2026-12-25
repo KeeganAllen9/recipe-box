@@ -2486,7 +2486,7 @@ def redo(args):
           + (f", session at {USAGE['five_hour']:.0%}." if USAGE["five_hour"] is not None else "."))
     for slug, probs in held:
         print(f"  kept the old card for {slug}: {'; '.join(probs[:3])}")
-    if (redone or touch or gen) and not args.no_push and publish(f"Re-read {len(redone)} recipes with Claude, redo photos"):
+    if (redone or touch or gen) and not args.no_push and publish(f"Re-read {len(redone)} recipe{'s' if len(redone) != 1 else ''} ({READER}), redo photos"):
         print(f"Published ({total} in the box).")
 
 
