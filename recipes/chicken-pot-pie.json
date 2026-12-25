@@ -13,8 +13,7 @@
   "total_time": "",
   "oven": "425°F",
   "tags": [
-    "chicken",
-    "puff pastry"
+    "chicken"
   ],
   "ingredients": [
     {
@@ -137,5 +136,13 @@
   "originals": [
     "originals/chicken-pot-pie.jpg"
   ],
-  "added": "2026-11-29"
+  "added": "2026-11-29",
+  "made": {
+    "card_by": "unknown (made before version info was kept)",
+    "card_last_changed": "2026-12-08",
+    "card_last_commit": "Re-read 13 recipes with Claude (Sonnet), checked against their originals",
+    "picture_by": "photo from the original (details not recorded)",
+    "tags_date": "2026-12-25",
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+  }
 }

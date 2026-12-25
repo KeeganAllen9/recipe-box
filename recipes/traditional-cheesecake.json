@@ -14,9 +14,8 @@
   "total_time": "",
   "oven": "350°F",
   "tags": [
-    "dessert",
-    "graham cracker",
-    "make ahead",
+    "berries",
+    "make-ahead",
     "sea level"
   ],
   "ingredients": [
@@ -156,5 +155,13 @@
     "originals/traditional-cheesecake.heic"
   ],
   "added": "2026-12-02",
-  "photo_raw": "images/traditional-cheesecake-dish-raw.jpg"
+  "photo_raw": "images/traditional-cheesecake-dish-raw.jpg",
+  "made": {
+    "card_by": "unknown (made before version info was kept)",
+    "card_last_changed": "2026-12-02",
+    "card_last_commit": "Add 21 recipes",
+    "picture_by": "photo from the original, AI touch-up on the desktop (details not recorded)",
+    "tags_date": "2026-12-25",
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+  }
 }

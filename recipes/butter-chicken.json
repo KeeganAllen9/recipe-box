@@ -15,8 +15,7 @@
   "oven": "",
   "tags": [
     "chicken",
-    "curry",
-    "one-pan"
+    "curry"
   ],
   "ingredients": [
     {
@@ -197,5 +196,13 @@
     "originals/butter-chicken.pdf"
   ],
   "added": "2026-11-30",
-  "photo_raw": "images/butter-chicken-dish-raw.jpg"
+  "photo_raw": "images/butter-chicken-dish-raw.jpg",
+  "made": {
+    "card_by": "unknown (made before version info was kept)",
+    "card_last_changed": "2026-12-08",
+    "card_last_commit": "Re-read 13 recipes with Claude (Sonnet), checked against their originals",
+    "picture_by": "photo from the original, AI touch-up on the desktop (details not recorded)",
+    "tags_date": "2026-12-25",
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+  }
 }

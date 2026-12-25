@@ -14,8 +14,6 @@
   "total_time": "",
   "oven": "375°",
   "tags": [
-    "chocolate",
-    "cookies",
     "peanut butter",
     "sea level"
   ],
@@ -106,5 +104,12 @@
   "originals": [
     "originals/peanut-butter-temptations.pdf"
   ],
-  "added": "2026-12-02"
+  "added": "2026-12-02",
+  "made": {
+    "card_by": "unknown (made before version info was kept)",
+    "card_last_changed": "2026-12-02",
+    "card_last_commit": "Add 21 recipes",
+    "tags_date": "2026-12-25",
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+  }
 }

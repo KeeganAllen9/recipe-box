@@ -14,8 +14,8 @@
   "total_time": "",
   "oven": "350°F",
   "tags": [
-    "christmas",
-    "cinnamon"
+    "cinnamon",
+    "holiday"
   ],
   "ingredients": [
     {
@@ -77,5 +77,13 @@
     "originals/elevated-christmas-morning-cinnamon-rolls-page2.jpeg",
     "originals/elevated-christmas-morning-cinnamon-rolls-dish.png"
   ],
-  "added": "2026-12-14"
+  "added": "2026-12-14",
+  "made": {
+    "card_by": "unknown (made before version info was kept)",
+    "card_last_changed": "2026-12-14",
+    "card_last_commit": "Add Elevated Christmas Morning Cinnamon Rolls",
+    "picture_by": "photo from the original (details not recorded)",
+    "tags_date": "2026-12-25",
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+  }
 }

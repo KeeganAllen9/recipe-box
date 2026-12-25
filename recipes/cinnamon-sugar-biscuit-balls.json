@@ -14,11 +14,8 @@
   "total_time": "",
   "oven": "350°F",
   "tags": [
-    "baked",
     "cinnamon",
-    "sea level",
-    "snack",
-    "sweet"
+    "sea level"
   ],
   "ingredients": [
     {
@@ -96,5 +93,12 @@
   "originals": [
     "originals/cinnamon-sugar-biscuit-balls.png"
   ],
-  "added": "2026-11-30"
+  "added": "2026-11-30",
+  "made": {
+    "card_by": "unknown (made before version info was kept)",
+    "card_last_changed": "2026-11-30",
+    "card_last_commit": "Add 8 recipes",
+    "tags_date": "2026-12-25",
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+  }
 }

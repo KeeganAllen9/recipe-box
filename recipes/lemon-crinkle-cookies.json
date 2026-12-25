@@ -14,8 +14,6 @@
   "total_time": "",
   "oven": "350°F",
   "tags": [
-    "cookies",
-    "crinkle",
     "lemon",
     "sea level"
   ],
@@ -113,5 +111,14 @@
     "originals/lemon-crinkle-cookies.pdf"
   ],
   "added": "2026-12-02",
-  "photo_generated": true
+  "photo_generated": true,
+  "made": {
+    "card_by": "unknown (made before version info was kept)",
+    "card_last_changed": "2026-12-25",
+    "card_last_commit": "Add 1 dish picture",
+    "picture_date": "2026-12-25T06:47Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-5",
+    "tags_date": "2026-12-25",
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+  }
 }

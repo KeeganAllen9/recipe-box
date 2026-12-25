@@ -7,13 +7,13 @@
   "type": "Breakfast",
   "uploaded_by": null,
   "tags": [
-   "christmas",
-   "cinnamon"
+   "cinnamon",
+   "holiday"
   ],
   "total_time": "",
   "photo": "images/elevated-christmas-morning-cinnamon-rolls-dish.jpg",
   "added": "2026-12-14",
-  "search": "elevated christmas morning cinnamon rolls canned cinnamon rolls baked in heavy cream with a cinnamon brown sugar butter topping. american breakfast   christmas cinnamon pillsbury grands cinnamon rolls heavy cream butter brown sugar cinnamon"
+  "search": "elevated christmas morning cinnamon rolls canned cinnamon rolls baked in heavy cream with a cinnamon brown sugar butter topping. american breakfast   cinnamon holiday pillsbury grands cinnamon rolls heavy cream butter brown sugar cinnamon"
  },
  {
   "id": "traditional-cheesecake",
@@ -23,15 +23,14 @@
   "type": "Cheesecake",
   "uploaded_by": null,
   "tags": [
-   "dessert",
-   "graham cracker",
-   "make ahead",
+   "berries",
+   "make-ahead",
    "sea level"
   ],
   "total_time": "",
   "photo": "images/traditional-cheesecake-dish.jpg",
   "added": "2026-12-02",
-  "search": "traditional cheesecake a basic cheesecake with a graham cracker crust that tastes great alone or with a berry drizzle. american cheesecake  taste of home test kitchen dessert graham cracker make ahead sea level graham cracker crumbs sugar cold butter (8 oz. each) cream cheese sugar lemon juice vanilla extract large eggs sugar cornstarch water fresh or frozen raspberries lemon juice"
+  "search": "traditional cheesecake a basic cheesecake with a graham cracker crust that tastes great alone or with a berry drizzle. american cheesecake  taste of home test kitchen berries make-ahead sea level graham cracker crumbs sugar cold butter (8 oz. each) cream cheese sugar lemon juice vanilla extract large eggs sugar cornstarch water fresh or frozen raspberries lemon juice"
  },
  {
   "id": "thai-basil-beef-with-coconut-rice",
@@ -41,14 +40,13 @@
   "type": "Rice bowl",
   "uploaded_by": null,
   "tags": [
-   "basil",
    "beef",
    "rice"
   ],
   "total_time": "35 min",
   "photo": "images/thai-basil-beef-with-coconut-rice-dish.jpg",
   "added": "2026-12-02",
-  "search": "thai basil beef with coconut rice ground beef with basil and bell pepper over coconut rice, with a quick cucumber salad. thai rice bowl   basil beef rice (14 oz) unsweetened coconut milk stalk lemongrass jasmine rice plus 1 tsp low-sodium soy sauce limes sugar persian cucumbers packed fresh basil vegetable oil ground beef red bell pepper garlic"
+  "search": "thai basil beef with coconut rice ground beef with basil and bell pepper over coconut rice, with a quick cucumber salad. thai rice bowl   beef rice (14 oz) unsweetened coconut milk stalk lemongrass jasmine rice plus 1 tsp low-sodium soy sauce limes sugar persian cucumbers packed fresh basil vegetable oil ground beef red bell pepper garlic"
  },
  {
   "id": "strawberry-rhubarb-pie",
@@ -58,15 +56,13 @@
   "type": "Pie",
   "uploaded_by": null,
   "tags": [
-   "dessert",
-   "rhubarb",
-   "sea level",
-   "strawberry"
+   "berries",
+   "sea level"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-12-02",
-  "search": "strawberry-rhubarb pie lattice-topped pie of strawberries and rhubarb thickened with tapioca flour, with a basic pie dough recipe. american pie   dessert rhubarb sea level strawberry recipes basic pie dough quartered fresh strawberries chopped fresh rhubarb granulated sugar plus 3 tbsp tapioca flour kosher salt all-purpose flour granulated sugar kosher salt cold unsalted butter ice water"
+  "search": "strawberry-rhubarb pie lattice-topped pie of strawberries and rhubarb thickened with tapioca flour, with a basic pie dough recipe. american pie   berries sea level recipes basic pie dough quartered fresh strawberries chopped fresh rhubarb granulated sugar plus 3 tbsp tapioca flour kosher salt all-purpose flour granulated sugar kosher salt cold unsalted butter ice water"
  },
  {
   "id": "slow-cooker-tuscan-beef-and-white-bean-ragu",
@@ -78,12 +74,12 @@
   "tags": [
    "beef",
    "pasta",
-   "short ribs"
+   "slow cooker"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-12-02",
-  "search": "slow-cooker tuscan beef and white bean ragù short ribs slow-cooked in red wine tomato sauce with kale and white beans, served over pappardelle with pesto. italian slow cooker   beef pasta short ribs (28-ounce) cans whole peeled san marzano tomatoes (i like delallo) sweet onion garlic cloves oil-packed sun-dried tomatoes tomato paste red wine dried basil dried oregano sprigs fresh thyme kosher salt freshly ground pepper to 4 lb beef short ribs bunch tuscan kale white beans pappardelle or other egg pasta salted butter handful fresh basil basil pesto buffalo mozzarella or regular mozzarella"
+  "search": "slow-cooker tuscan beef and white bean ragù short ribs slow-cooked in red wine tomato sauce with kale and white beans, served over pappardelle with pesto. italian slow cooker   beef pasta slow cooker (28-ounce) cans whole peeled san marzano tomatoes (i like delallo) sweet onion garlic cloves oil-packed sun-dried tomatoes tomato paste red wine dried basil dried oregano sprigs fresh thyme kosher salt freshly ground pepper to 4 lb beef short ribs bunch tuscan kale white beans pappardelle or other egg pasta salted butter handful fresh basil basil pesto buffalo mozzarella or regular mozzarella"
  },
  {
   "id": "singapore-noodles-with-tofu",
@@ -94,12 +90,12 @@
   "uploaded_by": null,
   "tags": [
    "curry",
-   "tofu"
+   "stir-fry"
   ],
   "total_time": "40 min",
   "photo": "images/singapore-noodles-with-tofu-dish.jpg",
   "added": "2026-12-02",
-  "search": "singapore noodles with tofu curried rice noodles with crispy tofu, vegetables and bean sprouts. singaporean noodles   curry tofu thin rice noodles vegetable oil package firm tofu kosher salt scallions stalks celery red bell pepper madras curry powder soy sauce low-sodium chicken or vegetable broth juice of 1/2 lime mung bean sprouts"
+  "search": "singapore noodles with tofu curried rice noodles with crispy tofu, vegetables and bean sprouts. singaporean noodles   curry stir-fry thin rice noodles vegetable oil package firm tofu kosher salt scallions stalks celery red bell pepper madras curry powder soy sauce low-sodium chicken or vegetable broth juice of 1/2 lime mung bean sprouts"
  },
  {
   "id": "sheet-pan-pork-and-potatoes",
@@ -109,14 +105,13 @@
   "type": "Sheet pan dinner",
   "uploaded_by": null,
   "tags": [
-   "pork",
-   "potatoes",
-   "sheet pan"
+   "one-pan",
+   "pork"
   ],
   "total_time": "40 min",
   "photo": "images/sheet-pan-pork-and-potatoes-dish.jpg",
   "added": "2026-12-02",
-  "search": "sheet-pan pork and potatoes roasted potatoes and peppers with broiled pork tenderloin and a garlicky cilantro sauce. american sheet pan dinner   pork potatoes sheet pan small red-skinned potatoes yellow and/or red bell peppers fresh cilantro extra-virgin olive oil dried oregano kosher salt and freshly ground pepper pork tenderloin (about 1¼ pounds) garlic (1 grated ground cumin grated lemon zest sliced scallions"
+  "search": "sheet-pan pork and potatoes roasted potatoes and peppers with broiled pork tenderloin and a garlicky cilantro sauce. american sheet pan dinner   one-pan pork small red-skinned potatoes yellow and/or red bell peppers fresh cilantro extra-virgin olive oil dried oregano kosher salt and freshly ground pepper pork tenderloin (about 1¼ pounds) garlic (1 grated ground cumin grated lemon zest sliced scallions"
  },
  {
   "id": "savory-parmesan-chicken",
@@ -126,13 +121,12 @@
   "type": "Chicken",
   "uploaded_by": null,
   "tags": [
-   "easy",
-   "marinade"
+   "chicken"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-12-02",
-  "search": "savory parmesan chicken chicken breasts marinated in italian dressing and parmesan, then baked. american chicken   easy marinade boneless chicken breasts zesty italian or italian dressing grated parmesan cheese"
+  "search": "savory parmesan chicken chicken breasts marinated in italian dressing and parmesan, then baked. american chicken   chicken boneless chicken breasts zesty italian or italian dressing grated parmesan cheese"
  },
  {
   "id": "pull-apart-bread-dough",
@@ -142,15 +136,14 @@
   "type": "Bread dough",
   "uploaded_by": null,
   "tags": [
-   "bread",
-   "dough",
-   "sea level",
-   "yeast"
+   "make-ahead",
+   "yeast",
+   "sea level"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-12-02",
-  "search": "pull-apart bread dough enriched, overnight-rested dough that is the base for pull-apart breads. american bread dough   bread dough sea level yeast [120 g] warm milk (100 to 110°f [35 to 42°c]) active dry yeast large eggs honey granulated sugar salt plus 2 tbsp all-purpose flour unsalted butter"
+  "search": "pull-apart bread dough enriched, overnight-rested dough that is the base for pull-apart breads. american bread dough   make-ahead yeast sea level [120 g] warm milk (100 to 110°f [35 to 42°c]) active dry yeast large eggs honey granulated sugar salt plus 2 tbsp all-purpose flour unsalted butter"
  },
  {
   "id": "peanut-butter-temptations",
@@ -160,15 +153,13 @@
   "type": "Cookie",
   "uploaded_by": null,
   "tags": [
-   "chocolate",
-   "cookies",
    "peanut butter",
    "sea level"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-12-02",
-  "search": "peanut butter temptations peanut butter cookies baked in mini muffin tins with a reese's cup pressed in the middle. american cookie  sue traux chocolate cookies peanut butter sea level butter peanut butter sugar brown sugar egg vanilla flour baking soda salt"
+  "search": "peanut butter temptations peanut butter cookies baked in mini muffin tins with a reese's cup pressed in the middle. american cookie  sue traux peanut butter sea level butter peanut butter sugar brown sugar egg vanilla flour baking soda salt"
  },
  {
   "id": "peanut-butter-banana-chocolate-chip-muffins",
@@ -179,15 +170,14 @@
   "uploaded_by": null,
   "tags": [
    "banana",
-   "chocolate chip",
-   "muffins",
+   "chocolate",
    "peanut butter",
    "sea level"
   ],
   "total_time": "",
   "photo": "images/peanut-butter-banana-chocolate-chip-muffins-dish.jpg",
   "added": "2026-12-02",
-  "search": "peanut butter banana chocolate chip muffins banana muffins with peanut butter and milk chocolate chips and a round, crunchy top. american muffin   banana chocolate chip muffins peanut butter sea level all-purpose flour sugar packed brown sugar salt baking powder cinnamon large, ripe bananas milk peanut butter canola oil vanilla large egg milk chocolate chips"
+  "search": "peanut butter banana chocolate chip muffins banana muffins with peanut butter and milk chocolate chips and a round, crunchy top. american muffin   banana chocolate peanut butter sea level all-purpose flour sugar packed brown sugar salt baking powder cinnamon large, ripe bananas milk peanut butter canola oil vanilla large egg milk chocolate chips"
  },
  {
   "id": "lemon-crinkle-cookies",
@@ -197,15 +187,13 @@
   "type": "Cookie",
   "uploaded_by": null,
   "tags": [
-   "cookies",
-   "crinkle",
    "lemon",
    "sea level"
   ],
   "total_time": "",
   "photo": "images/lemon-crinkle-cookies-dish.jpg",
   "added": "2026-12-02",
-  "search": "lemon crinkle cookies soft lemon cookies rolled in powdered sugar so they crack into a crinkled top as they bake. american cookie   cookies crinkle lemon sea level butter granulated sugar vanilla extract whole egg lemon zest fresh lemon juice salt baking powder baking soda all-purpose flour powdered sugar"
+  "search": "lemon crinkle cookies soft lemon cookies rolled in powdered sugar so they crack into a crinkled top as they bake. american cookie   lemon sea level butter granulated sugar vanilla extract whole egg lemon zest fresh lemon juice salt baking powder baking soda all-purpose flour powdered sugar"
  },
  {
   "id": "instant-pot-chicken-taco-bowls",
@@ -217,14 +205,12 @@
   "tags": [
    "chicken",
    "instant pot",
-   "one pot",
-   "rice",
-   "taco"
+   "rice"
   ],
   "total_time": "25 mins",
   "photo": "images/instant-pot-chicken-taco-bowls-dish.jpg",
   "added": "2026-12-02",
-  "search": "instant pot chicken taco bowls an all-in-one instant pot dinner of rice, black beans, corn, salsa and chicken with taco seasoning. mexican rice bowl  lauren allen chicken instant pot one pot rice taco low-sodium chicken broth boneless skinless chicken breasts packet taco seasoning can black beans corn salsa long grain white rice shredded cheese sour cream cilantro avocado tortillas lettuce green onion"
+  "search": "instant pot chicken taco bowls an all-in-one instant pot dinner of rice, black beans, corn, salsa and chicken with taco seasoning. mexican rice bowl  lauren allen chicken instant pot rice low-sodium chicken broth boneless skinless chicken breasts packet taco seasoning can black beans corn salsa long grain white rice shredded cheese sour cream cilantro avocado tortillas lettuce green onion"
  },
  {
   "id": "gyros-with-roasted-garlic-tzatziki-and-feta-fries",
@@ -234,15 +220,12 @@
   "type": "Sandwich",
   "uploaded_by": null,
   "tags": [
-   "chicken",
-   "fries",
-   "gyro",
-   "pita"
+   "chicken"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-12-02",
-  "search": "gyros with roasted garlic tzatziki and feta fries marinated oven-roasted chicken stuffed into warm pitas with garlicky feta fries, tzatziki, pickled red onions and radishes. greek sandwich   chicken fries gyro pita plain full-fat greek yogurt extra-virgin olive oil fresh lemon juice garlic cloves smoked paprika chopped fresh oregano kosher salt and freshly ground pepper boneless, skinless chicken breast extra-virgin olive oil garlic cloves chopped fresh oregano to 1 tsp cayenne kosher salt and freshly ground pepper medium russet potatoes crumbled feta cheese to 6 fresh pitas roasted garlic tzatziki pickled red onions sliced radishes"
+  "search": "gyros with roasted garlic tzatziki and feta fries marinated oven-roasted chicken stuffed into warm pitas with garlicky feta fries, tzatziki, pickled red onions and radishes. greek sandwich   chicken plain full-fat greek yogurt extra-virgin olive oil fresh lemon juice garlic cloves smoked paprika chopped fresh oregano kosher salt and freshly ground pepper boneless, skinless chicken breast extra-virgin olive oil garlic cloves chopped fresh oregano to 1 tsp cayenne kosher salt and freshly ground pepper medium russet potatoes crumbled feta cheese to 6 fresh pitas roasted garlic tzatziki pickled red onions sliced radishes"
  },
  {
   "id": "cowboy-cookies",
@@ -252,15 +235,14 @@
   "type": "Cookie",
   "uploaded_by": null,
   "tags": [
-   "chocolate chip",
-   "cookies",
-   "oatmeal",
+   "chocolate",
+   "oats",
    "sea level"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-12-02",
-  "search": "cowboy cookies oatmeal cookies with chocolate chips or m&m's, dropped by the teaspoon. american cookie  colleen heimes chocolate chip cookies oatmeal sea level shortening white sugar brown sugar eggs flour bag chocolate chips or m & m's salt baking powder oatmeal vanilla baking soda"
+  "search": "cowboy cookies oatmeal cookies with chocolate chips or m&m's, dropped by the teaspoon. american cookie  colleen heimes chocolate oats sea level shortening white sugar brown sugar eggs flour bag chocolate chips or m & m's salt baking powder oatmeal vanilla baking soda"
  },
  {
   "id": "cinnamon-roll-cheesecake",
@@ -271,14 +253,13 @@
   "uploaded_by": null,
   "tags": [
    "cinnamon",
-   "dessert",
-   "make ahead",
+   "make-ahead",
    "sea level"
   ],
   "total_time": "",
   "photo": "images/cinnamon-roll-cheesecake-dish.jpg",
   "added": "2026-12-02",
-  "search": "cinnamon roll cheesecake a mash-up of cinnamon rolls and cheesecake, with a graham crust, a brown sugar cinnamon swirl and cream cheese frosting. american cheesecake   cinnamon dessert make ahead sea level graham cracker crumbs sugar butter salt packed brown sugar all-purpose flour butter ground cinnamon (8 oz. each) cream cheese packed brown sugar sugar sour cream vanilla extract salt large eggs cream cheese butter vanilla extract salt confectioners' sugar ground cinnamon"
+  "search": "cinnamon roll cheesecake a mash-up of cinnamon rolls and cheesecake, with a graham crust, a brown sugar cinnamon swirl and cream cheese frosting. american cheesecake   cinnamon make-ahead sea level graham cracker crumbs sugar butter salt packed brown sugar all-purpose flour butter ground cinnamon (8 oz. each) cream cheese packed brown sugar sugar sour cream vanilla extract salt large eggs cream cheese butter vanilla extract salt confectioners' sugar ground cinnamon"
  },
  {
   "id": "chocolate-peanut-butter-swirl-cookies",
@@ -289,14 +270,13 @@
   "uploaded_by": null,
   "tags": [
    "chocolate",
-   "cookies",
    "peanut butter",
    "sea level"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-12-02",
-  "search": "chocolate peanut butter swirl cookies thick, soft-baked cookies made by pressing chocolate and peanut butter doughs together into one swirled ball. both doughs must be chilled. american cookie   chocolate cookies peanut butter sea level unsalted butter granulated sugar packed light or dark brown sugar large egg pure vanilla extract all-purpose flour natural unsweetened cocoa powder baking soda salt milk semi-sweet chocolate chips unsalted butter packed light or dark brown sugar granulated sugar large egg creamy peanut butter pure vanilla extract all-purpose flour baking soda salt semi-sweet chocolate chips"
+  "search": "chocolate peanut butter swirl cookies thick, soft-baked cookies made by pressing chocolate and peanut butter doughs together into one swirled ball. both doughs must be chilled. american cookie   chocolate peanut butter sea level unsalted butter granulated sugar packed light or dark brown sugar large egg pure vanilla extract all-purpose flour natural unsweetened cocoa powder baking soda salt milk semi-sweet chocolate chips unsalted butter packed light or dark brown sugar granulated sugar large egg creamy peanut butter pure vanilla extract all-purpose flour baking soda salt semi-sweet chocolate chips"
  },
  {
   "id": "chicken-stroganoff",
@@ -307,13 +287,12 @@
   "uploaded_by": null,
   "tags": [
    "chicken",
-   "mushroom",
    "slow cooker"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-12-02",
-  "search": "chicken stroganoff slow cooker chicken in a creamy mushroom and sour cream sauce, served over egg noodles. american main   chicken mushroom slow cooker boneless, skinless chicken breasts mushroom pieces cream of mushroom soup soy sauce sour cream"
+  "search": "chicken stroganoff slow cooker chicken in a creamy mushroom and sour cream sauce, served over egg noodles. american main   chicken slow cooker boneless, skinless chicken breasts mushroom pieces cream of mushroom soup soy sauce sour cream"
  },
  {
   "id": "blueberry-muffins",
@@ -323,14 +302,13 @@
   "type": "Muffin",
   "uploaded_by": null,
   "tags": [
-   "blueberry",
-   "freezer-friendly",
+   "berries",
    "sea level"
   ],
   "total_time": "",
   "photo": "images/blueberry-muffins-dish.jpg",
   "added": "2026-12-02",
-  "search": "blueberry muffins blueberry muffins made with creamed butter and sugar and topped with a sprinkle of sugar. american muffin  martha stewart blueberry freezer-friendly sea level unsalted butter all-purpose flour baking powder salt sugar large egg large egg yolks pure vanilla extract milk blueberries"
+  "search": "blueberry muffins blueberry muffins made with creamed butter and sugar and topped with a sprinkle of sugar. american muffin  martha stewart berries sea level unsalted butter all-purpose flour baking powder salt sugar large egg large egg yolks pure vanilla extract milk blueberries"
  },
  {
   "id": "blood-orange-poppy-seed-pull-apart-bread",
@@ -340,16 +318,15 @@
   "type": "Bread",
   "uploaded_by": null,
   "tags": [
-   "blood orange",
-   "make-ahead",
+   "orange",
    "poppy seed",
-   "yeast bread",
+   "yeast",
    "sea level"
   ],
   "total_time": "",
   "photo": "images/blood-orange-poppy-seed-pull-apart-bread-dish.jpg",
   "added": "2026-12-02",
-  "search": "blood orange poppy seed pull-apart bread a layered pull-apart loaf filled with blood orange zest, sugar and poppy seeds, topped with blood orange icing. american bread   blood orange make-ahead poppy seed yeast bread sea level granulated sugar blood orange zest poppy seeds salt all-purpose flour recipe pull-apart bread dough unsalted butter blood orange juice unsalted butter triple sec pure vanilla extract salt confectioners' sugar warm milk active dry yeast large eggs honey granulated sugar salt all-purpose flour unsalted butter"
+  "search": "blood orange poppy seed pull-apart bread a layered pull-apart loaf filled with blood orange zest, sugar and poppy seeds, topped with blood orange icing. american bread   orange poppy seed yeast sea level granulated sugar blood orange zest poppy seeds salt all-purpose flour recipe pull-apart bread dough unsalted butter blood orange juice unsalted butter triple sec pure vanilla extract salt confectioners' sugar warm milk active dry yeast large eggs honey granulated sugar salt all-purpose flour unsalted butter"
  },
  {
   "id": "banana-nut-bread",
@@ -361,13 +338,12 @@
   "tags": [
    "banana",
    "nuts",
-   "quick bread",
    "sea level"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-12-02",
-  "search": "banana nut bread a quick loaf bread made with bananas, sour cream and chopped nuts. american bread   banana nuts quick bread sea level sugar butter eggs bananas sour cream flour salt baking soda nuts"
+  "search": "banana nut bread a quick loaf bread made with bananas, sour cream and chopped nuts. american bread   banana nuts sea level sugar butter eggs bananas sour cream flour salt baking soda nuts"
  },
  {
   "id": "banana-crumb-pudding",
@@ -379,13 +355,12 @@
   "tags": [
    "banana",
    "make-ahead",
-   "vanilla wafers",
    "sea level"
   ],
   "total_time": "",
   "photo": "images/banana-crumb-pudding-dish.jpg",
   "added": "2026-12-02",
-  "search": "banana crumb pudding a layered banana pudding made with homemade vanilla custard, sliced bananas and vanilla wafers, topped with whipped cream. southern dessert  yvonnia butner, pinnacle, nc banana make-ahead vanilla wafers sea level sugar cornstarch 2% milk large egg yolks butter vanilla extract kosher salt vanilla wafers medium bananas heavy whipping cream sugar"
+  "search": "banana crumb pudding a layered banana pudding made with homemade vanilla custard, sliced bananas and vanilla wafers, topped with whipped cream. southern dessert  yvonnia butner, pinnacle, nc banana make-ahead sea level sugar cornstarch 2% milk large egg yolks butter vanilla extract kosher salt vanilla wafers medium bananas heavy whipping cream sugar"
  },
  {
   "id": "roasted-garlic-tzatziki",
@@ -411,12 +386,13 @@
   "uploaded_by": null,
   "tags": [
    "chicken",
-   "one-pan"
+   "one-pan",
+   "rice"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-12-01",
-  "search": "one pot jambalaya a one-pot jambalaya made with chicken andouille sausage, rice, vegetables, and cajun spices. cajun main   chicken one-pan oil, (vegetable or canola oil) andouille sausage* boneless skinless chicken breasts, all-purpose flour butter yellow or white onion, green onions, garlic, celery, green bell pepper, dried basil cajun seasoning kosher salt fresh ground black pepper cayenne pepper, diced tomatoes low-sodium chicken broth long-grain white rice"
+  "search": "one pot jambalaya a one-pot jambalaya made with chicken andouille sausage, rice, vegetables, and cajun spices. cajun main   chicken one-pan rice oil, (vegetable or canola oil) andouille sausage* boneless skinless chicken breasts, all-purpose flour butter yellow or white onion, green onions, garlic, celery, green bell pepper, dried basil cajun seasoning kosher salt fresh ground black pepper cayenne pepper, diced tomatoes low-sodium chicken broth long-grain white rice"
  },
  {
   "id": "olive-garden-alfredo-sauce",
@@ -427,14 +403,13 @@
   "uploaded_by": null,
   "tags": [
    "copycat",
-   "creamy",
    "pasta",
    "quick"
   ],
   "total_time": "10 minutes",
   "photo": "images/olive-garden-alfredo-sauce-dish.jpg",
   "added": "2026-12-01",
-  "search": "olive garden alfredo sauce a copycat recipe for olive garden alfredo sauce made with heavy cream, butter, and parmesan cheese. italian sauce   copycat creamy pasta quick heavy cream butter cream cheese fresh parmesan cheese garlic powder salt and pepper"
+  "search": "olive garden alfredo sauce a copycat recipe for olive garden alfredo sauce made with heavy cream, butter, and parmesan cheese. italian sauce   copycat pasta quick heavy cream butter cream cheese fresh parmesan cheese garlic powder salt and pepper"
  },
  {
   "id": "chocolate-chip-cookies",
@@ -476,14 +451,12 @@
   "type": "Side",
   "uploaded_by": null,
   "tags": [
-   "asian-inspired",
-   "side-dish",
-   "summer"
+   "stir-fry"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-11-30",
-  "search": "watermelon rind stir-fry a stir-fried side dish made with watermelon rind, carrots, and herbs in a savory-sweet sauce. american side   asian-inspired side-dish summer watermelon rind julienned carrots inch piece of ginger garlic chives honey soy sauce fish sauce sesame oil fresh basil leaves mint leaves cilantro leaves serving crushed red pepper flakes"
+  "search": "watermelon rind stir-fry a stir-fried side dish made with watermelon rind, carrots, and herbs in a savory-sweet sauce. american side   stir-fry watermelon rind julienned carrots inch piece of ginger garlic chives honey soy sauce fish sauce sesame oil fresh basil leaves mint leaves cilantro leaves serving crushed red pepper flakes"
  },
  {
   "id": "lemon-poppy-seed-muffins",
@@ -493,8 +466,6 @@
   "type": "Muffin",
   "uploaded_by": null,
   "tags": [
-   "baking",
-   "breakfast",
    "lemon",
    "poppy seed",
    "sea level"
@@ -502,7 +473,7 @@
   "total_time": "",
   "photo": null,
   "added": "2026-11-30",
-  "search": "lemon poppy seed muffins moist lemon poppy seed muffins with a simple syrup glaze. american muffin   baking breakfast lemon poppy seed sea level all purpose flour granulated sugar baking powder baking soda salt poppy seeds unsalted butter vegetable oil large eggs sour cream vanilla extract almond extract lemon zest lemon juice milk fresh lemon juice granulated sugar lemon peel"
+  "search": "lemon poppy seed muffins moist lemon poppy seed muffins with a simple syrup glaze. american muffin   lemon poppy seed sea level all purpose flour granulated sugar baking powder baking soda salt poppy seeds unsalted butter vegetable oil large eggs sour cream vanilla extract almond extract lemon zest lemon juice milk fresh lemon juice granulated sugar lemon peel"
  },
  {
   "id": "cinnamon-sugar-biscuit-balls",
@@ -512,16 +483,13 @@
   "type": "Dessert",
   "uploaded_by": null,
   "tags": [
-   "baked",
    "cinnamon",
-   "sea level",
-   "snack",
-   "sweet"
+   "sea level"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-11-30",
-  "search": "cinnamon sugar biscuit balls baked biscuit balls coated in cinnamon sugar and topped with a vanilla glaze. american dessert   baked cinnamon sea level snack sweet sugar cinnamon biscuits melted butter powdered sugar milk vanilla"
+  "search": "cinnamon sugar biscuit balls baked biscuit balls coated in cinnamon sugar and topped with a vanilla glaze. american dessert   cinnamon sea level sugar cinnamon biscuits melted butter powdered sugar milk vanilla"
  },
  {
   "id": "chocolate-peanut-butter-pie",
@@ -533,14 +501,13 @@
   "tags": [
    "chocolate",
    "no-bake",
-   "oreo",
    "peanut butter",
    "sea level"
   ],
   "total_time": "20 min",
   "photo": null,
   "added": "2026-11-30",
-  "search": "chocolate peanut butter pie a no-bake pie with an oreo cookie crust, a peanut butter filling and a chocolate ganache topping. american pie  chef savvy chocolate no-bake oreo peanut butter sea level oreos unsalted butter creamy peanut butter unsalted butter powdered sugar vanilla extract semi sweet chocolate chips creamy peanut butter heavy whipping cream"
+  "search": "chocolate peanut butter pie a no-bake pie with an oreo cookie crust, a peanut butter filling and a chocolate ganache topping. american pie  chef savvy chocolate no-bake peanut butter sea level oreos unsalted butter creamy peanut butter unsalted butter powdered sugar vanilla extract semi sweet chocolate chips creamy peanut butter heavy whipping cream"
  },
  {
   "id": "chicken-parmesan",
@@ -550,12 +517,13 @@
   "type": "Main",
   "uploaded_by": null,
   "tags": [
-   "chicken"
+   "chicken",
+   "pasta"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-11-30",
-  "search": "chicken parmesan breaded chicken breast pieces browned in a skillet, simmered in pasta sauce, topped with parmesan, and served over spaghetti. italian main  michele magner chicken boneless skinless chicken breast spaghetti pasta sauce plain panko breadcrumbs italian seasoning egg butter olive oil grated parmesan"
+  "search": "chicken parmesan breaded chicken breast pieces browned in a skillet, simmered in pasta sauce, topped with parmesan, and served over spaghetti. italian main  michele magner chicken pasta boneless skinless chicken breast spaghetti pasta sauce plain panko breadcrumbs italian seasoning egg butter olive oil grated parmesan"
  },
  {
   "id": "butter-chicken",
@@ -566,13 +534,12 @@
   "uploaded_by": null,
   "tags": [
    "chicken",
-   "curry",
-   "one-pan"
+   "curry"
   ],
   "total_time": "45 min",
   "photo": "images/butter-chicken-dish.jpg",
   "added": "2026-11-30",
-  "search": "butter chicken marinated chicken pieces browned and finished in a creamy, spiced tomato curry sauce. indian main  karina chicken curry one-pan boneless and skinless chicken thighs or breasts plain yogurt garlic ginger garam masala turmeric ground cumin red chili powder salt olive oil ghee large onion garlic ginger ground cumin garam masala ground coriander crushed tomatoes red chili powder salt heavy or thickened cream sugar kasoori methi"
+  "search": "butter chicken marinated chicken pieces browned and finished in a creamy, spiced tomato curry sauce. indian main  karina chicken curry boneless and skinless chicken thighs or breasts plain yogurt garlic ginger garam masala turmeric ground cumin red chili powder salt olive oil ghee large onion garlic ginger ground cumin garam masala ground coriander crushed tomatoes red chili powder salt heavy or thickened cream sugar kasoori methi"
  },
  {
   "id": "brown-butter-snickerdoodle-cookies",
@@ -600,13 +567,12 @@
   "uploaded_by": null,
   "tags": [
    "beef",
-   "broccoli",
    "stir-fry"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-11-30",
-  "search": "beef with broccoli thinly sliced marinated rump steak stir-fried with ginger and broccoli. chinese main   beef broccoli stir-fry rump steak dark soy sauce cornstarch dry sherry sugar fresh broccoli ginger oil salt and pepper"
+  "search": "beef with broccoli thinly sliced marinated rump steak stir-fried with ginger and broccoli. chinese main   beef stir-fry rump steak dark soy sauce cornstarch dry sherry sugar fresh broccoli ginger oil salt and pepper"
  },
  {
   "id": "spicy-stir-fried-chicken-and-shredded-brussels-bowls",
@@ -616,18 +582,15 @@
   "type": "Main",
   "uploaded_by": "Kim",
   "tags": [
-   "brussels sprouts",
    "chicken",
    "dairy-free",
    "gluten-free",
-   "low-carb",
-   "quick",
    "stir-fry"
   ],
   "total_time": "",
   "photo": null,
   "added": "2026-11-29",
-  "search": "spicy stir-fried chicken and shredded brussels bowls a low-carb stir-fry with shredded brussels sprouts, chicken, and vegetables. chinese main kim  brussels sprouts chicken dairy-free gluten-free low-carb quick stir-fry grapeseed or canola oil 93% ground chicken reduced-sodium soy sauce crushed red pepper flakes small onion garlic cloves grated fresh ginger shredded brussels sprouts shredded carrots sliced red bell pepper sliced shiitake mushrooms shaoxing (chinese rice wine), mirin, or dry sherry toasted sesame oil medium scallion"
+  "search": "spicy stir-fried chicken and shredded brussels bowls a low-carb stir-fry with shredded brussels sprouts, chicken, and vegetables. chinese main kim  chicken dairy-free gluten-free stir-fry grapeseed or canola oil 93% ground chicken reduced-sodium soy sauce crushed red pepper flakes small onion garlic cloves grated fresh ginger shredded brussels sprouts shredded carrots sliced red bell pepper sliced shiitake mushrooms shaoxing (chinese rice wine), mirin, or dry sherry toasted sesame oil medium scallion"
  },
  {
   "id": "chicken-pot-pie",
@@ -637,12 +600,11 @@
   "type": "Pie",
   "uploaded_by": "Kim",
   "tags": [
-   "chicken",
-   "puff pastry"
+   "chicken"
   ],
   "total_time": "",
   "photo": "images/chicken-pot-pie-dish.jpg",
   "added": "2026-11-29",
-  "search": "chicken pot pie shredded chicken and vegetables in a creamy sauce, baked under a flaky puff pastry topping. american pie kim  chicken puff pastry sheet puff pastry all-purpose flour canola oil onion celery rib salt and pepper unsalted chicken broth low-sodium soy sauce boneless, skinless chicken breasts carrots 1 percent low-fat milk frozen peas fresh parsley lemon juice"
+  "search": "chicken pot pie shredded chicken and vegetables in a creamy sauce, baked under a flaky puff pastry topping. american pie kim  chicken sheet puff pastry all-purpose flour canola oil onion celery rib salt and pepper unsalted chicken broth low-sodium soy sauce boneless, skinless chicken breasts carrots 1 percent low-fat milk frozen peas fresh parsley lemon juice"
  }
 ]
