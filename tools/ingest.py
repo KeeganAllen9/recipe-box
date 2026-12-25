@@ -364,6 +364,7 @@ def lead_amount(t):
     for k, v in FRACS.items():
         t = t.replace(k, v)
     t = t.replace("\u2013", "-").replace("\u2044", "/")
+    t = re.sub(r"^(\s*\d+)\s+and\s+(\d+\s*/\s*\d+)", r"\1 \2", t)  # "1 and 1/4 cups"
     m = re.match(r"\s*(\d+(?:\s*/\s*\d+)?(?:\s+\d+\s*/\s*\d+)?(?:\s*(?:-|to)\s*\d+(?:\s*/\s*\d+)?(?:\s+\d+/\d+)?)?)", t)
     if not m:
         return ""
