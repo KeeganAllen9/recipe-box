@@ -2056,6 +2056,68 @@ def render_pictures(backend, items):
     return outs["images"]
 
 
+DRAW_SCHEMA = {"type": "object", "properties": {"svg": STR}, "required": ["svg"]}
+DRAW_PROMPT = """Draw this finished dish as an illustration for its recipe card: one complete SVG document, viewBox
+"0 0 1200 900" (4:3), seen from about 45 degrees above, on a warm plain background (#efe6d4) with a soft shadow under
+the dish. Detailed flat-vector food illustration: build each food from many shapes, with gradients for volume, darker
+shading and lighter highlights, and texture (crumbs, sugar, grill marks, sauce gloss, herb flecks) so it reads as
+appetizing food, not icons. It must match the recipe exactly:
+- Show only foods in the ingredient list, in the form the steps leave them (baked, sliced, glazed, mixed in), in the
+  dish or pan the recipe uses, plated the way the steps end.
+- No garnishes, sides, sauces or toppings the recipe doesn't have. No text, labels, logos, people or hands.
+- Everything inside the SVG: no external images, fonts or links.{extra}
+
+RECIPE:
+{card}"""
+DRAW_ROUNDS = int(os.environ.get("RECIPE_DRAW_ROUNDS", "2"))
+
+
+def svg_to_image(svg):
+    import cairosvg  # only needed for drawn covers
+    if re.search(r"<(script|foreignObject)|(?:xlink:)?href\s*=\s*[\"'](?!#)", svg, re.I):
+        raise ValueError("the drawing has scripts or outside links")
+    png = cairosvg.svg2png(bytestring=svg.encode("utf-8"), output_width=1400, output_height=1050)
+    return Image.open(io.BytesIO(png)).convert("RGB")
+
+
+def draw_covers(slugs, args):
+    """Last resort for recipes with no photo and no passing generated picture: Claude draws the dish as an SVG
+    illustration, which is checked against the recipe like a generated picture. Saved with photo_generated='drawn'."""
+    slugs = [x for x in slugs if x]
+    if args.no_ai or not slugs or os.environ.get("RECIPE_DRAWN_COVERS", "1") != "1":
+        return 0
+    done = 0
+    print(f"\nDrawing covers for {len(slugs)} recipe{'s' if len(slugs) > 1 else ''} (last resort, checked by Claude)...")
+    for slug in slugs:
+        r = json.loads((RECIPES / f"{slug}.json").read_text("utf-8"))
+        if r.get("photo"):
+            continue
+        problems = []
+        for rnd in range(DRAW_ROUNDS):
+            extra = ("\n\nAn earlier drawing had these problems, fix them:\n- " + "\n- ".join(problems)) if problems else ""
+            try:
+                im = svg_to_image(ask(DRAW_PROMPT.format(card=card_text(r), extra=extra), [], DRAW_SCHEMA)["svg"])
+                v = ask(PIC_CHECK_PROMPT.format(card=card_text(r), must="the dish as this recipe makes it", must_not="-")
+                        + "\nThis is a drawn illustration, so a flat drawn style is fine; judge only what food it shows.",
+                        [im], PIC_CHECK_SCHEMA, model=CHECK_MODEL, zoom=False)
+            except UsageCapped:
+                raise
+            except Exception as e:
+                problems = [f"couldn't use the drawing ({str(e)[:150]})"]
+                continue
+            if v["verdict"] == "matches":
+                fit(im, 1400).save(IMAGES / f"{slug}-dish.jpg", "JPEG", quality=88, optimize=True)
+                r["photo"], r["photo_generated"] = f"images/{slug}-dish.jpg", "drawn"
+                (RECIPES / f"{slug}.json").write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                done += 1
+                print(f"  {r['title']}: drawn cover made (round {rnd + 1})")
+                break
+            problems = [s(x) for x in v["problems"] if s(x)] or ["the check didn't pass it"]
+        else:
+            print(f"  {r['title']}: no drawing passed the check ({'; '.join(problems[:3])}), keeping the plain cover")
+    return done
+
+
 def generate_pictures(slugs, args):
     """Make a dish picture for recipes that have no photo: Claude writes the image prompt from the card, FLUX on
     the desktop draws a few, and Claude checks each against the recipe. A picture is only used if it passes;
@@ -2065,9 +2127,8 @@ def generate_pictures(slugs, args):
         return 0
     backend = image_backend()
     if not backend:
-        print("\nNo picture maker is available (the desktop isn't reachable and there's no GEMINI_API_KEY), "
-              "recipes without a photo keep the plain cover.")
-        return 0
+        print("\nNo picture maker is available (the desktop isn't reachable and there's no GEMINI_API_KEY).")
+        return draw_covers(slugs, args)
     recs = {slug: json.loads((RECIPES / f"{slug}.json").read_text("utf-8")) for slug in slugs}
     todo, feedback, specs, done = list(slugs), {}, {}, 0
     maker = "FLUX on the desktop" if backend == "gate" else f"Gemini ({GEMINI_MODEL})"
@@ -2130,8 +2191,8 @@ def generate_pictures(slugs, args):
             print(f"  {r['title']}: picture made (round {rnd + 1})")
         todo = [x for x in todo if x not in passed]
     for slug in todo:
-        print(f"  {recs[slug]['title']}: no picture passed the check ({'; '.join(feedback.get(slug, [])[:4]) or 'none made'}), keeping the plain cover")
-    return done
+        print(f"  {recs[slug]['title']}: no picture passed the check ({'; '.join(feedback.get(slug, [])[:4]) or 'none made'})")
+    return done + draw_covers(todo, args)
 
 
 EDITABLE = ["title", "description", "cuisine", "type", "uploaded_by", "author", "source", "source_url", "yield", "prep_time",

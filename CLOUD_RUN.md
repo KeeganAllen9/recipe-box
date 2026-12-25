@@ -11,7 +11,9 @@ publishes. The cloud machine can't run `claude -p` (it isn't signed in there) an
   doesn't pass) are unchanged.
 - **Pictures:** `RECIPE_IMAGE_BACKEND=auto` uses the desktop's GPU gate when it answers, otherwise Google's Gemini
   image model when `GEMINI_API_KEY` is set (one picture per round, up to 3 rounds, each checked by Claude),
-  otherwise none, and the card keeps its plain cover. The SDXL touch-up of real dish photos only runs on the
+  otherwise none. If no picture passes its check (or there's no picture maker), Claude draws the dish as a
+  detailed SVG illustration as a last resort, checked against the recipe the same way; the site labels it
+  "Drawing made by AI from the recipe". Set `RECIPE_DRAWN_COVERS=0` to turn drawings off. The SDXL touch-up of real dish photos only runs on the
   desktop; in the cloud, real photos are kept as cropped.
 
 A cloud machine starts empty every time, so with `--cloud` anything left in `drop/` (not read yet, held for
@@ -24,7 +26,7 @@ wait for the next run.
 
 ## Run it by hand
 
-    pip install requests pillow pymupdf pillow-heif
+    pip install requests pillow pymupdf pillow-heif cairosvg
     RECIPE_ASK=relay python tools/ingest.py --cloud --max 4 &
     python tools/relay.py pending      # what's waiting
     python tools/relay.py show 3       # the full question; look at every picture it lists
@@ -33,7 +35,7 @@ wait for the next run.
 ## The scheduled task's prompt
 
 > Run the Recipe Box cloud job in keeganallen9/recipe-box (instructions in CLOUD_RUN.md).
-> 1. Clone the repo (main branch), `pip install requests pillow pymupdf pillow-heif`, and set git's user to
+> 1. Clone the repo (main branch), `pip install requests pillow pymupdf pillow-heif cairosvg`, and set git's user to
 >    "Recipe Box cloud run".
 > 2. Start `RECIPE_ASK=relay python tools/ingest.py --cloud --max 4 --log logs/cloud.log` in the background.
 > 3. Until it exits: run `python tools/relay.py pending`. For each question, run `relay.py show N`, look at
@@ -41,6 +43,8 @@ wait for the next run.
 >    Transcribe only what is on the original; never guess or fill gaps. For a proofreading question, read the
 >    original again yourself line by line, as if you hadn't seen the transcription, and report every difference.
 >    If an answer is refused, fix it and send it again.
+> For a drawing question, write the whole SVG yourself: a detailed illustration built from many shapes with
+> gradients, shading, highlights and texture, matching the recipe exactly.
 > 4. When it exits, read logs/cloud.log. If nothing was waiting, end without a message. Otherwise say in a few
 >    lines what was published, held for review (with the reasons) or left for the next run.
 > Don't change code, don't push anything yourself (the script publishes), and don't touch recipes it didn't add.
