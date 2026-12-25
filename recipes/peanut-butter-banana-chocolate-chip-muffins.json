@@ -1,12 +1,12 @@
 {
   "id": "peanut-butter-banana-chocolate-chip-muffins",
   "title": "Peanut Butter Banana Chocolate Chip Muffins",
-  "description": "Banana muffins with peanut butter and milk chocolate chips and a round, crunchy top.",
+  "description": "Banana muffins made with peanut butter and milk chocolate chips.",
   "cuisine": "American",
   "type": "Muffin",
   "uploaded_by": null,
   "author": "",
-  "source": "Stick a Fork in It (via Noble Pig)",
+  "source": "Stick a Fork in It (stickafork.net), from Noble Pig, as seen on Crepes of Wrath",
   "source_url": null,
   "yield": "18 muffins",
   "prep_time": "",
@@ -38,8 +38,8 @@
         {
           "amount": "1/2",
           "unit": "cup",
-          "item": "packed brown sugar",
-          "note": ""
+          "item": "brown sugar",
+          "note": "packed"
         },
         {
           "amount": "3/4",
@@ -62,8 +62,8 @@
         {
           "amount": "3",
           "unit": "",
-          "item": "large, ripe bananas",
-          "note": ""
+          "item": "large ripe bananas",
+          "note": "mashed"
         },
         {
           "amount": "1",
@@ -96,10 +96,10 @@
           "note": ""
         },
         {
-          "amount": "",
+          "amount": "1",
           "unit": "",
           "item": "milk chocolate chips",
-          "note": "amount not given on the original"
+          "note": ""
         }
       ]
     }
@@ -108,11 +108,11 @@
     {
       "section": "",
       "steps": [
-        "Preheat the oven to 350 degrees F and line 12 muffin tins with paper liners.",
+        "Preheat the oven to 350°F and line 12 muffin tins with paper liners.",
         "In a large bowl, combine the flour, sugar, brown sugar, baking powder, salt and cinnamon and set aside.",
-        "In another large bowl, combine the mashed bananas, milk, peanut butter, egg, oil, and vanilla and mix well.",
+        "In another large bowl, combine the mashed bananas, milk, peanut butter, egg, oil and vanilla and mix well.",
         "Gradually mix in the dry ingredients until just moistened, then fold in the chocolate chips.",
-        "Bake for 22-25 minutes or the muffins are slightly golden and a toothpick comes out clean.",
+        "Bake for 22-25 minutes, or until the muffins are slightly golden and a toothpick comes out clean.",
         "Allow to cool a bit before removing from the tins, then either serve warm or allow to finish cooling."
       ]
     }
@@ -129,11 +129,13 @@
   "added": "2026-12-02",
   "photo_raw": "images/peanut-butter-banana-chocolate-chip-muffins-dish-raw.jpg",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-6",
     "card_last_changed": "2026-12-02",
     "card_last_commit": "Add 21 recipes",
     "picture_by": "photo from the original, AI touch-up on the desktop (details not recorded)",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T20:19Z",
+    "pipeline": "ingest.py 4e6c26d"
   }
 }

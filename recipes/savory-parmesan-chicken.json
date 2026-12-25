@@ -1,16 +1,16 @@
 {
   "id": "savory-parmesan-chicken",
-  "title": "Savory Parmesan Chicken",
-  "description": "Chicken breasts marinated in Italian dressing and parmesan, then baked.",
+  "title": "Saucy Parmesan Chicken",
+  "description": "Boneless chicken breasts marinated in Italian dressing and Parmesan, then baked.",
   "cuisine": "American",
-  "type": "Chicken",
+  "type": "Main",
   "uploaded_by": null,
   "author": "",
-  "source": "Handwritten recipe card",
+  "source": "Handwritten card",
   "source_url": null,
-  "yield": "4 servings",
+  "yield": "",
   "prep_time": "",
-  "cook_time": "",
+  "cook_time": "20 min",
   "total_time": "",
   "oven": "425°F",
   "tags": [
@@ -35,7 +35,7 @@
         {
           "amount": "1/4",
           "unit": "cup",
-          "item": "grated parmesan cheese",
+          "item": "grated Parmesan cheese",
           "note": ""
         }
       ]
@@ -45,19 +45,17 @@
     {
       "section": "",
       "steps": [
-        "Place all ingredients in a ziploc bag. Seal.",
-        "Turn bag over several times to fully coat chicken.",
-        "Marinate for at least 30 minutes.",
-        "Preheat oven to 425°.",
-        "Remove chicken from marinade.",
-        "Arrange on foil covered baking sheet.",
-        "Bake 20 minutes or until chicken is cooked through (165 degrees).",
-        "Serve with buttered noodles and a green vegetable."
+        "Place all ingredients in a large Ziploc bag. Seal.",
+        "Turn the bag over several times to fully coat the chicken. Marinate for at least 30 minutes.",
+        "Preheat oven to 425°F.",
+        "Remove the chicken from the marinade. Arrange on a foil-covered baking sheet.",
+        "Bake for 20 minutes or until the chicken is cooked through (165°F).",
+        "Serve with hot buttered noodles and a green vegetable."
       ]
     }
   ],
   "notes": [],
-  "photo": null,
+  "photo": "images/savory-parmesan-chicken-dish.jpg",
   "images": [
     "images/savory-parmesan-chicken.jpg"
   ],
@@ -66,10 +64,15 @@
   ],
   "added": "2026-12-02",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-6",
     "card_last_changed": "2026-12-02",
     "card_last_commit": "Add 21 recipes",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
-  }
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T20:21Z",
+    "pipeline": "ingest.py 4e6c26d",
+    "picture_date": "2026-12-25T20:23Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-6"
+  },
+  "photo_generated": true
 }

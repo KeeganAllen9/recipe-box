@@ -116,25 +116,25 @@
  },
  {
   "id": "savory-parmesan-chicken",
-  "title": "Savory Parmesan Chicken",
-  "description": "Chicken breasts marinated in Italian dressing and parmesan, then baked.",
+  "title": "Saucy Parmesan Chicken",
+  "description": "Boneless chicken breasts marinated in Italian dressing and Parmesan, then baked.",
   "cuisine": "American",
-  "type": "Chicken",
+  "type": "Main",
   "uploaded_by": null,
   "tags": [
    "chicken"
   ],
   "total_time": "",
-  "photo": null,
+  "photo": "images/savory-parmesan-chicken-dish.jpg",
   "added": "2026-12-02",
-  "search": "savory parmesan chicken chicken breasts marinated in italian dressing and parmesan, then baked. american chicken   chicken boneless chicken breasts zesty italian or italian dressing grated parmesan cheese"
+  "search": "saucy parmesan chicken boneless chicken breasts marinated in italian dressing and parmesan, then baked. american main   chicken boneless chicken breasts zesty italian or italian dressing grated parmesan cheese"
  },
  {
   "id": "pull-apart-bread-dough",
   "title": "Pull-Apart Bread Dough",
-  "description": "Enriched, overnight-rested dough that is the base for pull-apart breads.",
+  "description": "A soft, buttery yeast dough with honey and eggs, folded as it rises and chilled overnight.",
   "cuisine": "American",
-  "type": "Bread dough",
+  "type": "Bread",
   "uploaded_by": null,
   "tags": [
    "make-ahead",
@@ -142,30 +142,31 @@
    "sea level"
   ],
   "total_time": "",
-  "photo": null,
+  "photo": "images/pull-apart-bread-dough-dish.jpg",
   "added": "2026-12-02",
-  "search": "pull-apart bread dough enriched, overnight-rested dough that is the base for pull-apart breads. american bread dough   make-ahead yeast sea level [120 g] warm milk (100 to 110°f [35 to 42°c]) active dry yeast large eggs honey granulated sugar salt plus 2 tbsp all-purpose flour unsalted butter"
+  "search": "pull-apart bread dough a soft, buttery yeast dough with honey and eggs, folded as it rises and chilled overnight. american bread   make-ahead yeast sea level warm milk active dry yeast large eggs honey granulated sugar salt plus 2 tbsp all-purpose flour unsalted butter"
  },
  {
   "id": "peanut-butter-temptations",
   "title": "Peanut Butter Temptations",
-  "description": "Peanut butter cookies baked in mini muffin tins with a Reese's cup pressed in the middle.",
+  "description": "Peanut butter cookies baked in mini muffin tins with a mini Reese's cup pressed into each.",
   "cuisine": "American",
   "type": "Cookie",
   "uploaded_by": null,
   "tags": [
+   "chocolate",
    "peanut butter",
    "sea level"
   ],
   "total_time": "",
-  "photo": null,
+  "photo": "images/peanut-butter-temptations-dish.jpg",
   "added": "2026-12-02",
-  "search": "peanut butter temptations peanut butter cookies baked in mini muffin tins with a reese's cup pressed in the middle. american cookie  sue traux peanut butter sea level butter peanut butter sugar brown sugar egg vanilla flour baking soda salt"
+  "search": "peanut butter temptations peanut butter cookies baked in mini muffin tins with a mini reese's cup pressed into each. american cookie  sue traux chocolate peanut butter sea level butter peanut butter sugar brown sugar egg vanilla flour baking soda salt"
  },
  {
   "id": "peanut-butter-banana-chocolate-chip-muffins",
   "title": "Peanut Butter Banana Chocolate Chip Muffins",
-  "description": "Banana muffins with peanut butter and milk chocolate chips and a round, crunchy top.",
+  "description": "Banana muffins made with peanut butter and milk chocolate chips.",
   "cuisine": "American",
   "type": "Muffin",
   "uploaded_by": null,
@@ -178,7 +179,7 @@
   "total_time": "",
   "photo": "images/peanut-butter-banana-chocolate-chip-muffins-dish.jpg",
   "added": "2026-12-02",
-  "search": "peanut butter banana chocolate chip muffins banana muffins with peanut butter and milk chocolate chips and a round, crunchy top. american muffin   banana chocolate peanut butter sea level all-purpose flour sugar packed brown sugar salt baking powder cinnamon large, ripe bananas milk peanut butter canola oil vanilla large egg milk chocolate chips"
+  "search": "peanut butter banana chocolate chip muffins banana muffins made with peanut butter and milk chocolate chips. american muffin   banana chocolate peanut butter sea level all-purpose flour sugar brown sugar salt baking powder cinnamon large ripe bananas milk peanut butter canola oil vanilla large egg milk chocolate chips"
  },
  {
   "id": "lemon-crinkle-cookies",
@@ -368,22 +369,22 @@
  {
   "id": "roasted-garlic-tzatziki",
   "title": "Roasted Garlic Tzatziki",
-  "description": "A creamy dip made with roasted garlic, yogurt, cucumber, and herbs.",
+  "description": "A Greek yogurt sauce with roasted garlic, cucumber, lemon, dill and mint.",
   "cuisine": "Greek",
   "type": "Dip",
   "uploaded_by": null,
   "tags": [
-   "make-ahead"
+   "vegetarian"
   ],
   "total_time": "",
-  "photo": null,
+  "photo": "images/roasted-garlic-tzatziki-dish.jpg",
   "added": "2026-12-01",
-  "search": "roasted garlic tzatziki a creamy dip made with roasted garlic, yogurt, cucumber, and herbs. greek dip   make-ahead small head garlic, unpeeled extra-virgin olive oil plain full-fat greek yogurt juice of 1 lemon persian cucumber or zucchini chopped fresh dill chopped fresh mint kosher salt and freshly ground pepper"
+  "search": "roasted garlic tzatziki a greek yogurt sauce with roasted garlic, cucumber, lemon, dill and mint. greek dip   vegetarian garlic extra-virgin olive oil plain full-fat greek yogurt lemon small persian cucumber or zucchini fresh dill fresh mint kosher salt and freshly ground pepper"
  },
  {
   "id": "one-pot-jambalaya",
   "title": "One Pot Jambalaya",
-  "description": "A one-pot jambalaya made with chicken andouille sausage, rice, vegetables, and Cajun spices.",
+  "description": "Andouille sausage, chicken and rice cooked together in one skillet with tomatoes and Cajun seasoning.",
   "cuisine": "Cajun",
   "type": "Main",
   "uploaded_by": null,
@@ -393,26 +394,25 @@
    "rice"
   ],
   "total_time": "",
-  "photo": null,
+  "photo": "images/one-pot-jambalaya-dish.jpg",
   "added": "2026-12-01",
-  "search": "one pot jambalaya a one-pot jambalaya made with chicken andouille sausage, rice, vegetables, and cajun spices. cajun main   chicken one-pan rice oil, (vegetable or canola oil) andouille sausage* boneless skinless chicken breasts, all-purpose flour butter yellow or white onion, green onions, garlic, celery, green bell pepper, dried basil cajun seasoning kosher salt fresh ground black pepper cayenne pepper, diced tomatoes low-sodium chicken broth long-grain white rice"
+  "search": "one pot jambalaya andouille sausage, chicken and rice cooked together in one skillet with tomatoes and cajun seasoning. cajun main   chicken one-pan rice oil andouille sausage boneless skinless chicken breasts all-purpose flour butter yellow or white onion green onions garlic ribs celery green bell pepper dried basil cajun seasoning kosher salt fresh ground black pepper cayenne pepper diced tomatoes low-sodium chicken broth long-grain white rice"
  },
  {
   "id": "olive-garden-alfredo-sauce",
   "title": "Olive Garden Alfredo Sauce",
-  "description": "A copycat recipe for Olive Garden alfredo sauce made with heavy cream, butter, and parmesan cheese.",
+  "description": "A copycat Alfredo sauce made with heavy cream, butter, cream cheese and Parmesan.",
   "cuisine": "Italian",
   "type": "Sauce",
   "uploaded_by": null,
   "tags": [
    "copycat",
-   "pasta",
    "quick"
   ],
-  "total_time": "10 minutes",
+  "total_time": "10 min",
   "photo": "images/olive-garden-alfredo-sauce-dish.jpg",
   "added": "2026-12-01",
-  "search": "olive garden alfredo sauce a copycat recipe for olive garden alfredo sauce made with heavy cream, butter, and parmesan cheese. italian sauce   copycat pasta quick heavy cream butter cream cheese fresh parmesan cheese garlic powder salt and pepper"
+  "search": "olive garden alfredo sauce a copycat alfredo sauce made with heavy cream, butter, cream cheese and parmesan. italian sauce   copycat quick heavy cream butter cream cheese fresh parmesan cheese garlic powder salt and pepper"
  },
  {
   "id": "chocolate-chip-cookies",
@@ -566,18 +566,19 @@
  {
   "id": "beef-with-broccoli",
   "title": "Beef with Broccoli",
-  "description": "Thinly sliced steak stir-fried with broccoli and ginger in a soy sauce and sherry marinade.",
+  "description": "Thin strips of rump steak stir-fried with broccoli and ginger in a soy sauce mixture.",
   "cuisine": "Chinese",
   "type": "Main",
   "uploaded_by": null,
   "tags": [
    "beef",
+   "quick",
    "stir-fry"
   ],
   "total_time": "",
   "photo": "images/beef-with-broccoli-dish.jpg",
   "added": "2026-11-30",
-  "search": "beef with broccoli thinly sliced steak stir-fried with broccoli and ginger in a soy sauce and sherry marinade. chinese main   beef stir-fry rump steak dark soy sauce cornstarch dry sherry sugar fresh broccoli piece ginger oil salt and pepper"
+  "search": "beef with broccoli thin strips of rump steak stir-fried with broccoli and ginger in a soy sauce mixture. chinese main   beef quick stir-fry rump steak dark soy sauce cornstarch dry sherry sugar fresh broccoli ginger oil salt and pepper"
  },
  {
   "id": "spicy-stir-fried-chicken-and-shredded-brussels-bowls",

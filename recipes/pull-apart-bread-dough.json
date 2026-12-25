@@ -1,14 +1,14 @@
 {
   "id": "pull-apart-bread-dough",
   "title": "Pull-Apart Bread Dough",
-  "description": "Enriched, overnight-rested dough that is the base for pull-apart breads.",
+  "description": "A soft, buttery yeast dough with honey and eggs, folded as it rises and chilled overnight.",
   "cuisine": "American",
-  "type": "Bread dough",
+  "type": "Bread",
   "uploaded_by": null,
   "author": "",
-  "source": "Cookbook page (p. 95)",
+  "source": "Cookbook, recipe 95",
   "source_url": null,
-  "yield": "about 2 lbs [910 g] of dough",
+  "yield": "About 2 lb of dough",
   "prep_time": "",
   "cook_time": "",
   "total_time": "",
@@ -25,8 +25,8 @@
         {
           "amount": "1/2",
           "unit": "cup",
-          "item": "[120 g] warm milk (100 to 110°F [35 to 42°C])",
-          "note": ""
+          "item": "warm milk",
+          "note": "120 g; 100 to 110°F (35 to 42°C)"
         },
         {
           "amount": "2",
@@ -62,13 +62,13 @@
           "amount": "3",
           "unit": "cup",
           "item": "plus 2 tbsp all-purpose flour",
-          "note": "[444 g], plus more for dusting"
+          "note": "444 g, plus more for dusting"
         },
         {
           "amount": "8",
           "unit": "tbsp",
           "item": "unsalted butter",
-          "note": "[1 stick or 113 g], cut into 8 pieces, at room temperature"
+          "note": "1 stick or 113 g, cut into 8 pieces, at room temperature"
         }
       ]
     }
@@ -77,21 +77,25 @@
     {
       "section": "",
       "steps": [
-        "Grease a large bowl. In the bowl of a stand mixer fitted with a paddle, combine the milk and yeast on low speed. Let sit until the yeast has dissolved, about 5 minutes.",
-        "Add the eggs, honey, granulated sugar, and salt and mix until well combined.",
+        "Grease a large bowl.",
+        "In the bowl of a stand mixer fitted with a paddle, combine the milk and yeast on low speed. Let sit until the yeast has dissolved, about 5 minutes.",
+        "Add the eggs, honey, granulated sugar and salt and mix until well combined.",
         "Add the flour, mixing on low speed until incorporated, 1 to 2 minutes.",
         "Add the butter, one piece at a time. When all the butter has been added, increase the speed to medium and beat the butter into the dough until all the little butter pieces are incorporated, 1 minute.",
         "Transfer the dough to the prepared bowl. The dough will be very sticky and you will need a spatula to scrape the dough into the bowl.",
-        "Cover the bowl with plastic wrap and let the dough rise for 30 minutes. Remove the plastic wrap and place your fingers or a spatula underneath the dough to gently pull the dough up and fold it over itself. Give the bowl a quarter turn and fold the dough over again. Repeat six to eight more times, until all the dough has been folded over on itself.",
-        "Cover the bowl with plastic wrap and let the dough rise for 30 minutes. Repeat this series of folding the dough three more times, every 30 minutes, for a rise time of 2 hours.",
+        "Cover the bowl with plastic wrap and let the dough rise for 30 minutes.",
+        "Remove the plastic wrap and place your fingers or a spatula underneath the dough to gently pull the dough up and fold it over itself. Give the bowl a quarter turn and fold the dough over again.",
+        "Repeat six to eight more times, until all the dough has been folded over on itself (see how-to photos, page 267).",
+        "Cover the bowl with plastic wrap and let the dough rise for 30 minutes.",
+        "Repeat this series of folding the dough three more times, every 30 minutes, for a rise time of 2 hours.",
         "Tightly cover the bowl with plastic wrap and refrigerate overnight or up to 3 days."
       ]
     }
   ],
   "notes": [
-    "Carrot Sweet Dough variation: after the butter is incorporated into the dough, add 1 1/2 cups [150 g] finely grated carrots and mix until well distributed. Proceed with the recipe as written."
+    "Carrot Sweet Dough variation: After the butter is incorporated into the dough, add 1 1/2 cups (150 g) finely grated carrots and mix until well distributed. Proceed with the recipe as written."
   ],
-  "photo": null,
+  "photo": "images/pull-apart-bread-dough-dish.jpg",
   "images": [
     "images/pull-apart-bread-dough.jpg"
   ],
@@ -100,10 +104,15 @@
   ],
   "added": "2026-12-02",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-6",
     "card_last_changed": "2026-12-02",
     "card_last_commit": "Add 21 recipes",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
-  }
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T20:20Z",
+    "pipeline": "ingest.py 4e6c26d",
+    "picture_date": "2026-12-25T20:23Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-6"
+  },
+  "photo_generated": true
 }

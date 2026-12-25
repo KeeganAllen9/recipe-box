@@ -1,21 +1,20 @@
 {
   "id": "olive-garden-alfredo-sauce",
   "title": "Olive Garden Alfredo Sauce",
-  "description": "A copycat recipe for Olive Garden alfredo sauce made with heavy cream, butter, and parmesan cheese.",
+  "description": "A copycat Alfredo sauce made with heavy cream, butter, cream cheese and Parmesan.",
   "cuisine": "Italian",
   "type": "Sauce",
   "uploaded_by": null,
   "author": "",
-  "source": "https://fabulesslyfrugal.com/?p=243990",
+  "source": "fabulesslyfrugal.com",
   "source_url": null,
-  "yield": "10 servings",
-  "prep_time": "5 minutes",
-  "cook_time": "",
-  "total_time": "10 minutes",
+  "yield": "Serves 10",
+  "prep_time": "5 min",
+  "cook_time": "5 min",
+  "total_time": "10 min",
   "oven": "",
   "tags": [
     "copycat",
-    "pasta",
     "quick"
   ],
   "ingredients": [
@@ -41,7 +40,7 @@
           "note": ""
         },
         {
-          "amount": "1 to 1",
+          "amount": "1 to 1-1/2",
           "unit": "cup",
           "item": "fresh Parmesan cheese",
           "note": ""
@@ -65,17 +64,17 @@
     {
       "section": "",
       "steps": [
-        "In a saucepan combine heavy cream, butter and cream cheese. Bring to a simmer over medium high heat, then keep it simmering until all is melted and mixed well. Stir often!",
+        "In a saucepan, combine heavy cream, butter and cream cheese. Bring to a simmer over medium-high heat, then keep it simmering until all is melted and mixed well. Stir often.",
         "Right after the mixture comes to a light boil, whisk in the Parmesan cheese and garlic powder.",
-        "Simmer this for 5-10 minutes on medium-low heat, just until it thickens enough to coat a spoon.",
+        "Simmer for 5-10 minutes on medium-low heat, just until it thickens enough to coat a spoon.",
         "Salt and pepper to taste.",
         "Serve over hot pasta, in place of red pizza sauce, or for dipping. It's great with grilled chicken or shrimp too."
       ]
     }
   ],
   "notes": [
-    "If the sauce seems to seperate, whisk rapidly on low heat to incorporate the fat back into the cream.",
-    "If you find your sauce isn't thick enough, be sure to let the sauce boil for a moment before you add the cheese!"
+    "If the sauce seems to separate, whisk rapidly on low heat to incorporate the fat back into the cream.",
+    "If your sauce isn't thick enough, be sure to let the sauce boil for a moment before you add the cheese."
   ],
   "photo": "images/olive-garden-alfredo-sauce-dish.jpg",
   "images": [
@@ -87,11 +86,13 @@
   "added": "2026-12-01",
   "photo_raw": "images/olive-garden-alfredo-sauce-dish-raw.jpg",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-6",
     "card_last_changed": "2026-12-01",
     "card_last_commit": "Add Olive Garden Alfredo Sauce",
     "picture_by": "photo from the original, AI touch-up on the desktop (details not recorded)",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T20:18Z",
+    "pipeline": "ingest.py 4e6c26d"
   }
 }

@@ -1,20 +1,20 @@
 {
   "id": "roasted-garlic-tzatziki",
   "title": "Roasted Garlic Tzatziki",
-  "description": "A creamy dip made with roasted garlic, yogurt, cucumber, and herbs.",
+  "description": "A Greek yogurt sauce with roasted garlic, cucumber, lemon, dill and mint.",
   "cuisine": "Greek",
   "type": "Dip",
   "uploaded_by": null,
   "author": "",
-  "source": "Half Baked Harvest Cookbook",
+  "source": "Half Baked Harvest Cookbook, page 136",
   "source_url": null,
-  "yield": "1½ cups",
+  "yield": "1 1/2 cups",
   "prep_time": "",
   "cook_time": "",
   "total_time": "",
   "oven": "425°F",
   "tags": [
-    "make-ahead"
+    "vegetarian"
   ],
   "ingredients": [
     {
@@ -22,9 +22,9 @@
       "items": [
         {
           "amount": "1",
-          "unit": "",
-          "item": "small head garlic, unpeeled",
-          "note": ""
+          "unit": "head",
+          "item": "garlic",
+          "note": "small, unpeeled"
         },
         {
           "amount": "3",
@@ -33,40 +33,40 @@
           "note": ""
         },
         {
-          "amount": "1",
+          "amount": "1 1/2",
           "unit": "cup",
           "item": "plain full-fat Greek yogurt",
           "note": ""
         },
         {
-          "amount": "",
+          "amount": "1",
           "unit": "",
-          "item": "juice of 1 lemon",
-          "note": ""
+          "item": "lemon",
+          "note": "juice of"
         },
         {
           "amount": "1",
-          "unit": "small",
-          "item": "persian cucumber or zucchini",
+          "unit": "",
+          "item": "small Persian cucumber or zucchini",
           "note": "diced or shredded"
         },
         {
-          "amount": "1½",
+          "amount": "1 1/2",
           "unit": "tbsp",
-          "item": "chopped fresh dill",
-          "note": ""
+          "item": "fresh dill",
+          "note": "chopped"
         },
         {
           "amount": "1",
           "unit": "tbsp",
-          "item": "chopped fresh mint",
-          "note": ""
+          "item": "fresh mint",
+          "note": "chopped"
         },
         {
           "amount": "",
           "unit": "",
           "item": "kosher salt and freshly ground pepper",
-          "note": "to taste"
+          "note": ""
         }
       ]
     }
@@ -76,15 +76,18 @@
       "section": "",
       "steps": [
         "Preheat the oven to 425°F.",
-        "Chop off the top portion of the garlic head to reveal the cloves. Peel any excess papery skin off the garlic, making sure to keep the bulb together. Place the bulb on a piece of aluminum foil large enough to encase the whole bulb and pour about 1 teaspoon of the olive oil on top. Cover with the foil to make a pouch and place in the oven directly on a rack. Roast for about 45 minutes, or until the garlic is golden brown and soft. Remove the pouch from the oven, open, and let the garlic cool for 5 minutes. Squeeze the cloves out of their papery skins into a bowl and mash well with a fork.",
-        "Spoon half the mashed roasted garlic—or more or less depending on your preference—into a bowl. Add the remaining olive oil, the yogurt, lemon juice, cucumber, dill, and mint and stir well to combine. Taste and season with salt and pepper as needed. Store, covered, in the fridge for up to 3 days."
+        "Chop off the top portion of the garlic head to reveal the cloves. Peel any excess papery skin off the garlic, making sure to keep the bulb together.",
+        "Place the bulb on a piece of aluminum foil large enough to encase the whole bulb and pour about 1 teaspoon of the olive oil on top. Cover with the foil to make a pouch and place in the oven directly on a rack.",
+        "Roast for about 45 minutes, or until the garlic is golden brown and soft.",
+        "Remove the pouch from the oven, open, and let the garlic cool for 5 minutes. Squeeze the cloves out of their papery skins into a bowl and mash well with a fork.",
+        "Spoon half the mashed roasted garlic, or more or less depending on your preference, into a bowl. Add the remaining olive oil, the yogurt, lemon juice, cucumber, dill and mint and stir well to combine.",
+        "Taste and season with salt and pepper as needed.",
+        "Store, covered, in the fridge for up to 3 days."
       ]
     }
   ],
-  "notes": [
-    "Store, covered, in the fridge for up to 3 days."
-  ],
-  "photo": null,
+  "notes": [],
+  "photo": "images/roasted-garlic-tzatziki-dish.jpg",
   "images": [
     "images/roasted-garlic-tzatziki.jpg"
   ],
@@ -93,10 +96,15 @@
   ],
   "added": "2026-12-01",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-6",
     "card_last_changed": "2026-12-01",
     "card_last_commit": "Add 4 recipes",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
-  }
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T20:20Z",
+    "pipeline": "ingest.py 4e6c26d",
+    "picture_date": "2026-12-25T20:23Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-6"
+  },
+  "photo_generated": true
 }

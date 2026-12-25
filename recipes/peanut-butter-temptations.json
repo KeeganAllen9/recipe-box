@@ -1,19 +1,20 @@
 {
   "id": "peanut-butter-temptations",
   "title": "Peanut Butter Temptations",
-  "description": "Peanut butter cookies baked in mini muffin tins with a Reese's cup pressed in the middle.",
+  "description": "Peanut butter cookies baked in mini muffin tins with a mini Reese's cup pressed into each.",
   "cuisine": "American",
   "type": "Cookie",
   "uploaded_by": null,
   "author": "Sue Traux",
-  "source": "Cookbook page",
+  "source": "Cookbook, page 212",
   "source_url": null,
   "yield": "48 cookies",
   "prep_time": "",
-  "cook_time": "",
+  "cook_time": "8-10 min",
   "total_time": "",
-  "oven": "375°",
+  "oven": "375°F",
   "tags": [
+    "chocolate",
     "peanut butter",
     "sea level"
   ],
@@ -82,22 +83,18 @@
     {
       "section": "",
       "steps": [
-        "Preheat oven to 375°.",
-        "Cream together butter, peanut butter, sugar and brown sugar.",
-        "Beat in egg and vanilla.",
-        "In large mixing bowl mix flour, baking soda and salt.",
-        "Mix in creamed ingredients.",
-        "Shape dough into 1\" balls.",
-        "Place in ungreased mini muffin tins.",
-        "Bake 8-10 minutes.",
-        "Remove from oven immediately.",
-        "Press a mini Reeses cup into each until only the top shows.",
-        "Let set awhile before removing from tins."
+        "Preheat oven to 375°F.",
+        "Cream together the butter, peanut butter, sugar and brown sugar. Beat in the egg and vanilla.",
+        "In a large mixing bowl, mix the flour, baking soda and salt. Mix in the creamed ingredients.",
+        "Shape the dough into 1-inch balls. Place in ungreased mini muffin tins.",
+        "Bake for 8-10 minutes. Remove from the oven.",
+        "Immediately press a mini Reese's cup into each until only the top shows.",
+        "Let set awhile before removing from the tins."
       ]
     }
   ],
   "notes": [],
-  "photo": null,
+  "photo": "images/peanut-butter-temptations-dish.jpg",
   "images": [
     "images/peanut-butter-temptations.jpg"
   ],
@@ -106,10 +103,15 @@
   ],
   "added": "2026-12-02",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-6",
     "card_last_changed": "2026-12-02",
     "card_last_commit": "Add 21 recipes",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
-  }
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T20:20Z",
+    "pipeline": "ingest.py 4e6c26d",
+    "picture_date": "2026-12-25T20:23Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-6"
+  },
+  "photo_generated": true
 }
