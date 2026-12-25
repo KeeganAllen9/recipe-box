@@ -1,21 +1,22 @@
 {
   "id": "elevated-christmas-morning-cinnamon-rolls",
   "title": "Elevated Christmas Morning Cinnamon Rolls",
-  "description": "Canned cinnamon rolls baked in heavy cream with a cinnamon brown sugar butter topping.",
+  "description": "Canned cinnamon rolls baked in heavy cream with a buttery brown sugar and cinnamon topping, for an easy Christmas morning breakfast.",
   "cuisine": "American",
   "type": "Breakfast",
   "uploaded_by": null,
-  "author": "",
+  "author": "carolinegiles",
   "source": "Instagram",
   "source_url": null,
   "yield": "",
   "prep_time": "",
-  "cook_time": "",
+  "cook_time": "30 min",
   "total_time": "",
   "oven": "350°F",
   "tags": [
     "cinnamon",
-    "holiday"
+    "holiday",
+    "quick"
   ],
   "ingredients": [
     {
@@ -25,7 +26,7 @@
           "amount": "1",
           "unit": "can",
           "item": "pillsbury Grands cinnamon rolls",
-          "note": ""
+          "note": "with their icing"
         },
         {
           "amount": "1/2",
@@ -58,8 +59,8 @@
     {
       "section": "",
       "steps": [
-        "Pour the heavy cream over the rolls.",
-        "Mix the butter, brown sugar, and cinnamon, and pour on top.",
+        "Place the cinnamon rolls in a baking dish and pour the heavy cream over the rolls.",
+        "Mix the butter, brown sugar and cinnamon and pour on top.",
         "Cover with parchment and foil and bake at 350°F for 25 minutes.",
         "Uncover and bake 5 more minutes.",
         "Add the icing and enjoy."
@@ -79,11 +80,13 @@
   ],
   "added": "2026-12-14",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-5",
     "card_last_changed": "2026-12-14",
     "card_last_commit": "Add Elevated Christmas Morning Cinnamon Rolls",
     "picture_by": "photo from the original (details not recorded)",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T18:06Z",
+    "pipeline": "ingest.py 643cb31"
   }
 }

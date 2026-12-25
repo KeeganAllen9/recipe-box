@@ -1,12 +1,12 @@
 {
   "id": "cinnamon-roll-cheesecake",
   "title": "Cinnamon Roll Cheesecake",
-  "description": "A mash-up of cinnamon rolls and cheesecake, with a graham crust, a brown sugar cinnamon swirl and cream cheese frosting.",
+  "description": "A mash-up of warm cinnamon rolls and cheesecake: a graham crust, a cinnamon-brown sugar swirled filling and cream cheese frosting.",
   "cuisine": "American",
   "type": "Cheesecake",
   "uploaded_by": null,
   "author": "",
-  "source": "Magazine page",
+  "source": "Taste of Home, Fall 2025, p. 63",
   "source_url": null,
   "yield": "16 servings",
   "prep_time": "50 min + cooling",
@@ -39,17 +39,11 @@
           "unit": "tbsp",
           "item": "butter",
           "note": "melted"
-        },
-        {
-          "amount": "1/8",
-          "unit": "tsp",
-          "item": "salt",
-          "note": ""
         }
       ]
     },
     {
-      "section": "CINNAMON SWIRL",
+      "section": "Cinnamon Swirl",
       "items": [
         {
           "amount": "3/4",
@@ -78,13 +72,13 @@
       ]
     },
     {
-      "section": "FILLING",
+      "section": "Filling",
       "items": [
         {
           "amount": "4",
           "unit": "package",
-          "item": "(8 oz. each) cream cheese",
-          "note": "softened"
+          "item": "cream cheese",
+          "note": "8 oz each, softened"
         },
         {
           "amount": "1",
@@ -125,7 +119,7 @@
       ]
     },
     {
-      "section": "CREAM CHEESE FROSTING",
+      "section": "Cream Cheese Frosting",
       "items": [
         {
           "amount": "4",
@@ -170,17 +164,23 @@
     {
       "section": "",
       "steps": [
-        "Preheat the oven to 325°F. Place a greased 9-in. springform pan on a double thickness of heavy-duty foil (about 18 in. square). Wrap the foil securely around pan. Place on a baking sheet.",
-        "In a small bowl, mix cracker crumbs and sugar; stir in butter. Press onto bottom and 1 in. up side of a greased 9-in. springform pan. Place pan on a baking sheet. Bake for 12 minutes. Cool on a wire rack.",
-        "In a small bowl, whisk together brown sugar, flour, butter and cinnamon until well combined; set aside.",
-        "In a large bowl, beat cream cheese and sugars until smooth. Beat in sour cream, vanilla and salt. Add eggs; beat on low speed just until blended. Pour half the cheesecake mixture over crust. Sprinkle with the reserved brown sugar mixture; cut through batter with a knife to swirl. Repeat with the remaining cheesecake batter and brown sugar mixture. Place springform pan in a larger baking pan; add 1 in. hot water to larger pan.",
-        "Bake until center is just set and top appears dull, 55-60 minutes. Turn oven off; open the oven door. Let cheesecake sit 30 minutes or until the center is set. Remove springform pan from water bath. Cool cheesecake on a wire rack up to 1 hour. Refrigerate overnight, covering when completely cooled.",
-        "To make the cream cheese frosting, in a large bowl, beat cream cheese, butter, vanilla extract and salt over medium speed until fluffy, 2-3 minutes. Gradually beat in confectioners' sugar until smooth.",
-        "Remove rim from pan. Top cheesecake with frosting; dust with cinnamon."
+        "Preheat the oven to 325°F. Place a greased 9-in. springform pan on a double thickness of heavy-duty foil (about 18 in. square). Wrap the foil securely around the pan. Place on a baking sheet.",
+        "In a small bowl, mix the cracker crumbs and sugar; stir in the butter. Press onto the bottom and 1 in. up the side of the greased springform pan. Place the pan on a baking sheet. Bake for 12 minutes. Cool on a wire rack.",
+        "In a small bowl, whisk together the brown sugar, flour, butter and cinnamon until well combined; set aside.",
+        "In a large bowl, beat the cream cheese and sugars until smooth. Beat in the sour cream, vanilla and salt. Add the eggs; beat on low speed just until blended.",
+        "Pour half the cheesecake mixture over the crust. Sprinkle with the reserved brown sugar mixture; cut through the batter with a knife to swirl. Repeat with the remaining cheesecake batter and brown sugar mixture.",
+        "Place the springform pan in a larger baking pan; add 1 in. hot water to the larger pan.",
+        "Bake until the center is just set and the top appears dull, 55-60 minutes. Turn the oven off; open the oven door. Let the cheesecake sit 30 minutes or until the center is set.",
+        "Remove the springform pan from the water bath. Cool the cheesecake on a wire rack up to 1 hour. Refrigerate overnight, covering when completely cooled.",
+        "To make the cream cheese frosting, in a large bowl, beat the cream cheese, butter, vanilla extract and salt over medium speed until fluffy, 2-3 minutes. Gradually beat in the confectioners' sugar until smooth.",
+        "Remove the rim from the pan. Top the cheesecake with frosting; dust with cinnamon."
       ]
     }
   ],
-  "notes": [],
+  "notes": [
+    "For a little more flair, put the frosting in a pastry bag and create a design on top of the cheesecake.",
+    "Per piece: 585 calories, 36 g fat, 62 g carbohydrates, 7 g protein, 398 mg sodium."
+  ],
   "photo": "images/cinnamon-roll-cheesecake-dish.jpg",
   "images": [
     "images/cinnamon-roll-cheesecake.jpg"
@@ -191,11 +191,13 @@
   "added": "2026-12-02",
   "photo_raw": "images/cinnamon-roll-cheesecake-dish-raw.jpg",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-5",
     "card_last_changed": "2026-12-02",
     "card_last_commit": "Add 21 recipes",
     "picture_by": "photo from the original, AI touch-up on the desktop (details not recorded)",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T18:03Z",
+    "pipeline": "ingest.py 643cb31"
   }
 }

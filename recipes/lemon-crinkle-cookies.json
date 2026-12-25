@@ -1,7 +1,7 @@
 {
   "id": "lemon-crinkle-cookies",
   "title": "Lemon Crinkle Cookies",
-  "description": "Soft lemon cookies rolled in powdered sugar so they crack into a crinkled top as they bake.",
+  "description": "Soft lemon cookies with zest and fresh juice, rolled in powdered sugar so they crinkle as they bake.",
   "cuisine": "American",
   "type": "Cookie",
   "uploaded_by": null,
@@ -10,7 +10,7 @@
   "source_url": null,
   "yield": "2-3 dozen",
   "prep_time": "",
-  "cook_time": "",
+  "cook_time": "9-11 min",
   "total_time": "",
   "oven": "350°F",
   "tags": [
@@ -76,7 +76,7 @@
           "note": ""
         },
         {
-          "amount": "1-1/2",
+          "amount": "1 1/2",
           "unit": "cup",
           "item": "all-purpose flour",
           "note": ""
@@ -85,7 +85,7 @@
           "amount": "1/2",
           "unit": "cup",
           "item": "powdered sugar",
-          "note": ""
+          "note": "for rolling"
         }
       ]
     }
@@ -94,11 +94,12 @@
     {
       "section": "",
       "steps": [
-        "Preheat oven to 350 degrees. Grease light colored baking sheets with non-stick cooking spray and set aside.",
-        "In a large bowl, cream butter and sugar together until light and fluffy. Whip in vanilla, egg, lemon zest, and juice. Scrape sides and mix again.",
-        "Stir in all dry ingredients slowly until just combined, excluding the powdered sugar. Scrape sides of bowl and mix again briefly.",
-        "Pour powdered sugar onto a large plate. Roll a heaping teaspoon of dough into a ball and roll in powdered sugar. Place on baking sheet and repeat with remaining dough.",
-        "Bake for 9-11 minutes or until bottoms begin to barely brown and cookies look matte {not melty or shiny}. Remove from oven and cool cookies about 3 minutes before transferring to cooling rack."
+        "Preheat the oven to 350°F. Grease light colored baking sheets with non-stick cooking spray and set aside.",
+        "In a large bowl, cream the butter and sugar together until light and fluffy. Whip in the vanilla, egg, lemon zest and juice. Scrape the sides and mix again.",
+        "Stir in all the dry ingredients slowly until just combined, excluding the powdered sugar. Scrape the sides of the bowl and mix again briefly.",
+        "Pour the powdered sugar onto a large plate. Roll a heaping teaspoon of dough into a ball and roll in the powdered sugar. Place on the baking sheet and repeat with the remaining dough.",
+        "Bake for 9-11 minutes or until the bottoms begin to barely brown and the cookies look matte (not melty or shiny).",
+        "Remove from the oven and cool the cookies about 3 minutes before transferring to a cooling rack."
       ]
     }
   ],
@@ -113,12 +114,14 @@
   "added": "2026-12-02",
   "photo_generated": true,
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-5",
     "card_last_changed": "2026-12-25",
     "card_last_commit": "Add 1 dish picture",
     "picture_date": "2026-12-25T06:47Z",
     "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-5",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T18:08Z",
+    "pipeline": "ingest.py 643cb31"
   }
 }

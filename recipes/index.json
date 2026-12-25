@@ -2,18 +2,19 @@
  {
   "id": "elevated-christmas-morning-cinnamon-rolls",
   "title": "Elevated Christmas Morning Cinnamon Rolls",
-  "description": "Canned cinnamon rolls baked in heavy cream with a cinnamon brown sugar butter topping.",
+  "description": "Canned cinnamon rolls baked in heavy cream with a buttery brown sugar and cinnamon topping, for an easy Christmas morning breakfast.",
   "cuisine": "American",
   "type": "Breakfast",
   "uploaded_by": null,
   "tags": [
    "cinnamon",
-   "holiday"
+   "holiday",
+   "quick"
   ],
   "total_time": "",
   "photo": "images/elevated-christmas-morning-cinnamon-rolls-dish.jpg",
   "added": "2026-12-14",
-  "search": "elevated christmas morning cinnamon rolls canned cinnamon rolls baked in heavy cream with a cinnamon brown sugar butter topping. american breakfast   cinnamon holiday pillsbury grands cinnamon rolls heavy cream butter brown sugar cinnamon"
+  "search": "elevated christmas morning cinnamon rolls canned cinnamon rolls baked in heavy cream with a buttery brown sugar and cinnamon topping, for an easy christmas morning breakfast. american breakfast  carolinegiles cinnamon holiday quick pillsbury grands cinnamon rolls heavy cream butter brown sugar cinnamon"
  },
  {
   "id": "traditional-cheesecake",
@@ -182,7 +183,7 @@
  {
   "id": "lemon-crinkle-cookies",
   "title": "Lemon Crinkle Cookies",
-  "description": "Soft lemon cookies rolled in powdered sugar so they crack into a crinkled top as they bake.",
+  "description": "Soft lemon cookies with zest and fresh juice, rolled in powdered sugar so they crinkle as they bake.",
   "cuisine": "American",
   "type": "Cookie",
   "uploaded_by": null,
@@ -193,44 +194,44 @@
   "total_time": "",
   "photo": "images/lemon-crinkle-cookies-dish.jpg",
   "added": "2026-12-02",
-  "search": "lemon crinkle cookies soft lemon cookies rolled in powdered sugar so they crack into a crinkled top as they bake. american cookie   lemon sea level butter granulated sugar vanilla extract whole egg lemon zest fresh lemon juice salt baking powder baking soda all-purpose flour powdered sugar"
+  "search": "lemon crinkle cookies soft lemon cookies with zest and fresh juice, rolled in powdered sugar so they crinkle as they bake. american cookie   lemon sea level butter granulated sugar vanilla extract whole egg lemon zest fresh lemon juice salt baking powder baking soda all-purpose flour powdered sugar"
  },
  {
   "id": "instant-pot-chicken-taco-bowls",
   "title": "Instant Pot Chicken Taco Bowls",
-  "description": "An all-in-one Instant Pot dinner of rice, black beans, corn, salsa and chicken with taco seasoning.",
-  "cuisine": "Mexican",
-  "type": "Rice Bowl",
+  "description": "An all-in-one dinner: chicken, rice, black beans, corn, salsa and taco seasoning cooked together in the Instant Pot.",
+  "cuisine": "Mexican-American",
+  "type": "Main dish",
   "uploaded_by": null,
   "tags": [
    "chicken",
    "instant pot",
    "rice"
   ],
-  "total_time": "25 mins",
+  "total_time": "25 min",
   "photo": "images/instant-pot-chicken-taco-bowls-dish.jpg",
   "added": "2026-12-02",
-  "search": "instant pot chicken taco bowls an all-in-one instant pot dinner of rice, black beans, corn, salsa and chicken with taco seasoning. mexican rice bowl  lauren allen chicken instant pot rice low-sodium chicken broth boneless skinless chicken breasts packet taco seasoning can black beans corn salsa long grain white rice shredded cheese sour cream cilantro avocado tortillas lettuce green onion"
+  "search": "instant pot chicken taco bowls an all-in-one dinner: chicken, rice, black beans, corn, salsa and taco seasoning cooked together in the instant pot. mexican-american main dish  lauren allen chicken instant pot rice low-sodium chicken broth boneless skinless chicken breasts taco seasoning can black beans corn salsa long grain white rice cheese fresh cilantro avocado green onion sour cream lettuce tortillas"
  },
  {
   "id": "gyros-with-roasted-garlic-tzatziki-and-feta-fries",
   "title": "Gyros with Roasted Garlic Tzatziki and Feta Fries",
-  "description": "Marinated oven-roasted chicken stuffed into warm pitas with garlicky feta fries, tzatziki, pickled red onions and radishes.",
+  "description": "Marinated roasted chicken stuffed into warm pitas with tzatziki, pickled red onions and radishes, served with garlicky baked feta fries.",
   "cuisine": "Greek",
-  "type": "Sandwich",
+  "type": "Main dish",
   "uploaded_by": null,
   "tags": [
    "chicken"
   ],
   "total_time": "",
-  "photo": null,
+  "photo": "images/gyros-with-roasted-garlic-tzatziki-and-feta-fries-dish.jpg",
   "added": "2026-12-02",
-  "search": "gyros with roasted garlic tzatziki and feta fries marinated oven-roasted chicken stuffed into warm pitas with garlicky feta fries, tzatziki, pickled red onions and radishes. greek sandwich   chicken plain full-fat greek yogurt extra-virgin olive oil fresh lemon juice garlic cloves smoked paprika chopped fresh oregano kosher salt and freshly ground pepper boneless, skinless chicken breast extra-virgin olive oil garlic cloves chopped fresh oregano to 1 tsp cayenne kosher salt and freshly ground pepper medium russet potatoes crumbled feta cheese to 6 fresh pitas roasted garlic tzatziki pickled red onions sliced radishes"
+  "search": "gyros with roasted garlic tzatziki and feta fries marinated roasted chicken stuffed into warm pitas with tzatziki, pickled red onions and radishes, served with garlicky baked feta fries. greek main dish   chicken plain full-fat greek yogurt extra-virgin olive oil fresh lemon juice garlic cloves smoked paprika fresh oregano kosher salt and freshly ground pepper boneless, skinless chicken breast extra-virgin olive oil garlic cloves fresh oregano cayenne kosher salt and freshly ground pepper medium russet potatoes crumbled feta cheese fresh pitas roasted garlic tzatziki pickled red onions sliced radishes"
  },
  {
   "id": "cowboy-cookies",
   "title": "Cowboy Cookies",
-  "description": "Oatmeal cookies with chocolate chips or M&M's, dropped by the teaspoon.",
+  "description": "Oatmeal cookies made with shortening and loaded with chocolate chips or M&M's.",
   "cuisine": "American",
   "type": "Cookie",
   "uploaded_by": null,
@@ -240,14 +241,14 @@
    "sea level"
   ],
   "total_time": "",
-  "photo": null,
+  "photo": "images/cowboy-cookies-dish.jpg",
   "added": "2026-12-02",
-  "search": "cowboy cookies oatmeal cookies with chocolate chips or m&m's, dropped by the teaspoon. american cookie  colleen heimes chocolate oats sea level shortening white sugar brown sugar eggs flour bag chocolate chips or m & m's salt baking powder oatmeal vanilla baking soda"
+  "search": "cowboy cookies oatmeal cookies made with shortening and loaded with chocolate chips or m&m's. american cookie  colleen heimes chocolate oats sea level shortening white sugar brown sugar eggs flour chocolate chips or m&m's salt baking powder oatmeal vanilla baking soda"
  },
  {
   "id": "cinnamon-roll-cheesecake",
   "title": "Cinnamon Roll Cheesecake",
-  "description": "A mash-up of cinnamon rolls and cheesecake, with a graham crust, a brown sugar cinnamon swirl and cream cheese frosting.",
+  "description": "A mash-up of warm cinnamon rolls and cheesecake: a graham crust, a cinnamon-brown sugar swirled filling and cream cheese frosting.",
   "cuisine": "American",
   "type": "Cheesecake",
   "uploaded_by": null,
@@ -259,7 +260,7 @@
   "total_time": "",
   "photo": "images/cinnamon-roll-cheesecake-dish.jpg",
   "added": "2026-12-02",
-  "search": "cinnamon roll cheesecake a mash-up of cinnamon rolls and cheesecake, with a graham crust, a brown sugar cinnamon swirl and cream cheese frosting. american cheesecake   cinnamon make-ahead sea level graham cracker crumbs sugar butter salt packed brown sugar all-purpose flour butter ground cinnamon (8 oz. each) cream cheese packed brown sugar sugar sour cream vanilla extract salt large eggs cream cheese butter vanilla extract salt confectioners' sugar ground cinnamon"
+  "search": "cinnamon roll cheesecake a mash-up of warm cinnamon rolls and cheesecake: a graham crust, a cinnamon-brown sugar swirled filling and cream cheese frosting. american cheesecake   cinnamon make-ahead sea level graham cracker crumbs sugar butter packed brown sugar all-purpose flour butter ground cinnamon cream cheese packed brown sugar sugar sour cream vanilla extract salt large eggs cream cheese butter vanilla extract salt confectioners' sugar ground cinnamon"
  },
  {
   "id": "chocolate-peanut-butter-swirl-cookies",
@@ -463,7 +464,7 @@
  {
   "id": "lemon-poppy-seed-muffins",
   "title": "Lemon Poppy Seed Muffins",
-  "description": "Moist lemon poppy seed muffins with a simple syrup glaze.",
+  "description": "Tall, bakery-style lemon poppy seed muffins brushed with a lemon simple syrup while warm.",
   "cuisine": "American",
   "type": "Muffin",
   "uploaded_by": null,
@@ -473,25 +474,26 @@
    "sea level"
   ],
   "total_time": "",
-  "photo": null,
+  "photo": "images/lemon-poppy-seed-muffins-dish.jpg",
   "added": "2026-11-30",
-  "search": "lemon poppy seed muffins moist lemon poppy seed muffins with a simple syrup glaze. american muffin   lemon poppy seed sea level all purpose flour granulated sugar baking powder baking soda salt poppy seeds unsalted butter vegetable oil large eggs sour cream vanilla extract almond extract lemon zest lemon juice milk fresh lemon juice granulated sugar lemon peel"
+  "search": "lemon poppy seed muffins tall, bakery-style lemon poppy seed muffins brushed with a lemon simple syrup while warm. american muffin   lemon poppy seed sea level all purpose flour granulated sugar baking powder baking soda salt poppy seeds unsalted butter vegetable oil large eggs sour cream vanilla extract almond extract lemon zest lemon juice milk fresh lemon juice granulated sugar lemon peel"
  },
  {
   "id": "cinnamon-sugar-biscuit-balls",
   "title": "Cinnamon Sugar Biscuit Balls",
-  "description": "Baked biscuit balls coated in cinnamon sugar and topped with a vanilla glaze.",
+  "description": "Canned biscuit pieces dipped in butter, rolled in cinnamon sugar, baked and topped with a vanilla glaze.",
   "cuisine": "American",
-  "type": "Dessert",
+  "type": "Breakfast",
   "uploaded_by": null,
   "tags": [
    "cinnamon",
+   "quick",
    "sea level"
   ],
   "total_time": "",
-  "photo": null,
+  "photo": "images/cinnamon-sugar-biscuit-balls-dish.jpg",
   "added": "2026-11-30",
-  "search": "cinnamon sugar biscuit balls baked biscuit balls coated in cinnamon sugar and topped with a vanilla glaze. american dessert   cinnamon sea level sugar cinnamon biscuits melted butter powdered sugar milk vanilla"
+  "search": "cinnamon sugar biscuit balls canned biscuit pieces dipped in butter, rolled in cinnamon sugar, baked and topped with a vanilla glaze. american breakfast   cinnamon quick sea level sugar cinnamon biscuits butter powdered sugar milk vanilla"
  },
  {
   "id": "chocolate-peanut-butter-pie",

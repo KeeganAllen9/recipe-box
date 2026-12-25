@@ -1,17 +1,17 @@
 {
   "id": "instant-pot-chicken-taco-bowls",
   "title": "Instant Pot Chicken Taco Bowls",
-  "description": "An all-in-one Instant Pot dinner of rice, black beans, corn, salsa and chicken with taco seasoning.",
-  "cuisine": "Mexican",
-  "type": "Rice Bowl",
+  "description": "An all-in-one dinner: chicken, rice, black beans, corn, salsa and taco seasoning cooked together in the Instant Pot.",
+  "cuisine": "Mexican-American",
+  "type": "Main dish",
   "uploaded_by": null,
   "author": "Lauren Allen",
-  "source": "Tastes Better From Scratch",
+  "source": "tastesbetterfromscratch.com",
   "source_url": null,
   "yield": "6 servings",
-  "prep_time": "5 mins",
-  "cook_time": "20 mins",
-  "total_time": "25 mins",
+  "prep_time": "5 min",
+  "cook_time": "20 min",
+  "total_time": "25 min",
   "oven": "",
   "tags": [
     "chicken",
@@ -36,9 +36,9 @@
         },
         {
           "amount": "1",
-          "unit": "",
-          "item": "packet taco seasoning",
-          "note": "2 T."
+          "unit": "packet",
+          "item": "taco seasoning",
+          "note": "handwritten: 2 tbsp"
         },
         {
           "amount": "15",
@@ -67,13 +67,31 @@
       ]
     },
     {
-      "section": "Toppings:",
+      "section": "Topping ideas",
       "items": [
         {
           "amount": "",
           "unit": "",
-          "item": "shredded cheese",
-          "note": ""
+          "item": "cheese",
+          "note": "shredded"
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "fresh cilantro",
+          "note": "chopped"
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "avocado",
+          "note": "sliced"
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "green onion",
+          "note": "chopped"
         },
         {
           "amount": "",
@@ -84,32 +102,14 @@
         {
           "amount": "",
           "unit": "",
-          "item": "cilantro",
-          "note": ""
-        },
-        {
-          "amount": "",
-          "unit": "",
-          "item": "avocado",
-          "note": ""
+          "item": "lettuce",
+          "note": "handwritten"
         },
         {
           "amount": "",
           "unit": "",
           "item": "tortillas",
-          "note": ""
-        },
-        {
-          "amount": "",
-          "unit": "",
-          "item": "lettuce",
-          "note": ""
-        },
-        {
-          "amount": "",
-          "unit": "",
-          "item": "green onion",
-          "note": "chopped"
+          "note": "handwritten"
         }
       ]
     }
@@ -118,28 +118,25 @@
     {
       "section": "",
       "steps": [
-        "Spray bottom of IP with non-stick cooking spray.",
-        "Add 1/2 cup chicken broth to bottom of IP.",
-        "Add chicken breasts.",
-        "Sprinkle chicken with taco seasoning.",
-        "Add black beans and corn.",
-        "Add salsa.",
-        "Add rice.",
-        "Add remaining 1 cup chicken broth.",
-        "Press rice into the liquid to make sure it's fully submerged.",
-        "Set valve to sealing. Cook on Manual (high pressure) for 8 minutes.",
-        "Allow pressure to naturally release for 12 minutes, then turn to quick release.",
-        "Remove IP lid and gently FLUFF rice with a fork (Don't stir it!).",
-        "Place IP lid back on (with power off) for 5 more minutes to allow rice to rest while you prepare the toppings.",
-        "Slide rice to the side a bit to find the chicken breasts and pull them out. Shred the chicken.",
-        "Add a scoop of rice mixture to a bowl. Top with some shredded chicken, and other desired toppings. Serve with tortillas, if desired."
+        "Spray the bottom of the Instant Pot with non-stick cooking spray.",
+        "Add 1/2 cup chicken broth to the bottom of the pot.",
+        "Add the chicken breasts and sprinkle with the taco seasoning.",
+        "Add the black beans and corn, then the salsa, then the rice.",
+        "Add the remaining 1 cup chicken broth. Press the rice into the liquid to make sure it's fully submerged.",
+        "Set the valve to sealing. Cook on Manual (high pressure) for 8 minutes.",
+        "Allow the pressure to naturally release for 12 minutes, then turn to quick release.",
+        "Remove the lid and gently fluff the rice with a fork (don't stir it!).",
+        "Place the lid back on (with the power off) for 5 more minutes to let the rice rest while you prepare the toppings.",
+        "Slide the rice to the side a bit to find the chicken breasts and pull them out. Shred the chicken.",
+        "Add a scoop of the rice mixture to a bowl. Top with some shredded chicken and other desired toppings. Serve with tortillas, if desired."
       ]
     }
   ],
   "notes": [
-    "Ground beef: saute the meat in the bottom of the Instant Pot before adding the other ingredients.",
-    "*This recipe is for use in a 6 QUART INSTANT POT. If using a larger instant pot, In step 2, add an additional 1/2 cup of chicken broth to the bottom of the pot (1 cup total in step 2).",
-    "For Frozen Chicken: follow directions exactly but use frozen chicken breasts. Cook on Manual (high pressure) for a total of 10 mins, instead of 8 mins it calls for. Then allow the pressure to naturally release for 12 min."
+    "This recipe is for a 6 quart Instant Pot. If using a larger Instant Pot, add an additional 1/2 cup of chicken broth to the bottom of the pot in step 2 (1 cup total).",
+    "Handwritten: for frozen chicken, follow the directions exactly but use frozen chicken breasts. Cook on Manual (high pressure) for a total of 10 minutes instead of 8, then allow the pressure to naturally release for 12 minutes.",
+    "Handwritten: for ground beef, sauté the meat in the bottom of the Instant Pot before adding the ingredients.",
+    "Handwritten: taco seasoning, 2 tbsp."
   ],
   "photo": "images/instant-pot-chicken-taco-bowls-dish.jpg",
   "images": [
@@ -151,11 +148,13 @@
   "added": "2026-12-02",
   "photo_raw": "images/instant-pot-chicken-taco-bowls-dish-raw.jpg",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-5",
     "card_last_changed": "2026-12-02",
     "card_last_commit": "Add 21 recipes",
     "picture_by": "photo from the original, AI touch-up on the desktop (details not recorded)",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T18:07Z",
+    "pipeline": "ingest.py 643cb31"
   }
 }
