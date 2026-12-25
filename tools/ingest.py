@@ -86,7 +86,16 @@ RELAY_TIMEOUT = float(os.environ.get("RECIPE_RELAY_TIMEOUT", "1800"))
 IMAGE_BACKEND = os.environ.get("RECIPE_IMAGE_BACKEND", "auto")
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
 GEMINI_MODEL = os.environ.get("RECIPE_GEMINI_MODEL", "gemini-2.5-flash-image")
-MAX_PER_RUN = int(os.environ.get("RECIPE_MAX_PER_RUN", "0"))  # 0: no limit. The cloud run uses this as its usage cap.
+MAX_PER_RUN = int(os.environ.get("RECIPE_MAX_PER_RUN", "0"))
+# Who reads the recipes, for the hidden version info on each card. The cloud run sets RECIPE_READER to its model.
+READER = os.environ.get("RECIPE_READER") or ("Claude, cloud session (relay)" if ASK_MODE == "relay" else f"Claude Code ({MODEL})")
+# The site's tag list. The model picks only from these (plus tags people add on purpose, KEEP_TAGS), so the
+# tag chips stay a short, useful list. Add a word here to allow it.
+TAG_VOCAB = ["beef", "berries", "brown butter", "chicken", "chocolate", "cinnamon", "copycat", "curry",
+             "dairy-free", "gluten-free", "holiday", "instant pot", "lemon", "make-ahead", "no-bake", "nuts", "oats",
+             "one-pan", "orange", "pasta", "peanut butter", "poppy seed", "pork", "quick", "rice", "slow cooker",
+             "stir-fry", "vegetarian", "yeast", "banana"]
+TAG_MAX = 4  # 0: no limit. The cloud run uses this as its usage cap.
 
 
 class UsageCapped(Exception):
@@ -158,10 +167,14 @@ Rules:
 - prep_time, cook_time, total_time: as written, like "20 min" or "1 hr 15 min".
 - author: who the recipe is credited to on the page ("From the kitchen of Aunt May" gives "Aunt May"), else "".
 - source: where it came from if shown (cookbook, magazine, website), else the medium, like "Handwritten card".
-- tags: up to 5 short lowercase tags that are clearly true. Diet labels or badges printed on the page (like GF, DF, V, Q for quick) count. Diet (vegetarian, vegan, gluten-free, dairy-free, only when the
-  ingredient list proves it), occasion (holiday, thanksgiving, christmas), method (no-bake, slow cooker, one-pan, make-ahead, grill),
-  or a main ingredient (chicken, chocolate, apple). Don't repeat the type or cuisine as a tag, and don't tag
-  serving suggestions or optional swaps.
+- tags: 1 to 3 tags, ONLY from this list, each one clearly true from reading the recipe: {', '.join(sorted(TAG_VOCAB))}.
+  A main ingredient tag only if that food is a defining part of the dish (chocolate for chocolate chip cookies,
+  not for a pinch of cocoa). berries: strawberries, blueberries, raspberries and the like. orange and lemon: the
+  fruit, zest or juice is a main flavor. Method tags only when the steps say so (slow cooker, instant pot, no-bake,
+  stir-fry; one-pan means everything cooks in one pot, skillet or sheet pan; make-ahead means the recipe says to
+  chill, rest overnight or freeze ahead). quick: the recipe says 30 minutes or less in total. Diet tags only when
+  printed on the page or the ingredient list proves it. holiday: the recipe names a holiday. Fewer is better: leave
+  out a tag that only repeats the type (cookie, pie, bread) or cuisine.
 - notes: tips, variations, storage or substitutions actually written on the recipe (boxed tips count), each a short
   sentence. The story or intro paragraph above a recipe isn't a note, except for a concrete cooking tip inside it.
   Never add your own tips, and never comment on the recipe itself. Nutrition facts and calorie counts are not
@@ -1379,7 +1392,7 @@ def clean(d):
         if r[k].islower():
             r[k] = r[k].title()
     r["title"] = r["title"] or "Untitled Recipe"
-    r["tags"] = sorted({s(t).lower() for t in d.get("tags") or [] if s(t)} - {r["type"].lower(), r["cuisine"].lower(), ""})[:6]
+    r["tags"] = sorted({s(t).lower() for t in d.get("tags") or [] if s(t).lower() in TAG_VOCAB})[:TAG_MAX]
     r["ingredients"] = []
     for sec in d.get("ingredients") or []:
         items = [{k: s(i.get(k)) for k in ("amount", "unit", "item", "note")} for i in sec.get("items") or []]
@@ -1496,8 +1509,42 @@ def save(r, imgs, photo, sources, dishes):
            "images": paths,
            "originals": keep_originals(slug, sources, dishes),
            "added": datetime.date.today().isoformat()}
+    stamp_card(out)
+    if photo:
+        stamp_picture(out, "photo from the original")
     (RECIPES / f"{slug}.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return slug
+
+
+_PIPELINE = None
+
+
+def pipeline_version():
+    """ingest.py's version: the commit it was run from (plus "+changes" if the file differs from it)."""
+    global _PIPELINE
+    if _PIPELINE is None:
+        sha = git("rev-parse", "--short", "HEAD", check=False).stdout.strip() or "unknown"
+        dirty = git("status", "--porcelain", "--", "tools/ingest.py", check=False).stdout.strip()
+        _PIPELINE = f"ingest.py {sha}{'+changes' if dirty else ''}"
+    return _PIPELINE
+
+
+def now_utc():
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+
+
+def stamp_card(r):
+    """Hidden version info on the card: when it was read and with what. Not shown on the site."""
+    made = dict(r.get("made") or {})
+    made.update({"card_date": now_utc(), "card_by": READER, "pipeline": pipeline_version()})
+    made.pop("note", None)
+    r["made"] = made
+
+
+def stamp_picture(r, by):
+    made = dict(r.get("made") or {})
+    made.update({"picture_date": now_utc(), "picture_by": by})
+    r["made"] = made
 
 
 def build_index():
@@ -1949,6 +1996,7 @@ def touch_up(slugs, args):
         fit(ai, 1400).save(IMAGES / f"{slug}-dish.jpg", "JPEG", quality=86, optimize=True)
         r["photo"], r["photo_raw"] = f"images/{slug}-dish.jpg", raw_rel
         r.pop("photo_generated", None)
+        stamp_picture(r, f"photo from the original, touched up by SDXL-Turbo (strength {AI_STRENGTH}), checked by {READER}")
         (RECIPES / f"{slug}.json").write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         changed += 1
     print(f"  {changed} photo{'s' if changed != 1 else ''} updated.")
@@ -2108,6 +2156,7 @@ def draw_covers(slugs, args):
             if v["verdict"] == "matches":
                 fit(im, 1400).save(IMAGES / f"{slug}-dish.jpg", "JPEG", quality=88, optimize=True)
                 r["photo"], r["photo_generated"] = f"images/{slug}-dish.jpg", "drawn"
+                stamp_picture(r, f"drawn as SVG by {READER}, checked by {READER}")
                 (RECIPES / f"{slug}.json").write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
                 done += 1
                 print(f"  {r['title']}: drawn cover made (round {rnd + 1})")
@@ -2186,6 +2235,8 @@ def generate_pictures(slugs, args):
             if old_raw and (ROOT / old_raw).exists():
                 (ROOT / old_raw).unlink()
             r["photo"], r["photo_generated"] = f"images/{slug}-dish.jpg", True
+            stamp_picture(r, (f"Gemini ({GEMINI_MODEL})" if backend == "gemini" else "FLUX.1-schnell on the desktop")
+                          + f", checked by {READER}")
             (RECIPES / f"{slug}.json").write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             done += 1
             print(f"  {r['title']}: picture made (round {rnd + 1})")
@@ -2411,15 +2462,19 @@ def redo(args):
         for key in EDITABLE:
             if key not in ("uploaded_by", "source_url"):
                 new[key] = r.get(key)
+        stamp_card(new)
         p.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         redone.append(slug)
         if old.get("photo") and not old.get("photo_generated"):
             touch.append(slug)
+        elif old.get("photo_generated") and str((old.get("made") or {}).get("picture_by", "")).startswith("Gemini"):
+            pass  # already has a picture from the current picture maker
         else:
             photo = find_photo(pages) if pages else None  # a real dish photo on the original beats a made one
             if photo:
                 new["photo"] = save_photo(slug, photo)
                 new.pop("photo_generated", None)
+                stamp_picture(new, "photo from the original")
                 p.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
                 touch.append(slug)
             else:
@@ -2433,6 +2488,29 @@ def redo(args):
         print(f"  kept the old card for {slug}: {'; '.join(probs[:3])}")
     if (redone or touch or gen) and not args.no_push and publish(f"Re-read {len(redone)} recipes with Claude, redo photos"):
         print(f"Published ({total} in the box).")
+
+
+REDO_QUEUE = "_redo"  # drop/_redo/<recipe id>: published recipes waiting to be read again (cloud run)
+
+
+def queued_redos():
+    q = DROP / REDO_QUEUE
+    return sorted(f.name for f in q.iterdir() if f.is_file()) if q.exists() else []
+
+
+def run_redo_queue(args, budget):
+    """Cloud run: after new uploads, use what's left of --max on recipes queued in drop/_redo/."""
+    queue = queued_redos()
+    if not queue or (args.max and budget <= 0):
+        return
+    take = queue[:budget] if args.max else queue
+    print(f"\nRe-reading {len(take)} of {len(queue)} queued recipe{'s' if len(queue) > 1 else ''}: {', '.join(take)}")
+    args.redo = take
+    redo(args)
+    for slug in take:  # done, or kept its old card (listed above)
+        (DROP / REDO_QUEUE / slug).unlink(missing_ok=True)
+    left = len(queued_redos())
+    print(f"{left} recipe{'s' if left != 1 else ''} still queued for re-reading.")
 
 
 def publish(msg):
@@ -2483,6 +2561,8 @@ def main():
     ap.add_argument("--find-photos", action="store_true", help="look for dish photos for every recipe without one")
     ap.add_argument("--cloud", action="store_true",
                     help="cloud run (CLOUD_RUN.md): keep drop/ on the inbox branch between runs, no prompts")
+    ap.add_argument("--queue-redo", nargs="*", metavar="RECIPE_ID",
+                    help="queue published recipes (no ids: all of them) to be read again by later cloud runs, then stop")
     ap.add_argument("--max", type=int, default=MAX_PER_RUN, metavar="N",
                     help="read at most N recipes this run; the rest wait for the next run (0: no limit)")
     args = ap.parse_args()
@@ -2497,6 +2577,25 @@ def main():
         sys.stdout = sys.stderr = open(log, "a", encoding="utf-8", buffering=1)
     for d in (DROP, RECIPES, IMAGES):
         d.mkdir(exist_ok=True)
+
+    if args.queue_redo is not None:
+        CLOUD = True
+        git("pull", "-q", "--rebase", check=False)
+        restore_drop_state()
+        slugs = args.queue_redo or [p.stem for p in sorted(RECIPES.glob("*.json")) if p.name != "index.json"]
+        (DROP / REDO_QUEUE).mkdir(parents=True, exist_ok=True)
+        for slug in slugs:
+            if (RECIPES / f"{slug}.json").exists():
+                (DROP / REDO_QUEUE / slug).write_text(now_utc() + "\n", encoding="utf-8")
+            else:
+                print(f"  {slug}: no such recipe")
+        if args.no_push:
+            print(f"{len(queued_redos())} recipes queued locally (not saved to the inbox branch).")
+        elif save_drop_state(f"Queue {len(slugs)} recipes to be read again"):
+            print(f"{len(queued_redos())} recipes queued. Cloud runs (--cloud) read them after any new uploads.")
+        else:
+            print("Couldn't save the queue to the inbox branch.")
+        return
 
     if args.reindex:
         print(f"Index rebuilt with {build_index()} recipes.")
@@ -2580,6 +2679,11 @@ def main():
     if args.reviewed:
         jobs = [j for j in jobs if j[0].is_dir() and (j[0] / "reviewed.json").exists()]
     if not jobs:
+        if CLOUD and queued_redos():
+            run_redo_queue(args, args.max)
+            if not args.no_push and not save_drop_state("Update recipes waiting in drop/"):
+                print("  Couldn't save the re-read queue to the inbox branch; some may be read again next run.")
+            return
         if not args.quiet:
             print(f"Nothing to add. Put recipe photos or files in {DROP}")
             waiting_note()
@@ -2626,6 +2730,8 @@ def main():
         elif CLOUD:
             print("  Not published, so nothing is taken out of the waiting list.")
             return
+    if CLOUD:
+        run_redo_queue(args, args.max - len(jobs))
     if CLOUD and not args.no_push and not save_drop_state("Update recipes waiting in drop/"):
         print("  Couldn't save what's left in drop/ to the inbox branch; it may be read again next run.")
 

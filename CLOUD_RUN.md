@@ -24,6 +24,19 @@ Uploads are moved there in the same commit that takes them out of `inbox/`, so n
 cap is a count instead: `--max 4` reads at most 4 recipes per run (each is roughly 3 to 6 questions), and the rest
 wait for the next run.
 
+**Re-reading published recipes:** `python tools/ingest.py --queue-redo [IDS]` (no ids: every recipe) puts
+markers in `drop/_redo/` on the inbox branch and stops; it reads nothing. Each cloud run then spends whatever is
+left of `--max` after new uploads on that queue. A re-read that doesn't pass its check keeps the old card.
+Real dish photos are kept as they are (the touch-up only runs on the desktop); recipes with no photo, or with a
+picture from an older maker, get a new picture.
+
+**Version info:** every card gets a hidden `made` field (when the card and its picture were made, by what model,
+and the `ingest.py` commit). The recipe page puts it in an HTML comment and a `data-made` attribute, so it's in
+the page source but not shown. The cloud run sets `RECIPE_READER` to its own model so the record names it.
+
+**Tags:** the model picks 1 to 3 tags from `TAG_VOCAB` in `ingest.py` only (plus "sea level"/"high altitude",
+which people add on purpose). Add a word there to allow a new tag.
+
 ## Run it by hand
 
     pip install requests pillow pymupdf pillow-heif cairosvg
@@ -37,7 +50,8 @@ wait for the next run.
 > Run the Recipe Box cloud job in keeganallen9/recipe-box (instructions in CLOUD_RUN.md).
 > 1. Clone the repo (main branch), `pip install requests pillow pymupdf pillow-heif cairosvg`, and set git's user to
 >    "Recipe Box cloud run".
-> 2. Start `RECIPE_ASK=relay python tools/ingest.py --cloud --max 4 --log logs/cloud.log` in the background.
+> 2. Start `RECIPE_ASK=relay RECIPE_READER="<your model id>" python tools/ingest.py --cloud --max 4 --log logs/cloud.log`
+>    in the background, with your own model id (for example claude-opus-5-5).
 > 3. Until it exits: run `python tools/relay.py pending`. For each question, run `relay.py show N`, look at
 >    every picture it lists with the Read tool, and answer exactly what the prompt asks with `relay.py answer N`.
 >    Transcribe only what is on the original; never guess or fill gaps. For a proofreading question, read the
