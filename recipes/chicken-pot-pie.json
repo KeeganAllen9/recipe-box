@@ -1,12 +1,12 @@
 {
   "id": "chicken-pot-pie",
   "title": "Chicken Pot Pie",
-  "description": "Shredded chicken and vegetables in a creamy sauce, baked under a flaky puff pastry topping.",
+  "description": "A lighter chicken pot pie: tender chicken and vegetables in a velvety sauce thickened with toasted flour, under a flaky puff pastry top.",
   "cuisine": "American",
-  "type": "Pie",
+  "type": "Main dish",
   "uploaded_by": "Kim",
   "author": "",
-  "source": "Cookbook (Poultry chapter, p. 197)",
+  "source": "Cookbook (Poultry, p. 197)",
   "yield": "Serves 8",
   "prep_time": "",
   "cook_time": "",
@@ -23,7 +23,7 @@
           "amount": "1",
           "unit": "",
           "item": "sheet puff pastry",
-          "note": "9 1/2 by 9-inch, thawed"
+          "note": "9 1/2 by 9 inch, thawed"
         },
         {
           "amount": "1/2",
@@ -110,24 +110,22 @@
     {
       "section": "",
       "steps": [
-        "Adjust oven rack to middle position and heat oven to 425 degrees.",
-        "Roll puff pastry into a 13 by 9-inch rectangle on a lightly floured counter and transfer to a parchment paper-lined rimmed baking sheet.",
-        "Using the tip of a paring knife, lightly score pastry in half lengthwise, then into quarters widthwise to create 8 segments, making sure not to cut through the pastry completely.",
-        "Bake pastry until puffed and lightly browned, about 8 minutes; let cool on sheet.",
-        "Toast flour in a 12-inch nonstick skillet over medium-high heat, stirring often, until fragrant and lightly golden, about 5 minutes; transfer to a medium bowl and let cool.",
-        "Meanwhile, heat oil in a Dutch oven over medium heat until shimmering. Add onion, celery, and 1/2 teaspoon salt and cook until softened and lightly browned, 5 to 7 minutes.",
-        "Stir in broth and soy sauce, scraping up any browned bits. Add chicken and carrots and bring to a simmer.",
-        "Reduce heat to medium-low, cover, and cook until chicken registers 160 degrees, 10 to 15 minutes.",
-        "Transfer chicken to a carving board, let cool slightly, then shred into bite-size pieces using 2 forks.",
-        "Whisk milk into toasted flour until smooth, then whisk into cooking liquid in Dutch oven. Bring to a simmer and cook, whisking constantly, until sauce thickens, about 2 minutes.",
-        "Off heat, stir in chicken, peas, parsley, and lemon juice. Season with pepper to taste.",
-        "Transfer mixture to a 13 by 9-inch baking dish. Place baked pastry on top and cut four 1-inch steam vents along the center.",
-        "Bake until pastry is deep golden and sauce is bubbling around edges, about 15 minutes. Let cool for 10 minutes before serving."
+        "Adjust an oven rack to the middle position and heat the oven to 425°F. Roll the puff pastry into a 13 by 9-inch rectangle on a lightly floured counter and transfer to a parchment paper-lined rimmed baking sheet.",
+        "Using the tip of a paring knife, lightly score the pastry in half lengthwise, then into quarters widthwise to create 8 segments, making sure not to cut through the pastry completely. Bake the pastry until puffed and lightly browned, about 8 minutes; let cool on the sheet.",
+        "Toast the flour in a 12-inch nonstick skillet over medium-high heat, stirring often, until fragrant and lightly golden, about 5 minutes; transfer to a medium bowl and let cool.",
+        "Meanwhile, heat the oil in a Dutch oven over medium heat until shimmering. Add the onion, celery and 1/2 teaspoon salt and cook until softened and lightly browned, 5 to 7 minutes.",
+        "Stir in the broth and soy sauce, scraping up any browned bits. Add the chicken and carrots and bring to a simmer. Reduce the heat to medium-low, cover, and cook until the chicken registers 160 degrees, 10 to 15 minutes.",
+        "Transfer the chicken to a carving board, let cool slightly, then shred into bite-size pieces using 2 forks.",
+        "Whisk the milk into the toasted flour until smooth, then whisk into the cooking liquid in the Dutch oven. Bring to a simmer and cook, whisking constantly, until the sauce thickens, about 2 minutes.",
+        "Off the heat, stir in the chicken, peas, parsley and lemon juice. Season with pepper to taste.",
+        "Transfer the mixture to a 13 by 9-inch baking dish. Place the baked pastry on top and cut four 1-inch steam vents along the center.",
+        "Bake until the pastry is deep golden and the sauce is bubbling around the edges, about 15 minutes. Let cool for 10 minutes before serving."
       ]
     }
   ],
   "notes": [
-    "To thaw frozen puff pastry, let it sit either in the refrigerator for 24 hours or on the counter for 30 minutes to 1 hour."
+    "To thaw frozen puff pastry, let it sit either in the refrigerator for 24 hours or on the counter for 30 minutes to 1 hour.",
+    "Per serving: 350 calories, 13 g fat, 25 g carbohydrates, 33 g protein, 460 mg sodium."
   ],
   "photo": "images/chicken-pot-pie-dish.jpg",
   "images": [
@@ -138,11 +136,13 @@
   ],
   "added": "2026-11-29",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-5",
     "card_last_changed": "2026-12-08",
     "card_last_commit": "Re-read 13 recipes with Claude (Sonnet), checked against their originals",
     "picture_by": "photo from the original (details not recorded)",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T17:50Z",
+    "pipeline": "ingest.py 772a99b"
   }
 }

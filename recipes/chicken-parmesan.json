@@ -1,16 +1,16 @@
 {
   "id": "chicken-parmesan",
   "title": "Chicken Parmesan",
-  "description": "Breaded chicken breast pieces browned in a skillet, simmered in pasta sauce, topped with parmesan, and served over spaghetti.",
-  "cuisine": "Italian",
-  "type": "Main",
+  "description": "Breaded chicken breast pieces browned in butter and olive oil, simmered in pasta sauce under melted parmesan, served over spaghetti.",
+  "cuisine": "Italian-American",
+  "type": "Main dish",
   "uploaded_by": null,
   "author": "Michele Magner",
-  "source": "Cooking Light",
+  "source": "Cooking Light, February 8, 2012",
   "source_url": null,
-  "yield": "",
+  "yield": "8 pieces",
   "prep_time": "",
-  "cook_time": "",
+  "cook_time": "About 30 min",
   "total_time": "",
   "oven": "",
   "tags": [
@@ -24,20 +24,20 @@
         {
           "amount": "4",
           "unit": "",
-          "item": "boneless skinless chicken breast",
-          "note": "thawed, each cut in half to get 8 pieces"
+          "item": "boneless skinless chicken breasts",
+          "note": "thawed; cut each in half to get 8 pieces"
         },
         {
           "amount": "1",
           "unit": "box",
           "item": "spaghetti",
-          "note": "I love Smart Taste Ronzoni for the added fiber and protein"
+          "note": "such as Ronzoni Smart Taste for added fiber and protein"
         },
         {
           "amount": "1",
           "unit": "jar",
           "item": "pasta sauce",
-          "note": "I use Ragu 'lite'"
+          "note": "such as Ragu lite"
         },
         {
           "amount": "1",
@@ -73,7 +73,7 @@
           "amount": "",
           "unit": "",
           "item": "grated parmesan",
-          "note": "I like the stuff in the bag or fresh grated"
+          "note": "bagged or fresh grated"
         }
       ]
     }
@@ -82,19 +82,20 @@
     {
       "section": "",
       "steps": [
-        "Melt butter and olive oil in a skillet.",
-        "Cut each chicken breast in half so you have 8 pieces. Mix breadcrumbs and seasoning in a bowl.",
-        "Scramble egg in a separate bowl. Dredge chicken in egg and cover with breadcrumbs.",
-        "Place in skillet until browned, then flip to brown other side. Sometimes I throw in a little extra butter and olive oil.",
-        "Pour sauce over chicken and cover, letting simmer for about 20 minutes or until chicken is cooked through.",
-        "Sprinkle parmesan and lightly cover so the cheese can melt.",
-        "While chicken is cooking, cook pasta according to package directions.",
+        "Melt the butter and olive oil in a skillet.",
+        "Cut each chicken breast in half so you have 8 pieces. Mix the breadcrumbs and seasoning in a bowl. Scramble the egg in a separate bowl.",
+        "Dredge the chicken in egg and cover with breadcrumbs. Place in the skillet until browned, then flip to brown the other side. Add a little extra butter and olive oil if needed.",
+        "Pour the sauce over the chicken and cover, letting it simmer for about 20 minutes or until the chicken is cooked through.",
+        "Sprinkle with parmesan and lightly cover so the cheese can melt.",
+        "While the chicken is cooking, cook the pasta according to package directions.",
         "Plate the dish and serve with broccoli."
       ]
     }
   ],
-  "notes": [],
-  "photo": null,
+  "notes": [
+    "The author's go-to dish to take to a family with a new baby."
+  ],
+  "photo": "images/chicken-parmesan-dish.jpg",
   "images": [
     "images/chicken-parmesan.jpg"
   ],
@@ -103,10 +104,15 @@
   ],
   "added": "2026-11-30",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-5",
     "card_last_changed": "2026-12-08",
     "card_last_commit": "Re-read 13 recipes with Claude (Sonnet), checked against their originals",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
-  }
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T17:50Z",
+    "pipeline": "ingest.py 772a99b",
+    "picture_date": "2026-12-25T17:57Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-5"
+  },
+  "photo_generated": true
 }

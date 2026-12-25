@@ -264,35 +264,36 @@
  {
   "id": "chocolate-peanut-butter-swirl-cookies",
   "title": "Chocolate Peanut Butter Swirl Cookies",
-  "description": "Thick, soft-baked cookies made by pressing chocolate and peanut butter doughs together into one swirled ball. Both doughs must be chilled.",
+  "description": "Two soft-baked cookies in one: thick chocolate and peanut butter cookie doughs rolled together into swirled cookies.",
   "cuisine": "American",
   "type": "Cookie",
   "uploaded_by": null,
   "tags": [
    "chocolate",
+   "make-ahead",
    "peanut butter",
    "sea level"
   ],
   "total_time": "",
-  "photo": null,
+  "photo": "images/chocolate-peanut-butter-swirl-cookies-dish.jpg",
   "added": "2026-12-02",
-  "search": "chocolate peanut butter swirl cookies thick, soft-baked cookies made by pressing chocolate and peanut butter doughs together into one swirled ball. both doughs must be chilled. american cookie   chocolate peanut butter sea level unsalted butter granulated sugar packed light or dark brown sugar large egg pure vanilla extract all-purpose flour natural unsweetened cocoa powder baking soda salt milk semi-sweet chocolate chips unsalted butter packed light or dark brown sugar granulated sugar large egg creamy peanut butter pure vanilla extract all-purpose flour baking soda salt semi-sweet chocolate chips"
+  "search": "chocolate peanut butter swirl cookies two soft-baked cookies in one: thick chocolate and peanut butter cookie doughs rolled together into swirled cookies. american cookie   chocolate make-ahead peanut butter sea level unsalted butter granulated sugar packed light or dark brown sugar large egg pure vanilla extract all-purpose flour natural unsweetened cocoa powder baking soda salt milk semi-sweet chocolate chips unsalted butter packed light or dark brown sugar granulated sugar large egg creamy peanut butter pure vanilla extract all-purpose flour baking soda salt semi-sweet chocolate chips"
  },
  {
   "id": "chicken-stroganoff",
   "title": "Chicken Stroganoff",
-  "description": "Slow cooker chicken in a creamy mushroom and sour cream sauce, served over egg noodles.",
+  "description": "Slow cooker chicken simmered with mushrooms, cream of mushroom soup and soy sauce, finished with sour cream and served over egg noodles.",
   "cuisine": "American",
-  "type": "Main",
+  "type": "Main dish",
   "uploaded_by": null,
   "tags": [
    "chicken",
    "slow cooker"
   ],
   "total_time": "",
-  "photo": null,
+  "photo": "images/chicken-stroganoff-dish.jpg",
   "added": "2026-12-02",
-  "search": "chicken stroganoff slow cooker chicken in a creamy mushroom and sour cream sauce, served over egg noodles. american main   chicken slow cooker boneless, skinless chicken breasts mushroom pieces cream of mushroom soup soy sauce sour cream"
+  "search": "chicken stroganoff slow cooker chicken simmered with mushrooms, cream of mushroom soup and soy sauce, finished with sour cream and served over egg noodles. american main dish   chicken slow cooker boneless, skinless chicken breasts mushroom pieces condensed cream of mushroom soup soy sauce sour cream wide egg noodles"
  },
  {
   "id": "blueberry-muffins",
@@ -424,9 +425,9 @@
    "sea level"
   ],
   "total_time": "",
-  "photo": null,
+  "photo": "images/chocolate-chip-cookies-dish.jpg",
   "added": "2026-12-01",
-  "search": "chocolate chip cookies crunchy cookies made with melted butter and mini chocolate chips. american cookie   chocolate sea level all-purpose flour cornstarch baking soda salt unsalted butter granulated sugar brown sugar large egg yolk nonfat milk vanilla extract mini chocolate chips"
+  "search": "chocolate chip cookies crunchy cookies made with melted butter and mini chocolate chips. american cookie   chocolate sea level all-purpose flour cornstarch baking soda salt unsalted butter granulated sugar packed brown sugar large egg yolk nonfat milk vanilla extract mini chocolate chips"
  },
  {
   "id": "ambrosia-chocolate-chip-cookies",
@@ -495,7 +496,7 @@
  {
   "id": "chocolate-peanut-butter-pie",
   "title": "Chocolate Peanut Butter Pie",
-  "description": "A no-bake pie with an Oreo cookie crust, a peanut butter filling and a chocolate ganache topping.",
+  "description": "Super easy no-bake pie: an Oreo cookie crust layered with a peanut butter filling and chocolate ganache.",
   "cuisine": "American",
   "type": "Pie",
   "uploaded_by": null,
@@ -506,46 +507,47 @@
    "sea level"
   ],
   "total_time": "20 min",
-  "photo": null,
+  "photo": "images/chocolate-peanut-butter-pie-dish.jpg",
   "added": "2026-11-30",
-  "search": "chocolate peanut butter pie a no-bake pie with an oreo cookie crust, a peanut butter filling and a chocolate ganache topping. american pie  chef savvy chocolate no-bake peanut butter sea level oreos unsalted butter creamy peanut butter unsalted butter powdered sugar vanilla extract semi sweet chocolate chips creamy peanut butter heavy whipping cream"
+  "search": "chocolate peanut butter pie super easy no-bake pie: an oreo cookie crust layered with a peanut butter filling and chocolate ganache. american pie   chocolate no-bake peanut butter sea level oreos unsalted butter creamy peanut butter unsalted butter powdered sugar vanilla extract semi-sweet chocolate chips creamy peanut butter heavy whipping cream"
  },
  {
   "id": "chicken-parmesan",
   "title": "Chicken Parmesan",
-  "description": "Breaded chicken breast pieces browned in a skillet, simmered in pasta sauce, topped with parmesan, and served over spaghetti.",
-  "cuisine": "Italian",
-  "type": "Main",
+  "description": "Breaded chicken breast pieces browned in butter and olive oil, simmered in pasta sauce under melted parmesan, served over spaghetti.",
+  "cuisine": "Italian-American",
+  "type": "Main dish",
   "uploaded_by": null,
   "tags": [
    "chicken",
    "pasta"
   ],
   "total_time": "",
-  "photo": null,
+  "photo": "images/chicken-parmesan-dish.jpg",
   "added": "2026-11-30",
-  "search": "chicken parmesan breaded chicken breast pieces browned in a skillet, simmered in pasta sauce, topped with parmesan, and served over spaghetti. italian main  michele magner chicken pasta boneless skinless chicken breast spaghetti pasta sauce plain panko breadcrumbs italian seasoning egg butter olive oil grated parmesan"
+  "search": "chicken parmesan breaded chicken breast pieces browned in butter and olive oil, simmered in pasta sauce under melted parmesan, served over spaghetti. italian-american main dish  michele magner chicken pasta boneless skinless chicken breasts spaghetti pasta sauce plain panko breadcrumbs italian seasoning egg butter olive oil grated parmesan"
  },
  {
   "id": "butter-chicken",
   "title": "Butter Chicken",
-  "description": "Marinated chicken pieces browned and finished in a creamy, spiced tomato curry sauce.",
+  "description": "Creamy, easy one-pan butter chicken: golden marinated chicken pieces in a rich, creamy spiced tomato curry sauce.",
   "cuisine": "Indian",
-  "type": "Main",
+  "type": "Main dish",
   "uploaded_by": null,
   "tags": [
    "chicken",
-   "curry"
+   "curry",
+   "one-pan"
   ],
   "total_time": "45 min",
   "photo": "images/butter-chicken-dish.jpg",
   "added": "2026-11-30",
-  "search": "butter chicken marinated chicken pieces browned and finished in a creamy, spiced tomato curry sauce. indian main  karina chicken curry boneless and skinless chicken thighs or breasts plain yogurt garlic ginger garam masala turmeric ground cumin red chili powder salt olive oil ghee large onion garlic ginger ground cumin garam masala ground coriander crushed tomatoes red chili powder salt heavy or thickened cream sugar kasoori methi"
+  "search": "butter chicken creamy, easy one-pan butter chicken: golden marinated chicken pieces in a rich, creamy spiced tomato curry sauce. indian main dish  karina chicken curry one-pan boneless, skinless chicken thighs or breasts plain yogurt garlic ginger garam masala turmeric ground cumin red chili powder salt olive oil ghee large onion garlic ginger ground cumin garam masala ground coriander crushed tomatoes red chili powder salt heavy or thickened cream sugar kasoori methi"
  },
  {
   "id": "brown-butter-snickerdoodle-cookies",
   "title": "Brown Butter Snickerdoodle Cookies",
-  "description": "Chewy brown butter cookies with crisp edges, rolled in cinnamon sugar.",
+  "description": "Easy, no-chill brown butter snickerdoodles: chewy, buttery cookies rolled in cinnamon sugar, with crisp edges.",
   "cuisine": "American",
   "type": "Cookie",
   "uploaded_by": null,
@@ -555,9 +557,9 @@
    "sea level"
   ],
   "total_time": "44 min",
-  "photo": null,
+  "photo": "images/brown-butter-snickerdoodle-cookies-dish.jpg",
   "added": "2026-11-30",
-  "search": "brown butter snickerdoodle cookies chewy brown butter cookies with crisp edges, rolled in cinnamon sugar. american cookie   brown butter cinnamon sea level all-purpose flour cream of tartar cornstarch baking soda baking powder salt unsalted butter white granulated sugar large eggs pure vanilla extract white granulated sugar ground cinnamon"
+  "search": "brown butter snickerdoodle cookies easy, no-chill brown butter snickerdoodles: chewy, buttery cookies rolled in cinnamon sugar, with crisp edges. american cookie   brown butter cinnamon sea level all-purpose flour cream of tartar cornstarch baking soda baking powder salt unsalted butter white granulated sugar large eggs pure vanilla extract white granulated sugar ground cinnamon"
  },
  {
   "id": "beef-with-broccoli",
@@ -596,9 +598,9 @@
  {
   "id": "chicken-pot-pie",
   "title": "Chicken Pot Pie",
-  "description": "Shredded chicken and vegetables in a creamy sauce, baked under a flaky puff pastry topping.",
+  "description": "A lighter chicken pot pie: tender chicken and vegetables in a velvety sauce thickened with toasted flour, under a flaky puff pastry top.",
   "cuisine": "American",
-  "type": "Pie",
+  "type": "Main dish",
   "uploaded_by": "Kim",
   "tags": [
    "chicken"
@@ -606,6 +608,6 @@
   "total_time": "",
   "photo": "images/chicken-pot-pie-dish.jpg",
   "added": "2026-11-29",
-  "search": "chicken pot pie shredded chicken and vegetables in a creamy sauce, baked under a flaky puff pastry topping. american pie kim  chicken sheet puff pastry all-purpose flour canola oil onion celery rib salt and pepper unsalted chicken broth low-sodium soy sauce boneless, skinless chicken breasts carrots 1 percent low-fat milk frozen peas fresh parsley lemon juice"
+  "search": "chicken pot pie a lighter chicken pot pie: tender chicken and vegetables in a velvety sauce thickened with toasted flour, under a flaky puff pastry top. american main dish kim  chicken sheet puff pastry all-purpose flour canola oil onion celery rib salt and pepper unsalted chicken broth low-sodium soy sauce boneless, skinless chicken breasts carrots 1 percent low-fat milk frozen peas fresh parsley lemon juice"
  }
 ]

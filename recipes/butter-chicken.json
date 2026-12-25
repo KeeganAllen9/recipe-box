@@ -1,21 +1,22 @@
 {
   "id": "butter-chicken",
   "title": "Butter Chicken",
-  "description": "Marinated chicken pieces browned and finished in a creamy, spiced tomato curry sauce.",
+  "description": "Creamy, easy one-pan butter chicken: golden marinated chicken pieces in a rich, creamy spiced tomato curry sauce.",
   "cuisine": "Indian",
-  "type": "Main",
+  "type": "Main dish",
   "uploaded_by": null,
   "author": "Karina",
   "source": "cafedelites.com",
   "source_url": null,
-  "yield": "Serves 5-6",
+  "yield": "5-6 servings",
   "prep_time": "15 min",
   "cook_time": "30 min",
   "total_time": "45 min",
   "oven": "",
   "tags": [
     "chicken",
-    "curry"
+    "curry",
+    "one-pan"
   ],
   "ingredients": [
     {
@@ -24,8 +25,8 @@
         {
           "amount": "28",
           "unit": "oz",
-          "item": "boneless and skinless chicken thighs or breasts",
-          "note": "(800g), cut into bite-sized pieces"
+          "item": "boneless, skinless chicken thighs or breasts",
+          "note": "800 g, cut into bite-sized pieces"
         },
         {
           "amount": "1/2",
@@ -43,7 +44,7 @@
           "amount": "1",
           "unit": "tbsp",
           "item": "ginger",
-          "note": "minced (or finely grated)"
+          "note": "minced or finely grated"
         },
         {
           "amount": "2",
@@ -132,13 +133,13 @@
           "amount": "14",
           "unit": "oz",
           "item": "crushed tomatoes",
-          "note": "(400 g)"
+          "note": "400 g"
         },
         {
           "amount": "1",
           "unit": "tsp",
           "item": "red chili powder",
-          "note": "adjust to your taste preference"
+          "note": "adjust to taste"
         },
         {
           "amount": "1 1/4",
@@ -171,21 +172,20 @@
     {
       "section": "",
       "steps": [
-        "In a bowl, combine the chicken with all of the marinade ingredients. Let marinate for 30 minutes to an hour (or overnight if time allows).",
-        "Heat the oil in a large skillet or pot over medium-high heat. When sizzling, add the chicken pieces in batches of two or three, making sure not to crowd the pan.",
-        "Fry until browned, only 3 minutes on each side. Set aside and keep warm; you will finish cooking the chicken in the sauce.",
-        "Heat the butter or ghee in the same pan. Fry the onions until they start to sweat (about 6 minutes), scraping up any browned bits stuck on the bottom of the pan.",
-        "Add the garlic and ginger and sauté for 1 minute until fragrant. Add the ground coriander, cumin and garam masala and cook for about 20 seconds until fragrant, stirring occasionally.",
-        "Add the crushed tomatoes, chili powder and salt. Simmer for about 10-15 minutes, stirring occasionally, until the sauce thickens and becomes a deep brown red colour.",
-        "Remove from heat, scoop the mixture into a blender and blend until smooth. Add a couple tablespoons of water if needed to help it blend (up to 1/4 cup), working in batches depending on the size of your blender.",
-        "Pour the puréed sauce back into the pan. Stir the cream, sugar and crushed kasoori methi (or fenugreek leaves) through the sauce.",
-        "Add the chicken with its juices back into the pan and cook for an additional 8-10 minutes until the chicken is cooked through and the sauce is thick and bubbling.",
+        "In a bowl, combine the chicken with all of the ingredients for the chicken marinade; let marinate for 30 minutes to an hour (or overnight if time allows).",
+        "Heat the oil in a large skillet or pot over medium-high heat. When sizzling, add the chicken pieces in batches of two or three, making sure not to crowd the pan. Fry until browned, only 3 minutes on each side. Set aside and keep warm. (You will finish cooking the chicken in the sauce.)",
+        "Heat the butter or ghee in the same pan. Fry the onions until they start to sweat (about 6 minutes) while scraping up any browned bits stuck on the bottom of the pan.",
+        "Add the garlic and ginger and sauté for 1 minute until fragrant, then add the ground coriander, cumin and garam masala. Let cook for about 20 seconds until fragrant, stirring occasionally.",
+        "Add the crushed tomatoes, chili powder and salt. Let simmer for about 10-15 minutes, stirring occasionally, until the sauce thickens and becomes a deep brown red colour.",
+        "Remove from the heat, scoop the mixture into a blender and blend until smooth. You may need to add a couple tablespoons of water to help it blend (up to 1/4 cup). Work in batches depending on the size of your blender.",
+        "Pour the puréed sauce back into the pan. Stir the cream, sugar and crushed kasoori methi (or fenugreek leaves) through the sauce. Add the chicken with its juices back into the pan and cook for an additional 8-10 minutes until the chicken is cooked through and the sauce is thick and bubbling.",
         "Garnish with chopped cilantro and serve with fresh, hot garlic butter rice and fresh homemade naan bread."
       ]
     }
   ],
   "notes": [
-    "Optional: To thin out the sauce, add a couple tablespoons of ghee or butter at the end of cooking and gently simmer it through. Alternatively, add a small amount of water."
+    "Optional: to thin out the sauce, add a couple tablespoons of ghee or butter at the end of cooking and gently simmer it through. Alternatively, add a small amount of water.",
+    "Nutrition (per serving): 580 kcal, 17 g carbohydrates, 36 g protein, 41 g fat, 1601 mg sodium, 8 g sugar."
   ],
   "photo": "images/butter-chicken-dish.jpg",
   "images": [
@@ -198,11 +198,13 @@
   "added": "2026-11-30",
   "photo_raw": "images/butter-chicken-dish-raw.jpg",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-5",
     "card_last_changed": "2026-12-08",
     "card_last_commit": "Re-read 13 recipes with Claude (Sonnet), checked against their originals",
     "picture_by": "photo from the original, AI touch-up on the desktop (details not recorded)",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T17:49Z",
+    "pipeline": "ingest.py 772a99b"
   }
 }

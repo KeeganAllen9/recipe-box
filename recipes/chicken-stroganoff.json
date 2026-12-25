@@ -1,16 +1,16 @@
 {
   "id": "chicken-stroganoff",
   "title": "Chicken Stroganoff",
-  "description": "Slow cooker chicken in a creamy mushroom and sour cream sauce, served over egg noodles.",
+  "description": "Slow cooker chicken simmered with mushrooms, cream of mushroom soup and soy sauce, finished with sour cream and served over egg noodles.",
   "cuisine": "American",
-  "type": "Main",
+  "type": "Main dish",
   "uploaded_by": null,
   "author": "",
-  "source": "Cookbook (page 74)",
+  "source": "Slow cooker cookbook, p. 74",
   "source_url": null,
-  "yield": "Serves 4-6",
+  "yield": "4-6 servings",
   "prep_time": "",
-  "cook_time": "6-8 hr on low or 3-4 hr on high, plus 15-30 min",
+  "cook_time": "6-8 hr on low or 3-4 hr on high",
   "total_time": "",
   "oven": "",
   "tags": [
@@ -31,13 +31,13 @@
           "amount": "1",
           "unit": "can",
           "item": "mushroom pieces",
-          "note": "4 ounces, drained"
+          "note": "4 oz, drained (or 1/2 cup fresh sliced mushrooms)"
         },
         {
           "amount": "1",
           "unit": "can",
-          "item": "cream of mushroom soup",
-          "note": "10.5 ounces, condensed"
+          "item": "condensed cream of mushroom soup",
+          "note": "10.5 oz"
         },
         {
           "amount": "1",
@@ -49,7 +49,13 @@
           "amount": "1",
           "unit": "carton",
           "item": "sour cream",
-          "note": "16 ounces"
+          "note": "16 oz"
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "wide egg noodles",
+          "note": "hot cooked, for serving"
         }
       ]
     }
@@ -58,19 +64,19 @@
     {
       "section": "",
       "steps": [
-        "Place chicken in a greased 2 1/2 to 4-quart slow cooker.",
-        "Pour mushrooms, soup, and soy sauce over chicken.",
+        "Place the chicken in a greased 2 1/2 to 4-quart slow cooker.",
+        "Pour the mushrooms, soup and soy sauce over the chicken.",
         "Cover and cook on low heat 6-8 hours or on high heat 3-4 hours.",
-        "Break up chicken with two forks.",
-        "Stir in sour cream. Cover and cook on low heat 15-30 minutes.",
+        "Break up the chicken with two forks. Stir in the sour cream.",
+        "Cover and cook on low heat 15-30 minutes.",
         "Serve over hot cooked wide egg noodles."
       ]
     }
   ],
   "notes": [
-    "1/2 cup fresh sliced mushrooms can be substituted for the canned mushroom pieces."
+    "1/2 cup fresh sliced mushrooms can be substituted for the canned mushrooms."
   ],
-  "photo": null,
+  "photo": "images/chicken-stroganoff-dish.jpg",
   "images": [
     "images/chicken-stroganoff.jpg"
   ],
@@ -79,10 +85,15 @@
   ],
   "added": "2026-12-02",
   "made": {
-    "card_by": "unknown (made before version info was kept)",
+    "card_by": "claude-opus-5-5",
     "card_last_changed": "2026-12-08",
     "card_last_commit": "Re-read 13 recipes with Claude (Sonnet), checked against their originals",
     "tags_date": "2026-12-25",
-    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card"
-  }
+    "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
+    "card_date": "2026-12-25T17:51Z",
+    "pipeline": "ingest.py 772a99b",
+    "picture_date": "2026-12-25T18:01Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-5"
+  },
+  "photo_generated": true
 }
