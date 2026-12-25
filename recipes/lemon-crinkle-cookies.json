@@ -105,12 +105,13 @@
     }
   ],
   "notes": [],
-  "photo": null,
+  "photo": "images/lemon-crinkle-cookies-dish.jpg",
   "images": [
     "images/lemon-crinkle-cookies.jpg"
   ],
   "originals": [
     "originals/lemon-crinkle-cookies.pdf"
   ],
-  "added": "2026-12-02"
+  "added": "2026-12-02",
+  "photo_generated": true
 }
