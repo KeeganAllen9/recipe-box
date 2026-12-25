@@ -107,11 +107,14 @@
     const notes = (r.notes || []).length ? `<aside class="notes"><h2>Notes</h2><ul>${r.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></aside>` : '';
     const orig = [r.photo_raw, ...(r.images || [])].filter(Boolean);
     const imgs = orig.length ? `<details class="original"><summary>See the original${orig.length > 1 ? 's' : ''}</summary>${orig.map(src => `<img src="${esc(src)}" alt="Original of ${esc(r.title)}" loading="lazy">`).join('')}</details>` : '';
+    // Version info (when and with what the card and picture were made): only in the page source, not shown.
+    const made = r => Object.entries(r.made || { note: 'no version info' }).map(([k, v]) => `${k}: ${v}`).join('; ').replace(/--/g, '-');
     app.innerHTML = `
       <a class="back" href="#/">&larr; All recipes</a>
-      <article class="recipe">
+      <article class="recipe" data-made="${esc(JSON.stringify(r.made || {}))}">
+      <!-- ${esc(made(r))} -->
         <header${r.photo ? ' class="has-photo"' : ''}>
-          ${r.photo ? `<img class="hero" src="${esc(r.photo)}" alt="${esc(r.title)}">` : ''}${r.photo && r.photo_generated ? `<p class="hero-note">Picture made by AI from the recipe, not a photo of this dish</p>` : ''}
+          ${r.photo ? `<img class="hero" src="${esc(r.photo)}" alt="${esc(r.title)}">` : ''}${r.photo && r.photo_generated ? `<p class="hero-note">${r.photo_generated === 'drawn' ? 'Drawing' : 'Picture'} made by AI from the recipe, not a photo of this dish</p>` : ''}
           <p class="kicker">${esc([r.cuisine, r.type].filter(Boolean).join(DOT))}</p>
           <h1>${esc(r.title)}</h1>
           ${r.description ? `<p class="desc">${esc(r.description)}</p>` : ''}

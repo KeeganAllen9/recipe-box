@@ -4,3 +4,4 @@ pymupdf
 pillow-heif
 rapidocr_onnxruntime
 opencv-python-headless
+cairosvg

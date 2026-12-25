@@ -76,6 +76,27 @@ USAGE = {"calls": 0, "cost_usd": 0.0, "five_hour": None, "resets_at": None}  # w
 USAGE_CAP = float(os.environ.get("RECIPE_USAGE_CAP", "0.70"))
 WAIT_AT_CAP = True  # long runs wait for the session to reset; the hourly run (--quiet) stops and tries next hour
 
+# Cloud run (see CLOUD_RUN.md). RECIPE_ASK=relay: instead of starting claude -p, each question is written to RELAY_DIR
+# (pictures, prompt, schema) and the Claude session driving the run answers it with tools/relay.py.
+ASK_MODE = os.environ.get("RECIPE_ASK", "claude")
+RELAY_DIR = Path(os.environ.get("RECIPE_RELAY_DIR", tempfile.gettempdir())) / "recipe-relay"
+RELAY_TIMEOUT = float(os.environ.get("RECIPE_RELAY_TIMEOUT", "1800"))
+# Where dish pictures come from: gate (the desktop), gemini (Google's image API, needs GEMINI_API_KEY), none,
+# or auto (the desktop if it answers, else Gemini if there's a key, else none).
+IMAGE_BACKEND = os.environ.get("RECIPE_IMAGE_BACKEND", "auto")
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.environ.get("RECIPE_GEMINI_MODEL", "gemini-2.5-flash-image")
+MAX_PER_RUN = int(os.environ.get("RECIPE_MAX_PER_RUN", "0"))
+# Who reads the recipes, for the hidden version info on each card. The cloud run sets RECIPE_READER to its model.
+READER = os.environ.get("RECIPE_READER") or ("Claude, cloud session (relay)" if ASK_MODE == "relay" else f"Claude Code ({MODEL})")
+# The site's tag list. The model picks only from these (plus tags people add on purpose, KEEP_TAGS), so the
+# tag chips stay a short, useful list. Add a word here to allow it.
+TAG_VOCAB = ["beef", "berries", "brown butter", "chicken", "chocolate", "cinnamon", "copycat", "curry",
+             "dairy-free", "gluten-free", "holiday", "instant pot", "lemon", "make-ahead", "no-bake", "nuts", "oats",
+             "one-pan", "orange", "pasta", "peanut butter", "poppy seed", "pork", "quick", "rice", "slow cooker",
+             "stir-fry", "vegetarian", "yeast", "banana"]
+TAG_MAX = 4  # 0: no limit. The cloud run uses this as its usage cap.
+
 
 class UsageCapped(Exception):
     pass
@@ -146,10 +167,14 @@ Rules:
 - prep_time, cook_time, total_time: as written, like "20 min" or "1 hr 15 min".
 - author: who the recipe is credited to on the page ("From the kitchen of Aunt May" gives "Aunt May"), else "".
 - source: where it came from if shown (cookbook, magazine, website), else the medium, like "Handwritten card".
-- tags: up to 5 short lowercase tags that are clearly true. Diet labels or badges printed on the page (like GF, DF, V, Q for quick) count. Diet (vegetarian, vegan, gluten-free, dairy-free, only when the
-  ingredient list proves it), occasion (holiday, thanksgiving, christmas), method (no-bake, slow cooker, one-pan, make-ahead, grill),
-  or a main ingredient (chicken, chocolate, apple). Don't repeat the type or cuisine as a tag, and don't tag
-  serving suggestions or optional swaps.
+- tags: 1 to 3 tags, ONLY from this list, each one clearly true from reading the recipe: {', '.join(sorted(TAG_VOCAB))}.
+  A main ingredient tag only if that food is a defining part of the dish (chocolate for chocolate chip cookies,
+  not for a pinch of cocoa). berries: strawberries, blueberries, raspberries and the like. orange and lemon: the
+  fruit, zest or juice is a main flavor. Method tags only when the steps say so (slow cooker, instant pot, no-bake,
+  stir-fry; one-pan means everything cooks in one pot, skillet or sheet pan; make-ahead means the recipe says to
+  chill, rest overnight or freeze ahead). quick: the recipe says 30 minutes or less in total. Diet tags only when
+  printed on the page or the ingredient list proves it. holiday: the recipe names a holiday. Fewer is better: leave
+  out a tag that only repeats the type (cookie, pie, bread) or cuisine.
 - notes: tips, variations, storage or substitutions actually written on the recipe (boxed tips count), each a short
   sentence. The story or intro paragraph above a recipe isn't a note, except for a concrete cooking tip inside it.
   Never add your own tips, and never comment on the recipe itself. Nutrition facts and calorie counts are not
@@ -1113,6 +1138,32 @@ def respect_cap():
     USAGE["five_hour"] = None
 
 
+def relay_ask(prompt, pics, schema, model):
+    """Cloud run: write the question to RELAY_DIR/<n>/ and wait for the driving Claude session to answer it."""
+    RELAY_DIR.mkdir(parents=True, exist_ok=True)
+    n = 1 + max([int(d.name) for d in RELAY_DIR.iterdir() if d.name.isdigit()], default=0)
+    q = RELAY_DIR / f"{n:04d}"
+    tmp = RELAY_DIR / f".{n:04d}"
+    tmp.mkdir()
+    names = []
+    for k, im in enumerate(pics):
+        name = f"pic{k:02d}.jpg"
+        fit(im, 2400).save(tmp / name, "JPEG", quality=90)
+        names.append(name)
+    (tmp / "prompt.txt").write_text(prompt, encoding="utf-8")
+    (tmp / "schema.json").write_text(json.dumps(schema, indent=1), encoding="utf-8")
+    (tmp / "request.json").write_text(json.dumps({"model": model or MODEL, "pictures": names}), encoding="utf-8")
+    tmp.rename(q)  # appears all at once
+    print(f"  (question {q.name} waiting for an answer)", flush=True)
+    ans, start = q / "answer.json", time.time()
+    while not ans.exists():
+        if time.time() - start > RELAY_TIMEOUT:
+            raise RuntimeError(f"no answer to question {q.name} within {RELAY_TIMEOUT / 60:.0f} min")
+        time.sleep(2)
+    USAGE["calls"] += 1
+    return json.loads(ans.read_text("utf-8"))
+
+
 def ask(prompt, imgs, schema, model=None, tries=3, zoom=True):
     """One headless Claude Code call: the pictures and the prompt go in as a single message, and the
     reply comes back as JSON matching schema. No tools, no session saved, run outside the repo."""
@@ -1130,6 +1181,8 @@ def ask(prompt, imgs, schema, model=None, tries=3, zoom=True):
                   "every line, but they are the same page: never count a line twice because it appears in two "
                   "pieces. The same line can legitimately appear twice on a page (salt in two sections); keep both "
                   "when the whole page shows both.\n\n" + prompt)
+    if ASK_MODE == "relay":
+        return relay_ask(prompt, pics, schema, model)
     content.append({"type": "text", "text": prompt})
     msg = json.dumps({"type": "user", "message": {"role": "user", "content": content}})
     cmd = [CLAUDE, "-p", "--model", model or MODEL, "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
@@ -1339,7 +1392,7 @@ def clean(d):
         if r[k].islower():
             r[k] = r[k].title()
     r["title"] = r["title"] or "Untitled Recipe"
-    r["tags"] = sorted({s(t).lower() for t in d.get("tags") or [] if s(t)} - {r["type"].lower(), r["cuisine"].lower(), ""})[:6]
+    r["tags"] = sorted({s(t).lower() for t in d.get("tags") or [] if s(t).lower() in TAG_VOCAB})[:TAG_MAX]
     r["ingredients"] = []
     for sec in d.get("ingredients") or []:
         items = [{k: s(i.get(k)) for k in ("amount", "unit", "item", "note")} for i in sec.get("items") or []]
@@ -1456,8 +1509,42 @@ def save(r, imgs, photo, sources, dishes):
            "images": paths,
            "originals": keep_originals(slug, sources, dishes),
            "added": datetime.date.today().isoformat()}
+    stamp_card(out)
+    if photo:
+        stamp_picture(out, "photo from the original")
     (RECIPES / f"{slug}.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return slug
+
+
+_PIPELINE = None
+
+
+def pipeline_version():
+    """ingest.py's version: the commit it was run from (plus "+changes" if the file differs from it)."""
+    global _PIPELINE
+    if _PIPELINE is None:
+        sha = git("rev-parse", "--short", "HEAD", check=False).stdout.strip() or "unknown"
+        dirty = git("status", "--porcelain", "--", "tools/ingest.py", check=False).stdout.strip()
+        _PIPELINE = f"ingest.py {sha}{'+changes' if dirty else ''}"
+    return _PIPELINE
+
+
+def now_utc():
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+
+
+def stamp_card(r):
+    """Hidden version info on the card: when it was read and with what. Not shown on the site."""
+    made = dict(r.get("made") or {})
+    made.update({"card_date": now_utc(), "card_by": READER, "pipeline": pipeline_version()})
+    made.pop("note", None)
+    r["made"] = made
+
+
+def stamp_picture(r, by):
+    made = dict(r.get("made") or {})
+    made.update({"picture_date": now_utc(), "picture_by": by})
+    r["made"] = made
 
 
 def build_index():
@@ -1498,7 +1585,8 @@ def pull_inbox():
             (dest / p.rsplit("/", 1)[1]).write_bytes(data)
         done_paths += paths
         got += 1
-    if done_paths and not clear_inbox(done_paths, f"Pulled {got} upload{'s' if got > 1 else ''}"):
+    msg = f"Pulled {got} upload{'s' if got > 1 else ''}"
+    if done_paths and not (save_drop_state(msg, done_paths) if CLOUD else clear_inbox(done_paths, msg)):
         print("  Couldn't clear those from the website inbox, they may come through again next time.")
     return got
 
@@ -1518,6 +1606,59 @@ def clear_inbox(paths, msg):
             return True
         except subprocess.CalledProcessError:
             git("fetch", "-q", "origin", "inbox", check=False)  # someone uploaded meanwhile, try on top of that
+        finally:
+            idx.unlink(missing_ok=True)
+    return False
+
+
+# ---------------------------------------------------------------- cloud run: drop/ lives on the inbox branch
+# A cloud machine starts empty every time, so anything still in drop/ (not read yet, held for review, skipped)
+# is kept on the inbox branch under drop/ and brought back at the start of the next run.
+
+CLOUD = False
+
+
+def restore_drop_state():
+    """Bring drop/ back from the inbox branch. Returns how many files came back."""
+    if git("fetch", "-q", "origin", "inbox", check=False).returncode != 0:
+        return 0
+    n = 0
+    for row in git("ls-tree", "-r", "origin/inbox", "--", "drop").stdout.splitlines():
+        meta, _, path = row.partition("\t")
+        dest = ROOT / path
+        if dest.exists():
+            continue
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(subprocess.run(["git", "cat-file", "blob", meta.split()[2]], cwd=ROOT, capture_output=True,
+                                        check=True).stdout)
+        n += 1
+    return n
+
+
+def save_drop_state(msg, remove=()):
+    """Make the inbox branch's drop/ match the local drop/, and remove `remove` (pulled uploads), in one commit."""
+    idx = ROOT / ".git" / "inbox-index"
+    env = {**os.environ, "GIT_INDEX_FILE": str(idx)}
+    files = [f for f in sorted(DROP.rglob("*")) if f.is_file()]
+    for _ in range(3):
+        try:
+            run = lambda *a: subprocess.run(["git", *a], cwd=ROOT, env=env, capture_output=True, text=True,
+                                            check=True).stdout.strip()
+            run("read-tree", "origin/inbox")
+            run("rm", "--cached", "-r", "-q", "--ignore-unmatch", "--", "drop", *remove)
+            for f in files:
+                sha = run("hash-object", "-w", "--", str(f))
+                run("update-index", "--add", "--cacheinfo", f"100644,{sha},{f.relative_to(ROOT).as_posix()}")
+            tree = run("write-tree")
+            if tree == run("rev-parse", "origin/inbox^{tree}"):
+                return True
+            commit = run("commit-tree", tree, "-p", "origin/inbox", "-m", msg)
+            run("push", "-q", "origin", f"{commit}:refs/heads/inbox")
+            git("fetch", "-q", "origin", "inbox", check=False)
+            return True
+        except subprocess.CalledProcessError as e:
+            print(f"  (saving drop/ to the inbox branch failed, retrying: {(e.stderr or '').strip()[:200]})")
+            git("fetch", "-q", "origin", "inbox", check=False)
         finally:
             idx.unlink(missing_ok=True)
     return False
@@ -1855,6 +1996,7 @@ def touch_up(slugs, args):
         fit(ai, 1400).save(IMAGES / f"{slug}-dish.jpg", "JPEG", quality=86, optimize=True)
         r["photo"], r["photo_raw"] = f"images/{slug}-dish.jpg", raw_rel
         r.pop("photo_generated", None)
+        stamp_picture(r, f"photo from the original, touched up by SDXL-Turbo (strength {AI_STRENGTH}), checked by {READER}")
         (RECIPES / f"{slug}.json").write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         changed += 1
     print(f"  {changed} photo{'s' if changed != 1 else ''} updated.")
@@ -1865,7 +2007,7 @@ KEEP_TAGS = {"sea level", "high altitude"}  # tags people add on purpose that a 
 
 GEN_SCHEMA = {"type": "object", "properties": {"prompt": STR, "must_show": {"type": "array", "items": STR},
               "must_not_show": {"type": "array", "items": STR}}, "required": ["prompt", "must_show", "must_not_show"]}
-GEN_PROMPT = """Write a prompt for an image model (FLUX) that will make a photo of this finished dish, the way this
+GEN_PROMPT = """Write a prompt for an image model that will make a photo of this finished dish, the way this
 recipe leaves it when it's served. The picture goes on the recipe card, so it must match the recipe exactly:
 - Show only foods that are in the ingredient list, in the form the steps leave them (baked, sliced, mixed in, melted).
 - No garnishes, sides, sauces, drinks or toppings unless the recipe has them. Plain dishware is fine.
@@ -1898,6 +2040,7 @@ same food: nothing added, removed or turned into something else, and no text or 
 the problems."""
 GEN_ROUNDS = int(os.environ.get("RECIPE_GEN_ROUNDS", "3"))
 GEN_PER_ROUND = int(os.environ.get("RECIPE_GEN_PER_ROUND", "2"))
+GEN_PER_ROUND_PAID = int(os.environ.get("RECIPE_GEN_PER_ROUND_PAID", "1"))  # Gemini charges per picture
 
 
 def gate_ok():
@@ -1908,6 +2051,122 @@ def gate_ok():
         return False
 
 
+def image_backend():
+    """Which picture maker this run uses: 'gate', 'gemini' or None."""
+    b = IMAGE_BACKEND.lower()
+    if b == "none":
+        return None
+    if b in ("gate", "auto") and gate_ok():
+        return "gate"
+    if b in ("gemini", "auto") and GEMINI_KEY:
+        return "gemini"
+    return None
+
+
+def gemini_picture(prompt, width, height):
+    """One picture from Google's Gemini image model. Returns {"image": base64 jpeg} or {"error": ...}."""
+    ratio = "4:3" if width > height else ("3:4" if height > width else "1:1")
+    body = {"contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": ratio}}}
+    for attempt in range(3):
+        try:
+            res = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent",
+                                headers={"x-goog-api-key": GEMINI_KEY}, json=body, timeout=180)
+            if res.status_code in (429, 500, 503) and attempt < 2:
+                time.sleep(20 * (attempt + 1))
+                continue
+            if res.status_code >= 400:
+                return {"error": f"Gemini said {res.status_code}: {res.text[:200]}"}
+            for part in (res.json().get("candidates") or [{}])[0].get("content", {}).get("parts", []):
+                data = (part.get("inlineData") or part.get("inline_data") or {}).get("data")
+                if data:
+                    im = Image.open(io.BytesIO(base64.b64decode(data))).convert("RGB")
+                    return {"image": b64jpeg(im)}
+            return {"error": "Gemini sent no picture (" + json.dumps(res.json())[:200] + ")"}
+        except Exception as e:
+            err = str(e).replace(GEMINI_KEY, "***") if GEMINI_KEY else str(e)
+            if attempt == 2:
+                return {"error": f"Gemini failed: {err[:200]}"}
+            time.sleep(10)
+    return {"error": "Gemini failed"}
+
+
+def render_pictures(backend, items):
+    """Draw every item ({prompt, seed, width, height}); returns one {"image"} or {"error"} per item, in order."""
+    if backend == "gemini":
+        return [gemini_picture(i["prompt"], i["width"], i["height"]) for i in items]
+    res = requests.post(f"{IMAGE_SERVER}/image/render", json={"images": [{"mode": "generate", "items": items}]},
+                        timeout=7200)
+    res.raise_for_status()
+    outs = res.json()["images"][0]
+    if "images" not in outs:
+        raise RuntimeError(outs.get("error") or outs)
+    return outs["images"]
+
+
+DRAW_SCHEMA = {"type": "object", "properties": {"svg": STR}, "required": ["svg"]}
+DRAW_PROMPT = """Draw this finished dish as an illustration for its recipe card: one complete SVG document, viewBox
+"0 0 1200 900" (4:3), seen from about 45 degrees above, on a warm plain background (#efe6d4) with a soft shadow under
+the dish. Detailed flat-vector food illustration: build each food from many shapes, with gradients for volume, darker
+shading and lighter highlights, and texture (crumbs, sugar, grill marks, sauce gloss, herb flecks) so it reads as
+appetizing food, not icons. It must match the recipe exactly:
+- Show only foods in the ingredient list, in the form the steps leave them (baked, sliced, glazed, mixed in), in the
+  dish or pan the recipe uses, plated the way the steps end.
+- No garnishes, sides, sauces or toppings the recipe doesn't have. No text, labels, logos, people or hands.
+- Everything inside the SVG: no external images, fonts or links.{extra}
+
+RECIPE:
+{card}"""
+DRAW_ROUNDS = int(os.environ.get("RECIPE_DRAW_ROUNDS", "2"))
+
+
+def svg_to_image(svg):
+    import cairosvg  # only needed for drawn covers
+    if re.search(r"<(script|foreignObject)|(?:xlink:)?href\s*=\s*[\"'](?!#)", svg, re.I):
+        raise ValueError("the drawing has scripts or outside links")
+    png = cairosvg.svg2png(bytestring=svg.encode("utf-8"), output_width=1400, output_height=1050)
+    return Image.open(io.BytesIO(png)).convert("RGB")
+
+
+def draw_covers(slugs, args):
+    """Last resort for recipes with no photo and no passing generated picture: Claude draws the dish as an SVG
+    illustration, which is checked against the recipe like a generated picture. Saved with photo_generated='drawn'."""
+    slugs = [x for x in slugs if x]
+    if args.no_ai or not slugs or os.environ.get("RECIPE_DRAWN_COVERS", "1") != "1":
+        return 0
+    done = 0
+    print(f"\nDrawing covers for {len(slugs)} recipe{'s' if len(slugs) > 1 else ''} (last resort, checked by Claude)...")
+    for slug in slugs:
+        r = json.loads((RECIPES / f"{slug}.json").read_text("utf-8"))
+        if r.get("photo"):
+            continue
+        problems = []
+        for rnd in range(DRAW_ROUNDS):
+            extra = ("\n\nAn earlier drawing had these problems, fix them:\n- " + "\n- ".join(problems)) if problems else ""
+            try:
+                im = svg_to_image(ask(DRAW_PROMPT.format(card=card_text(r), extra=extra), [], DRAW_SCHEMA)["svg"])
+                v = ask(PIC_CHECK_PROMPT.format(card=card_text(r), must="the dish as this recipe makes it", must_not="-")
+                        + "\nThis is a drawn illustration, so a flat drawn style is fine; judge only what food it shows.",
+                        [im], PIC_CHECK_SCHEMA, model=CHECK_MODEL, zoom=False)
+            except UsageCapped:
+                raise
+            except Exception as e:
+                problems = [f"couldn't use the drawing ({str(e)[:150]})"]
+                continue
+            if v["verdict"] == "matches":
+                fit(im, 1400).save(IMAGES / f"{slug}-dish.jpg", "JPEG", quality=88, optimize=True)
+                r["photo"], r["photo_generated"] = f"images/{slug}-dish.jpg", "drawn"
+                stamp_picture(r, f"drawn as SVG by {READER}, checked by {READER}")
+                (RECIPES / f"{slug}.json").write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+                done += 1
+                print(f"  {r['title']}: drawn cover made (round {rnd + 1})")
+                break
+            problems = [s(x) for x in v["problems"] if s(x)] or ["the check didn't pass it"]
+        else:
+            print(f"  {r['title']}: no drawing passed the check ({'; '.join(problems[:3])}), keeping the plain cover")
+    return done
+
+
 def generate_pictures(slugs, args):
     """Make a dish picture for recipes that have no photo: Claude writes the image prompt from the card, FLUX on
     the desktop draws a few, and Claude checks each against the recipe. A picture is only used if it passes;
@@ -1915,12 +2174,14 @@ def generate_pictures(slugs, args):
     slugs = [x for x in slugs if x]
     if args.no_ai or not slugs:
         return 0
-    if not gate_ok():
-        print("\nThe desktop image server isn't reachable, recipes without a photo keep the plain cover.")
-        return 0
+    backend = image_backend()
+    if not backend:
+        print("\nNo picture maker is available (the desktop isn't reachable and there's no GEMINI_API_KEY).")
+        return draw_covers(slugs, args)
     recs = {slug: json.loads((RECIPES / f"{slug}.json").read_text("utf-8")) for slug in slugs}
     todo, feedback, specs, done = list(slugs), {}, {}, 0
-    print(f"\nMaking dish pictures for {len(todo)} recipe{'s' if len(todo) > 1 else ''} (FLUX on the desktop, checked by Claude)...")
+    maker = "FLUX on the desktop" if backend == "gate" else f"Gemini ({GEMINI_MODEL})"
+    print(f"\nMaking dish pictures for {len(todo)} recipe{'s' if len(todo) > 1 else ''} ({maker}, checked by Claude)...")
     for rnd in range(GEN_ROUNDS):
         if not todo:
             break
@@ -1936,20 +2197,14 @@ def generate_pictures(slugs, args):
             except Exception as e:
                 print(f"  {r['title']}: couldn't write an image prompt ({e})")
                 continue
-            for k in range(GEN_PER_ROUND):
+            for k in range(GEN_PER_ROUND if backend == "gate" else GEN_PER_ROUND_PAID):
                 items.append({"prompt": specs[slug]["prompt"], "seed": int(hashlib.md5(f"{slug}{rnd}{k}".encode()).hexdigest()[:8], 16),
                               "width": 1024, "height": 768})
                 owners.append(slug)
         if not items:
             break
         try:
-            res = requests.post(f"{IMAGE_SERVER}/image/render", json={"images": [{"mode": "generate", "items": items}]},
-                                timeout=7200)
-            res.raise_for_status()
-            outs = res.json()["images"][0]
-            if "images" not in outs:
-                raise RuntimeError(outs.get("error") or outs)
-            outs = outs["images"]
+            outs = render_pictures(backend, items)
         except Exception as e:
             print(f"  Picture generation failed ({e}).")
             break
@@ -1980,13 +2235,15 @@ def generate_pictures(slugs, args):
             if old_raw and (ROOT / old_raw).exists():
                 (ROOT / old_raw).unlink()
             r["photo"], r["photo_generated"] = f"images/{slug}-dish.jpg", True
+            stamp_picture(r, (f"Gemini ({GEMINI_MODEL})" if backend == "gemini" else "FLUX.1-schnell on the desktop")
+                          + f", checked by {READER}")
             (RECIPES / f"{slug}.json").write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             done += 1
             print(f"  {r['title']}: picture made (round {rnd + 1})")
         todo = [x for x in todo if x not in passed]
     for slug in todo:
-        print(f"  {recs[slug]['title']}: no picture passed the check ({'; '.join(feedback.get(slug, [])[:4]) or 'none made'}), keeping the plain cover")
-    return done
+        print(f"  {recs[slug]['title']}: no picture passed the check ({'; '.join(feedback.get(slug, [])[:4]) or 'none made'})")
+    return done + draw_covers(todo, args)
 
 
 EDITABLE = ["title", "description", "cuisine", "type", "uploaded_by", "author", "source", "source_url", "yield", "prep_time",
@@ -2205,15 +2462,19 @@ def redo(args):
         for key in EDITABLE:
             if key not in ("uploaded_by", "source_url"):
                 new[key] = r.get(key)
+        stamp_card(new)
         p.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         redone.append(slug)
         if old.get("photo") and not old.get("photo_generated"):
             touch.append(slug)
+        elif old.get("photo_generated") and str((old.get("made") or {}).get("picture_by", "")).startswith("Gemini"):
+            pass  # already has a picture from the current picture maker
         else:
             photo = find_photo(pages) if pages else None  # a real dish photo on the original beats a made one
             if photo:
                 new["photo"] = save_photo(slug, photo)
                 new.pop("photo_generated", None)
+                stamp_picture(new, "photo from the original")
                 p.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
                 touch.append(slug)
             else:
@@ -2225,8 +2486,31 @@ def redo(args):
           + (f", session at {USAGE['five_hour']:.0%}." if USAGE["five_hour"] is not None else "."))
     for slug, probs in held:
         print(f"  kept the old card for {slug}: {'; '.join(probs[:3])}")
-    if (redone or touch or gen) and not args.no_push and publish(f"Re-read {len(redone)} recipes with Claude, redo photos"):
+    if (redone or touch or gen) and not args.no_push and publish(f"Re-read {len(redone)} recipe{'s' if len(redone) != 1 else ''} ({READER}), redo photos"):
         print(f"Published ({total} in the box).")
+
+
+REDO_QUEUE = "_redo"  # drop/_redo/<recipe id>: published recipes waiting to be read again (cloud run)
+
+
+def queued_redos():
+    q = DROP / REDO_QUEUE
+    return sorted(f.name for f in q.iterdir() if f.is_file()) if q.exists() else []
+
+
+def run_redo_queue(args, budget):
+    """Cloud run: after new uploads, use what's left of --max on recipes queued in drop/_redo/."""
+    queue = queued_redos()
+    if not queue or (args.max and budget <= 0):
+        return
+    take = queue[:budget] if args.max else queue
+    print(f"\nRe-reading {len(take)} of {len(queue)} queued recipe{'s' if len(queue) > 1 else ''}: {', '.join(take)}")
+    args.redo = take
+    redo(args)
+    for slug in take:  # done, or kept its old card (listed above)
+        (DROP / REDO_QUEUE / slug).unlink(missing_ok=True)
+    left = len(queued_redos())
+    print(f"{left} recipe{'s' if left != 1 else ''} still queued for re-reading.")
 
 
 def publish(msg):
@@ -2275,7 +2559,15 @@ def main():
     ap.add_argument("--redo", nargs="*", metavar="RECIPE_ID",
                     help="read published recipes again from their originals and redo their photos (no ids: all of them)")
     ap.add_argument("--find-photos", action="store_true", help="look for dish photos for every recipe without one")
+    ap.add_argument("--cloud", action="store_true",
+                    help="cloud run (CLOUD_RUN.md): keep drop/ on the inbox branch between runs, no prompts")
+    ap.add_argument("--queue-redo", nargs="*", metavar="RECIPE_ID",
+                    help="queue published recipes (no ids: all of them) to be read again by later cloud runs, then stop")
+    ap.add_argument("--max", type=int, default=MAX_PER_RUN, metavar="N",
+                    help="read at most N recipes this run; the rest wait for the next run (0: no limit)")
     args = ap.parse_args()
+    global CLOUD
+    CLOUD = args.cloud
     args.auto = not args.review
     if args.log:
         log = Path(args.log)
@@ -2285,6 +2577,25 @@ def main():
         sys.stdout = sys.stderr = open(log, "a", encoding="utf-8", buffering=1)
     for d in (DROP, RECIPES, IMAGES):
         d.mkdir(exist_ok=True)
+
+    if args.queue_redo is not None:
+        CLOUD = True
+        git("pull", "-q", "--rebase", check=False)
+        restore_drop_state()
+        slugs = args.queue_redo or [p.stem for p in sorted(RECIPES.glob("*.json")) if p.name != "index.json"]
+        (DROP / REDO_QUEUE).mkdir(parents=True, exist_ok=True)
+        for slug in slugs:
+            if (RECIPES / f"{slug}.json").exists():
+                (DROP / REDO_QUEUE / slug).write_text(now_utc() + "\n", encoding="utf-8")
+            else:
+                print(f"  {slug}: no such recipe")
+        if args.no_push:
+            print(f"{len(queued_redos())} recipes queued locally (not saved to the inbox branch).")
+        elif save_drop_state(f"Queue {len(slugs)} recipes to be read again"):
+            print(f"{len(queued_redos())} recipes queued. Cloud runs (--cloud) read them after any new uploads.")
+        else:
+            print("Couldn't save the queue to the inbox branch.")
+        return
 
     if args.reindex:
         print(f"Index rebuilt with {build_index()} recipes.")
@@ -2354,6 +2665,10 @@ def main():
     if not args.no_push:
         git("pull", "-q", "--rebase", check=False)
     started = datetime.datetime.now()
+    if CLOUD and not args.no_push:
+        back = restore_drop_state()
+        if back:
+            print(f"Brought back {back} file{'s' if back != 1 else ''} waiting in drop/ from earlier runs.")
     n = pull_inbox()
     if n or args.url or (not args.quiet):
         print(f"=== {started:%Y-%m-%d %H:%M}")
@@ -2364,16 +2679,24 @@ def main():
     if args.reviewed:
         jobs = [j for j in jobs if j[0].is_dir() and (j[0] / "reviewed.json").exists()]
     if not jobs:
+        if CLOUD and queued_redos():
+            run_redo_queue(args, args.max)
+            if not args.no_push and not save_drop_state("Update recipes waiting in drop/"):
+                print("  Couldn't save the re-read queue to the inbox branch; some may be read again next run.")
+            return
         if not args.quiet:
             print(f"Nothing to add. Put recipe photos or files in {DROP}")
             waiting_note()
         return
     if args.quiet and not n:
         print(f"=== {started:%Y-%m-%d %H:%M}")
-    if not Path(CLAUDE).exists() and not shutil.which(CLAUDE):
+    if ASK_MODE != "relay" and not Path(CLAUDE).exists() and not shutil.which(CLAUDE):
         print(f"Can't find Claude Code ({CLAUDE}). Install it, sign in once with  claude , or set RECIPE_CLAUDE.")
         sys.exit(1)
 
+    if args.max and len(jobs) > args.max:
+        print(f"{len(jobs)} recipes waiting; reading {args.max} this run, the rest wait for the next one.")
+        jobs = jobs[:args.max]
     added, photos, missing = [], [], []
     global WAIT_AT_CAP
     WAIT_AT_CAP = not args.quiet
@@ -2398,13 +2721,19 @@ def main():
     waiting_note()
     if not added:
         print("\nNothing new saved.")
-        return
-    if args.no_push:
+    elif args.no_push:
         print(f"\nSaved {len(added)} locally ({total} in the box). Not pushed.")
-        return
-    msg = "Add " + ", ".join(added) if len(added) <= 3 else f"Add {len(added)} recipes"
-    if publish(msg):
-        print(f"\nPublished {len(added)} recipe{'s' if len(added) > 1 else ''} ({total} in the box). The site updates in a minute or two.")
+    else:
+        msg = "Add " + ", ".join(added) if len(added) <= 3 else f"Add {len(added)} recipes"
+        if publish(msg):
+            print(f"\nPublished {len(added)} recipe{'s' if len(added) > 1 else ''} ({total} in the box). The site updates in a minute or two.")
+        elif CLOUD:
+            print("  Not published, so nothing is taken out of the waiting list.")
+            return
+    if CLOUD:
+        run_redo_queue(args, args.max - len(jobs))
+    if CLOUD and not args.no_push and not save_drop_state("Update recipes waiting in drop/"):
+        print("  Couldn't save what's left in drop/ to the inbox branch; it may be read again next run.")
 
 
 if __name__ == "__main__":
