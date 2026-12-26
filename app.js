@@ -136,7 +136,7 @@
       <article class="recipe" data-made="${esc(JSON.stringify(r.made || {}))}">
       <!-- ${esc(made(r))} -->
         <header${r.photo ? ' class="has-photo"' : ''}>
-          ${r.photo ? `<img class="hero" src="${esc(r.photo)}" alt="${esc(r.title)}">` : ''}${r.photo && r.photo_generated ? `<p class="hero-note">Picture from recipe instructions, made with AI</p>` : ''}
+          ${r.photo ? `<img class="hero" src="${esc(r.photo)}" alt="${esc(r.title)}">` : ''}${r.photo && r.photo_generated ? `<p class="hero-note">${r.photo_generated === 'photo' ? 'Picture recreated from the original photo, made with AI' : 'Picture from recipe instructions, made with AI'}</p>` : ''}
           <p class="kicker">${esc([r.cuisine, r.type].filter(Boolean).join(DOT))}</p>
           <h1>${esc(r.title)}</h1>
           ${r.description ? `<p class="desc">${esc(r.description)}</p>` : ''}

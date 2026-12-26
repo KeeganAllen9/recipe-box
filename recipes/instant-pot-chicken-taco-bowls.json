@@ -157,5 +157,6 @@
     "pipeline": "ingest.py 643cb31",
     "picture_date": "2026-12-26T01:58Z"
   },
-  "photo_generated": true
+  "photo_generated": true,
+  "photo_raw": "images/instant-pot-chicken-taco-bowls-dish-raw.jpg"
 }

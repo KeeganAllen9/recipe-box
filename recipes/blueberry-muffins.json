@@ -123,5 +123,6 @@
     "pipeline": "ingest.py ad3b538",
     "picture_date": "2026-12-26T01:57Z"
   },
-  "photo_generated": true
+  "photo_generated": true,
+  "photo_raw": "images/blueberry-muffins-dish-raw.jpg"
 }

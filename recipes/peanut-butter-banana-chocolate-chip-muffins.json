@@ -138,5 +138,6 @@
     "pipeline": "ingest.py 4e6c26d",
     "picture_date": "2026-12-26T01:58Z"
   },
-  "photo_generated": true
+  "photo_generated": true,
+  "photo_raw": "images/peanut-butter-banana-chocolate-chip-muffins-dish-raw.jpg"
 }

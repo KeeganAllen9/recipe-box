@@ -135,5 +135,6 @@
     "pipeline": "ingest.py ad3b538",
     "picture_date": "2026-12-26T02:01Z"
   },
-  "photo_generated": true
+  "photo_generated": true,
+  "photo_raw": "images/banana-crumb-pudding-dish-raw.jpg"
 }

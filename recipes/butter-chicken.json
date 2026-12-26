@@ -207,5 +207,6 @@
     "pipeline": "ingest.py 772a99b",
     "picture_date": "2026-12-26T01:57Z"
   },
-  "photo_generated": true
+  "photo_generated": true,
+  "photo_raw": "images/butter-chicken-dish-raw.jpg"
 }

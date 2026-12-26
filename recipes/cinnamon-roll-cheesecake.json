@@ -200,5 +200,6 @@
     "pipeline": "ingest.py 643cb31",
     "picture_date": "2026-12-26T01:57Z"
   },
-  "photo_generated": true
+  "photo_generated": true,
+  "photo_raw": "images/cinnamon-roll-cheesecake-dish-raw.jpg"
 }

@@ -95,5 +95,6 @@
     "pipeline": "ingest.py 4e6c26d",
     "picture_date": "2026-12-26T02:02Z"
   },
-  "photo_generated": true
+  "photo_generated": true,
+  "photo_raw": "images/olive-garden-alfredo-sauce-dish-raw.jpg"
 }

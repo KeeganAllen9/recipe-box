@@ -1957,6 +1957,8 @@ def touch_up(slugs, args):
     slugs = [x for x in slugs if x]
     if args.no_ai or not slugs:
         return 0
+    if GEMINI_KEY and IMAGE_BACKEND.lower() != "gate":
+        return generate_pictures(slugs, args)  # Corn, 2026-12-26: AI pictures recreated from the real photo
     try:
         requests.get(f"{IMAGE_SERVER}/gate/status", timeout=5).raise_for_status()
     except Exception:
@@ -2028,6 +2030,16 @@ must_not_show: foods people often put with this dish that this recipe does not h
 
 RECIPE:
 {card}"""
+GEN_REF_NOTE = """
+
+A real photo of this dish is attached, and the image model gets it too. Write the prompt as instructions to recreate
+this same dish from the photo: the same food, cut, plated and topped the same way, in similar dishware, but as a
+better photo (better framing, light and focus). Leave out anything in the photo that isn't the dish: hands, packaging,
+text, app buttons, clutter. Where the photo and the recipe disagree, follow the recipe."""
+PIC_CHECK_REF_NOTE = """The first picture is a real photo of this dish; the second was generated from it and is the one
+to check. It must show the same dish as the photo (same food, shape, toppings, way it's served), only better framed
+and lit, and it must match the recipe. Do not count the photo's own clutter, hands or text against it.
+"""
 PIC_CHECK_SCHEMA = {"type": "object", "properties": {"verdict": {"type": "string", "enum": ["matches", "wrong"]},
                     "problems": {"type": "array", "items": STR}}, "required": ["verdict", "problems"]}
 PIC_CHECK_PROMPT = """This picture was generated to show the dish on the recipe card below. Check it strictly.
@@ -2071,10 +2083,15 @@ def image_backend():
     return None
 
 
-def gemini_picture(prompt, width, height):
-    """One picture from Google's Gemini image model. Returns {"image": base64 jpeg} or {"error": ...}."""
+def gemini_picture(prompt, width, height, ref=None):
+    """One picture from Google's Gemini image model, recreating the dish in ref (base64 jpeg) when given.
+    Returns {"image": base64 jpeg} or {"error": ...}."""
     ratio = "4:3" if width > height else ("3:4" if height > width else "1:1")
-    body = {"contents": [{"parts": [{"text": prompt}]}],
+    parts = [{"text": prompt}]
+    if ref:
+        parts = [{"inline_data": {"mime_type": "image/jpeg", "data": ref}},
+                 {"text": "Recreate the dish in this photo as a new, better food photo: " + prompt}]
+    body = {"contents": [{"parts": parts}],
             "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": ratio}}}
     for attempt in range(3):
         try:
@@ -2102,7 +2119,7 @@ def gemini_picture(prompt, width, height):
 def render_pictures(backend, items):
     """Draw every item ({prompt, seed, width, height}); returns one {"image"} or {"error"} per item, in order."""
     if backend == "gemini":
-        return [gemini_picture(i["prompt"], i["width"], i["height"]) for i in items]
+        return [gemini_picture(i["prompt"], i["width"], i["height"], i.get("ref")) for i in items]
     res = requests.post(f"{IMAGE_SERVER}/image/render", json={"images": [{"mode": "generate", "items": items}]},
                         timeout=7200)
     res.raise_for_status()
@@ -2178,15 +2195,27 @@ def draw_covers(slugs, args):
 def generate_pictures(slugs, args):
     """Make a dish picture for recipes that have no photo: Claude writes the image prompt from the card, FLUX on
     the desktop draws a few, and Claude checks each against the recipe. A picture is only used if it passes;
-    failures feed the next round's prompt. After GEN_ROUNDS rounds the recipe keeps its plain cover."""
+    failures feed the next round's prompt. After GEN_ROUNDS rounds the recipe keeps its plain cover.
+    A recipe with a real dish photo gets it recreated by Gemini instead (the photo is the reference and is kept as
+    photo_raw); if nothing passes, it keeps the real photo."""
     slugs = [x for x in slugs if x]
     if args.no_ai or not slugs:
         return 0
-    backend = image_backend()
+    recs = {slug: json.loads((RECIPES / f"{slug}.json").read_text("utf-8")) for slug in slugs}
+    refs = {}
+    for slug, r in recs.items():
+        src = r.get("photo_raw") or (r.get("photo") if not r.get("photo_generated") else None)
+        im = open_image(ROOT / src) if src and (ROOT / src).exists() else None
+        if im:
+            refs[slug] = im
+    backend = "gemini" if refs and GEMINI_KEY else image_backend()
+    if refs and backend != "gemini":
+        slugs = [x for x in slugs if x not in refs]  # only Gemini can work from the photo; keep the real ones
+        if not slugs:
+            return 0
     if not backend:
         print("\nNo picture maker is available (the desktop isn't reachable and there's no GEMINI_API_KEY).")
         return draw_covers(slugs, args)
-    recs = {slug: json.loads((RECIPES / f"{slug}.json").read_text("utf-8")) for slug in slugs}
     todo, feedback, specs, done = list(slugs), {}, {}, 0
     maker = "FLUX on the desktop" if backend == "gate" else f"Gemini ({GEMINI_MODEL})"
     print(f"\nMaking dish pictures for {len(todo)} recipe{'s' if len(todo) > 1 else ''} ({maker}, checked by Claude)...")
@@ -2201,13 +2230,15 @@ def generate_pictures(slugs, args):
                 extra = ("\n\nEarlier pictures from your prompt had these problems, write the prompt so they can't happen:\n- "
                          + "\n- ".join(feedback[slug]) + f"\nEarlier prompt: {specs[slug]['prompt']}")
             try:
-                specs[slug] = ask(GEN_PROMPT.format(card=card_text(r), extra=extra), [], GEN_SCHEMA)
+                ref = refs.get(slug)
+                specs[slug] = ask(GEN_PROMPT.format(card=card_text(r), extra=(GEN_REF_NOTE if ref else "") + extra),
+                                  [ref] if ref else [], GEN_SCHEMA)
             except Exception as e:
                 print(f"  {r['title']}: couldn't write an image prompt ({e})")
                 continue
             for k in range(GEN_PER_ROUND if backend == "gate" else GEN_PER_ROUND_PAID):
                 items.append({"prompt": specs[slug]["prompt"], "seed": int(hashlib.md5(f"{slug}{rnd}{k}".encode()).hexdigest()[:8], 16),
-                              "width": 1024, "height": 768})
+                              "width": 1024, "height": 768, "ref": b64jpeg(refs[slug]) if slug in refs else None})
                 owners.append(slug)
         if not items:
             break
@@ -2227,8 +2258,11 @@ def generate_pictures(slugs, args):
             im = Image.open(io.BytesIO(base64.b64decode(out["image"]))).convert("RGB")
             sp = specs[slug]
             try:
-                v = ask(PIC_CHECK_PROMPT.format(card=card_text(r), must=", ".join(sp["must_show"]) or "-",
-                                                must_not=", ".join(sp["must_not_show"]) or "-"), [im], PIC_CHECK_SCHEMA,
+                ref = refs.get(slug)
+                v = ask((PIC_CHECK_REF_NOTE if ref else "")
+                        + PIC_CHECK_PROMPT.format(card=card_text(r), must=", ".join(sp["must_show"]) or "-",
+                                                  must_not=", ".join(sp["must_not_show"]) or "-"),
+                        [ref, im] if ref else [im], PIC_CHECK_SCHEMA,
                         model=CHECK_MODEL, zoom=False)
             except Exception as e:
                 print(f"  {r['title']}: couldn't check the picture ({e})")
@@ -2238,20 +2272,22 @@ def generate_pictures(slugs, args):
                 feedback[slug] += [s(x) for x in v["problems"] if s(x) and s(x) not in feedback[slug]]
                 continue
             passed.add(slug)
+            ref = refs.get(slug)
+            if ref and not r.get("photo_raw"):
+                fit(ref, 1400).save(IMAGES / f"{slug}-dish-raw.jpg", "JPEG", quality=84, optimize=True)
+                r["photo_raw"] = f"images/{slug}-dish-raw.jpg"
             fit(im, 1400).save(IMAGES / f"{slug}-dish.jpg", "JPEG", quality=86, optimize=True)
-            old_raw = r.pop("photo_raw", None)
-            if old_raw and (ROOT / old_raw).exists():
-                (ROOT / old_raw).unlink()
-            r["photo"], r["photo_generated"] = f"images/{slug}-dish.jpg", True
+            r["photo"], r["photo_generated"] = f"images/{slug}-dish.jpg", "photo" if ref else True
             stamp_picture(r, (f"Gemini ({GEMINI_MODEL})" if backend == "gemini" else "FLUX.1-schnell on the desktop")
-                          + f", checked by {READER}")
+                          + (", recreated from the original photo" if ref else "") + f", checked by {READER}")
             (RECIPES / f"{slug}.json").write_text(json.dumps(r, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             done += 1
             print(f"  {r['title']}: picture made (round {rnd + 1})")
         todo = [x for x in todo if x not in passed]
     for slug in todo:
-        print(f"  {recs[slug]['title']}: no picture passed the check ({'; '.join(feedback.get(slug, [])[:4]) or 'none made'})")
-    return done + draw_covers(todo, args)
+        print(f"  {recs[slug]['title']}: no picture passed the check ({'; '.join(feedback.get(slug, [])[:4]) or 'none made'})"
+              + (", keeping the real photo" if slug in refs else ""))
+    return done + draw_covers([x for x in todo if x not in refs], args)
 
 
 EDITABLE = ["title", "description", "cuisine", "type", "uploaded_by", "author", "source", "source_url", "yield", "prep_time",
@@ -2421,6 +2457,7 @@ def set_photo(slug, file):
         shutil.copy2(src, target)
         r["originals"] = sorted(set((r.get("originals") or []) + [f"originals/{target.name}"]))
     r["photo"] = save_photo(slug, photo)
+    r.pop("photo_generated", None)
     old_raw = r.pop("photo_raw", None)
     if old_raw and (ROOT / old_raw).exists():
         (ROOT / old_raw).unlink()

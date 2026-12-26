@@ -132,5 +132,6 @@
     "pipeline": "ingest.py 2f6eeec",
     "picture_date": "2026-12-26T01:58Z"
   },
-  "photo_generated": true
+  "photo_generated": true,
+  "photo_raw": "images/singapore-noodles-with-tofu-dish-raw.jpg"
 }

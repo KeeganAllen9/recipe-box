@@ -133,5 +133,6 @@
     "pipeline": "ingest.py 2f6eeec",
     "picture_date": "2026-12-26T01:59Z"
   },
-  "photo_generated": true
+  "photo_generated": true,
+  "photo_raw": "images/thai-basil-beef-with-coconut-rice-dish-raw.jpg"
 }
