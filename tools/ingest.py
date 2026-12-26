@@ -1903,6 +1903,113 @@ def gather(include_review=False):
     return jobs
 
 
+# Duplicate protection (Corn, 2026-12-26). A new upload is a duplicate when its files are byte-for-byte the same as a
+# published recipe's originals, its link was already added, or the recipe read from it has (nearly) the same
+# ingredients and amounts as a published one. Different recipes for the same dish (several chocolate chip cookies)
+# score well under the bar: the best pair of distinct recipes on the site scored 0.61, re-reads of one recipe 0.9+.
+DUP_STOP = set("a an and or of the to for fresh chopped minced sliced diced large small medium cup cups tbsp tsp oz lb "
+               "about plus more divided optional room temperature softened melted ground".split())
+
+
+def file_hash(f):
+    h = hashlib.sha256()
+    with open(f, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def published():
+    return {p.stem: json.loads(p.read_text("utf-8")) for p in sorted(RECIPES.glob("*.json")) if p.name != "index.json"}
+
+
+def same_files(files):
+    """Slug of a published recipe whose originals include one of these exact files, or None."""
+    want = {file_hash(f) for f in files if f.is_file()}
+    if not want or not ORIGINALS.exists():
+        return None
+    for slug, r in published().items():
+        for o in r.get("originals") or []:
+            if (ROOT / o).is_file() and file_hash(ROOT / o) in want:
+                return slug
+    return None
+
+
+def amount_value(a):
+    a = lead_amount(a).replace("-", " ")
+    total, ok = 0.0, False
+    for part in a.split():
+        try:
+            n, _, d = part.partition("/")
+            total += float(n) / float(d or 1)
+            ok = True
+        except (ValueError, ZeroDivisionError):
+            break
+    return round(total, 3) if ok else None
+
+
+def ingredient_keys(r):
+    out = []
+    for sec in r.get("ingredients") or []:
+        for it in sec.get("items") or []:
+            w = {x.rstrip("s") for x in re.findall(r"[a-z]+", s(it.get("item")).lower()) if x not in DUP_STOP and len(x) > 2}
+            if w:
+                out.append((w, amount_value(it.get("amount"))))
+    return out
+
+
+def recipe_likeness(a, b):
+    """0-1: how alike two recipes' ingredient lists are. Each ingredient counts half for the same food, half more for
+    the same amount."""
+    A, B = ingredient_keys(a), ingredient_keys(b)
+    if not A or not B:
+        return 0.0
+    total, used = 0.0, set()
+    for wa, na in A:
+        best, j = 0.0, None
+        for k, (wb, _) in enumerate(B):
+            if k not in used:
+                jac = len(wa & wb) / len(wa | wb)
+                if jac > best:
+                    best, j = jac, k
+        if best >= 0.5:
+            used.add(j)
+            total += 0.5 + (0.5 if B[j][1] == na else 0)
+    return total / max(len(A), len(B))
+
+
+def title_likeness(a, b):
+    wa, wb = (set(re.findall(r"[a-z]+", s(x).lower())) - DUP_STOP for x in (a, b))
+    return len(wa & wb) / len(wa | wb) if wa and wb else 0.0
+
+
+def find_duplicate(r):
+    """(slug, why) of a published recipe this one repeats, or None."""
+    url = s(r.get("source_url"))
+    for slug, old in published().items():
+        if url and s(old.get("source_url")) == url:
+            return slug, "same link"
+        like = recipe_likeness(r, old)
+        if like >= 0.8 or (like >= 0.55 and title_likeness(r.get("title"), old.get("title")) >= 0.5):
+            return slug, f"same ingredients and amounts ({like:.0%} alike)"
+    return None
+
+
+def file_duplicate(path, slug, why):
+    """Park a duplicate upload in drop/_duplicates with a note saying which recipe it repeats."""
+    dest = DROP / "_duplicates" / path.name
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.exists():
+        dest = dest.with_name(f"{dest.stem}-{datetime.datetime.now():%H%M%S}{dest.suffix}")
+    shutil.move(str(path), str(dest))
+    folder = dest if dest.is_dir() else dest.parent
+    stem = "" if dest.is_dir() else dest.stem + "."
+    (folder / f"{stem}duplicate-of.txt").write_text(
+        f"Not published: this repeats recipes/{slug}.json ({why}).\n"
+        "If it really is a different recipe, move it back to drop/ and run with --allow-duplicates.\n", encoding="utf-8")
+    print(f"  Already on the site as {slug} ({why}), not published again. Moved to drop/_duplicates.")
+
+
 def file_away(path, where):
     dest = DROP / where
     dest.mkdir(exist_ok=True)
@@ -2346,6 +2453,11 @@ def handle(job, args):
     path, files, meta = job
     dishes = [f for f in files if is_dish(f)] if path.is_dir() else []
     sources = [f for f in files if f not in dishes]
+    if not args.allow_duplicates:
+        same = same_files(sources + dishes)
+        if same:
+            file_duplicate(path, same, "the same file")
+            return None
     imgs, texts, pages = load_inputs(sources)
     if not imgs and not texts:
         print("  Nothing readable here, leaving it.")
@@ -2433,6 +2545,14 @@ def handle(job, args):
             view(photo)
         elif a == "x":
             photo, where = None, ""
+    dup = None if args.allow_duplicates else find_duplicate(r)
+    if dup:
+        if args.auto:
+            file_duplicate(path, *dup)
+            return None
+        if input(f"  This looks like {dup[0]} ({dup[1]}). Publish it anyway? [y/N] > ").strip().lower() != "y":
+            file_duplicate(path, *dup)
+            return None
     slug = save(r, imgs, photo, sources, dishes)
     if path.is_dir():
         shutil.rmtree(path, ignore_errors=True)  # only meta.json is left
@@ -2584,6 +2704,8 @@ def waiting_note():
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description="Add recipes to Recipe Box.")
+    ap.add_argument("--allow-duplicates", action="store_true",
+                    help="publish new recipes even if they look like one already on the site")
     ap.add_argument("--by", help='"added by" name for local files')
     ap.add_argument("--review", action="store_true",
                     help="review each recipe by hand instead of the automatic check (includes ones held in drop/_review)")
