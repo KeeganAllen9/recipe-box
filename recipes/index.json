@@ -19,6 +19,23 @@
   "search": "rugelach bite-sized rolled cream-cheese pastries with a poppy seed filling and a cinnamon-nut filling. american cookie keegan  cinnamon nuts poppy seed philadelphia regular cream cheese unsalted butter all-purpose flour salt poppy seeds brown sugar granulated sugar walnuts or almonds granulated sugar ground cinnamon ground nutmeg large egg water granulated sugar"
  },
  {
+  "id": "old-fashioned-homemade-eggnog",
+  "title": "Old-Fashioned Homemade Eggnog",
+  "description": "A chilled cooked-custard drink of egg yolks, milk and cream with nutmeg, cinnamon and vanilla, with optional liquor.",
+  "cuisine": "American",
+  "type": "Drink",
+  "uploaded_by": "Keegan",
+  "tags": [
+   "make-ahead"
+  ],
+  "total_time": "",
+  "photo": "images/old-fashioned-homemade-eggnog-dish.jpg",
+  "added": "2026-12-26",
+  "altitude": "",
+  "altitude_chart": false,
+  "search": "old-fashioned homemade eggnog a chilled cooked-custard drink of egg yolks, milk and cream with nutmeg, cinnamon and vanilla, with optional liquor. american drink keegan  make-ahead large egg yolks granulated sugar whole milk heavy whipping cream freshly grated nutmeg ground cinnamon salt pure vanilla extract or vanilla bean paste bourbon, dark rum or brandy bourbon dark rum brandy"
+ },
+ {
   "id": "mom-s-blueberry-muffins",
   "title": "Mom's Blueberry Muffins",
   "description": "Classic blueberry muffins with a sugar-sprinkled top, with amounts and baking adjusted for altitudes up to 10,000 feet.",

@@ -1,0 +1,145 @@
+{
+  "id": "old-fashioned-homemade-eggnog",
+  "title": "Old-Fashioned Homemade Eggnog",
+  "description": "A chilled cooked-custard drink of egg yolks, milk and cream with nutmeg, cinnamon and vanilla, with optional liquor.",
+  "cuisine": "American",
+  "type": "Drink",
+  "uploaded_by": "Keegan",
+  "author": "",
+  "source": "ChatGPT",
+  "source_url": null,
+  "yield": "Serves 6-8",
+  "prep_time": "10 minutes",
+  "cook_time": "15 minutes",
+  "total_time": "",
+  "oven": "",
+  "tags": [
+    "make-ahead"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "6",
+          "unit": "",
+          "item": "large egg yolks",
+          "note": ""
+        },
+        {
+          "amount": "3/4",
+          "unit": "cup",
+          "item": "granulated sugar",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "cup",
+          "item": "whole milk",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "cup",
+          "item": "heavy whipping cream",
+          "note": ""
+        },
+        {
+          "amount": "3/4",
+          "unit": "tsp",
+          "item": "freshly grated nutmeg",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "tsp",
+          "item": "ground cinnamon",
+          "note": ""
+        },
+        {
+          "amount": "1/8",
+          "unit": "tsp",
+          "item": "salt",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tsp",
+          "item": "pure vanilla extract or vanilla bean paste",
+          "note": ""
+        },
+        {
+          "amount": "1/2-1",
+          "unit": "cup",
+          "item": "bourbon, dark rum or brandy",
+          "note": "optional"
+        }
+      ]
+    },
+    {
+      "section": "The best boozy version",
+      "items": [
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "bourbon",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "dark rum",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "brandy",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Whisk the eggs. In a medium bowl, whisk the egg yolks and sugar until pale, thick and creamy.",
+        "Heat the milk. In a saucepan, combine the whole milk, 1 cup of heavy cream, nutmeg, cinnamon and salt. Heat over medium heat until steaming and just beginning to simmer.",
+        "Temper the eggs. Slowly whisk the hot milk mixture into the egg yolks, a little at a time, to prevent scrambling.",
+        "Cook the custard. Return everything to the saucepan. Stir constantly over medium-low heat until slightly thickened and the mixture reaches 160°F. Do not boil.",
+        "Finish the eggnog. Remove from heat and stir in the vanilla and remaining cup of heavy cream. Pour through a fine-mesh strainer for an extra-silky texture.",
+        "Refrigerate. Cover and chill for at least four hours, preferably overnight. It will thicken and develop a richer flavor as it rests.",
+        "Serve. Stir well, pour into glasses and top with freshly grated nutmeg."
+      ]
+    }
+  ],
+  "notes": [
+    "For the best boozy version, use the combination of bourbon, dark rum and brandy for the entire batch rather than just one liquor.",
+    "Add the liquor after the eggnog has cooled.",
+    "The bourbon provides warmth, the rum adds caramel notes, and the brandy rounds everything out.",
+    "Freshly grated nutmeg makes a surprisingly big difference."
+  ],
+  "altitude": "",
+  "altitudes": [],
+  "altitude_oven": [],
+  "photo": "images/old-fashioned-homemade-eggnog-dish.jpg",
+  "images": [
+    "images/old-fashioned-homemade-eggnog.jpg",
+    "images/old-fashioned-homemade-eggnog-2.jpg"
+  ],
+  "originals": [
+    "originals/old-fashioned-homemade-eggnog-page1.png",
+    "originals/old-fashioned-homemade-eggnog-page2.png"
+  ],
+  "added": "2026-12-26",
+  "made": {
+    "card_date": "2026-12-26T20:18Z",
+    "card_by": "claude-opus-5-6",
+    "pipeline": "ingest.py 42ad015",
+    "picture_date": "2026-12-26T20:18Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), recreated from the original photo, checked by claude-opus-5-6"
+  },
+  "photo_raw": "images/old-fashioned-homemade-eggnog-dish-raw.jpg",
+  "photo_generated": "photo"
+}
