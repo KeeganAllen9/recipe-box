@@ -130,16 +130,18 @@ SCHEMA = {
         "ingredients": {"type": "array", "items": {"type": "object", "properties": {
             "section": STR,
             "items": {"type": "array", "items": {"type": "object", "properties": {
-                "amount": STR, "unit": STR, "item": STR, "note": STR},
-                "required": ["amount", "unit", "item", "note"]}}},
+                "amount": STR, "unit": STR, "item": STR, "note": STR, "by_altitude": {"type": "array", "items": STR}},
+                "required": ["amount", "unit", "item", "note", "by_altitude"]}}},
             "required": ["section", "items"]}},
         "instructions": {"type": "array", "items": {"type": "object", "properties": {
             "section": STR, "steps": {"type": "array", "items": STR}},
             "required": ["section", "steps"]}},
         "notes": {"type": "array", "items": STR},
+        "altitude": STR, "altitudes": {"type": "array", "items": STR}, "altitude_oven": {"type": "array", "items": STR},
     },
     "required": ["is_recipe", "title", "description", "cuisine", "type", "author", "source", "yield",
-                 "prep_time", "cook_time", "total_time", "oven", "tags", "ingredients", "instructions", "notes"],
+                 "prep_time", "cook_time", "total_time", "oven", "tags", "ingredients", "instructions", "notes",
+                 "altitude", "altitudes", "altitude_oven"],
 }
 
 PROMPT = f"""Transcribe this recipe into a standard recipe card as JSON. The input is one or more photos or scans
@@ -185,6 +187,16 @@ Rules:
   notes. Usually this is [].
 - Before answering, go through the original line by line and make sure every ingredient line is in ingredients,
   including repeated items (salt in both the crust and the filling is two lines), optional parts and sub-recipes.
+- altitude: if the whole recipe is written for one high altitude (it says high altitude, a place like Colorado or
+  Denver, or "at 5,000 feet"), a short label of that, like "High altitude (Colorado)" or "5,000 ft". Else "".
+- altitudes, altitude_oven, by_altitude: only when the recipe has a chart with different amounts or baking for
+  different altitudes (columns like Sea Level, 3,000 feet, 5,000 feet). altitudes: the column headings in order,
+  like ["Sea level", "3,000 ft", "5,000 ft", "7,000 ft", "10,000 ft"]. altitude_oven: one entry per column with the
+  rack, temperature and time exactly as the chart gives them ("Rack in center; bake at 400\u00b0F for 20 to 22 minutes").
+  Each ingredient's amount and unit are the first (sea level) column; by_altitude is that ingredient's cell in every
+  column in order, as printed ("1/2 cup plus 2 tablespoons", "1"). Fill every column, repeating the value when it
+  doesn't change. Put ingredients from a chart in ingredients like any other, with the chart's sections. Without a
+  chart, altitudes, altitude_oven and every by_altitude are [].
 - is_recipe: false only if the input clearly isn't a recipe."""
 
 
@@ -327,7 +339,14 @@ def card_text(r):
         if sec["section"]:
             lines.append(f"[{sec['section']}]")
         for i in sec["items"]:
-            lines.append("- " + " ".join(x for x in (i["amount"], i["unit"], i["item"]) if x) + (f", {i['note']}" if i["note"] else ""))
+            lines.append("- " + " ".join(x for x in (i["amount"], i["unit"], i["item"]) if x) + (f", {i['note']}" if i["note"] else "")
+                         + (" [by altitude: " + " | ".join(i["by_altitude"]) + "]" if i.get("by_altitude") else ""))
+    if r.get("altitude"):
+        lines.insert(1, f"Altitude: {r['altitude']}")
+    if r.get("altitudes"):
+        lines.append("Altitude chart columns: " + " | ".join(r["altitudes"]))
+        if r.get("altitude_oven"):
+            lines.append("Oven by altitude: " + " | ".join(r["altitude_oven"]))
     lines.append("Instructions:")
     n = 0
     for sec in r["instructions"]:
@@ -1403,7 +1422,8 @@ def clean(d):
     r["tags"] = sorted({s(t).lower() for t in d.get("tags") or [] if s(t).lower() in TAG_VOCAB})[:TAG_MAX]
     r["ingredients"] = []
     for sec in d.get("ingredients") or []:
-        items = [{k: s(i.get(k)) for k in ("amount", "unit", "item", "note")} for i in sec.get("items") or []]
+        items = [{**{k: s(i.get(k)) for k in ("amount", "unit", "item", "note")},
+                  "by_altitude": [s(x) for x in i.get("by_altitude") or []]} for i in sec.get("items") or []]
         items = [tidy_ingredient(i) for i in items if i["item"]]
         if items:
             r["ingredients"].append({"section": s(sec.get("section")), "items": items})
@@ -1413,6 +1433,18 @@ def clean(d):
         if steps:
             r["instructions"].append({"section": s(sec.get("section")), "steps": steps})
     r["notes"] = [s(n) for n in d.get("notes") or [] if s(n)]
+    # Altitude: a one-altitude recipe gets a label; a recipe with an altitude chart gets one column per altitude.
+    r["altitude"] = s(d.get("altitude"))
+    levels = [s(x) for x in d.get("altitudes") or [] if s(x)]
+    oven = [s(x) for x in d.get("altitude_oven") or []]
+    cells = [i for sec in r["ingredients"] for i in sec["items"]]
+    if len(levels) < 2 or not any(i["by_altitude"] for i in cells):
+        levels, oven = [], []
+    r["altitudes"], r["altitude_oven"] = levels, (oven if len(oven) == len(levels) else [])
+    for i in cells:
+        cols = i.pop("by_altitude", [])
+        if levels and cols:
+            i["by_altitude"] = (cols + [cols[-1]] * len(levels))[:len(levels)]
     drop_wrong_diet_tags(r)
     r["is_recipe"] = d.get("is_recipe", True) is not False
     return r
@@ -1565,7 +1597,8 @@ def build_index():
         words += r.get("tags") or []
         words += [i.get("item", "") for sec in r.get("ingredients") or [] for i in sec.get("items") or []]
         items.append({k: r.get(k) for k in ("id", "title", "description", "cuisine", "type", "uploaded_by",
-                                             "tags", "total_time", "photo", "added")} | {"search": " ".join(words).lower()})
+                                             "tags", "total_time", "photo", "added", "altitude")}
+                     | {"altitude_chart": bool(r.get("altitudes"))} | {"search": " ".join(words).lower()})
     items.sort(key=lambda x: (x.get("added") or "", x["title"]), reverse=True)
     (RECIPES / "index.json").write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return len(items)
@@ -2402,7 +2435,8 @@ def generate_pictures(slugs, args):
 
 
 EDITABLE = ["title", "description", "cuisine", "type", "uploaded_by", "author", "source", "source_url", "yield", "prep_time",
-            "cook_time", "total_time", "oven", "tags", "ingredients", "instructions", "notes"]
+            "cook_time", "total_time", "oven", "tags", "ingredients", "instructions", "notes", "altitude", "altitudes",
+            "altitude_oven"]
 
 
 def edit_existing(slug):
