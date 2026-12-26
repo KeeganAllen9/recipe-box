@@ -36,6 +36,39 @@
   "search": "mom's blueberry muffins classic blueberry muffins with a sugar-sprinkled top, with amounts and baking adjusted for altitudes up to 10,000 feet. american muffin keegan  berries blueberries large eggs milk unsalted butter all-purpose flour baking powder salt granulated sugar granulated sugar"
  },
  {
+  "id": "fudge",
+  "title": "Fudge",
+  "description": "Chocolate fudge with marshmallow cream and nuts.",
+  "cuisine": "American",
+  "type": "Candy",
+  "uploaded_by": "Paula",
+  "tags": [
+   "chocolate",
+   "nuts"
+  ],
+  "total_time": "",
+  "photo": "images/fudge-dish.jpg",
+  "added": "2026-12-26",
+  "altitude": "",
+  "altitude_chart": false,
+  "search": "fudge chocolate fudge with marshmallow cream and nuts. american candy paula  chocolate nuts sugar evaporated milk marshmallow cream vanilla margarine chocolate chips nuts"
+ },
+ {
+  "id": "corn-casserole",
+  "title": "Corn Casserole",
+  "description": "Baked corn casserole made with creamed corn, sour cream and Jiffy cornbread mix.",
+  "cuisine": "American",
+  "type": "Casserole",
+  "uploaded_by": "Paula",
+  "tags": [],
+  "total_time": "",
+  "photo": "images/corn-casserole-dish.jpg",
+  "added": "2026-12-26",
+  "altitude": "",
+  "altitude_chart": false,
+  "search": "corn casserole baked corn casserole made with creamed corn, sour cream and jiffy cornbread mix. american casserole paula jessie corn creamed corn margarine sour cream jiffy cornbread"
+ },
+ {
   "id": "colorado-chocolate-chip-cookies",
   "title": "Colorado Chocolate Chip Cookies",
   "description": "Chocolate chip cookies made with all-purpose and cake flour, written for baking at high altitude in Colorado.",
@@ -69,6 +102,24 @@
   "altitude": null,
   "altitude_chart": false,
   "search": "chocolate scotcheroos peanut butter rice krispies bars with a melted chocolate and butterscotch topping. american bar chris elizabeth (deboer) hansen chocolate peanut butter sugar light corn syrup peanut butter rice krispies chocolate morsels butterscotch morsels"
+ },
+ {
+  "id": "breakfast-casserole",
+  "title": "Breakfast Casserole",
+  "description": "Overnight egg casserole with English muffins, ham and cheddar.",
+  "cuisine": "American",
+  "type": "Casserole",
+  "uploaded_by": "Paula",
+  "tags": [
+   "make-ahead",
+   "pork"
+  ],
+  "total_time": "",
+  "photo": "images/breakfast-casserole-dish.jpg",
+  "added": "2026-12-26",
+  "altitude": "",
+  "altitude_chart": false,
+  "search": "breakfast casserole overnight egg casserole with english muffins, ham and cheddar. american casserole paula  make-ahead pork english muffins large eggs milk salt pepper garlic onion powder dry mustard ham cheddar onions"
  },
  {
   "id": "elevated-christmas-morning-cinnamon-rolls",

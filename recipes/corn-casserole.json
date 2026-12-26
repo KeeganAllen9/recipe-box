@@ -1,0 +1,83 @@
+{
+  "id": "corn-casserole",
+  "title": "Corn Casserole",
+  "description": "Baked corn casserole made with creamed corn, sour cream and Jiffy cornbread mix.",
+  "cuisine": "American",
+  "type": "Casserole",
+  "uploaded_by": "Paula",
+  "author": "Jessie",
+  "source": "Handwritten card",
+  "source_url": null,
+  "yield": "",
+  "prep_time": "",
+  "cook_time": "1 hr",
+  "total_time": "",
+  "oven": "350°F",
+  "tags": [],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1",
+          "unit": "can",
+          "item": "corn",
+          "note": "not drained"
+        },
+        {
+          "amount": "1",
+          "unit": "can",
+          "item": "creamed corn",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "stick",
+          "item": "margarine",
+          "note": "melted"
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "sour cream",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "box",
+          "item": "jiffy cornbread",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Mix everything together and put in a Pam-sprayed casserole dish.",
+        "Bake at 350°F for 1 hour."
+      ]
+    }
+  ],
+  "notes": [],
+  "altitude": "",
+  "altitudes": [],
+  "altitude_oven": [],
+  "photo": "images/corn-casserole-dish.jpg",
+  "images": [
+    "images/corn-casserole.jpg"
+  ],
+  "originals": [
+    "originals/corn-casserole.jpg"
+  ],
+  "added": "2026-12-26",
+  "made": {
+    "card_date": "2026-12-26T17:34Z",
+    "card_by": "claude-opus-5-6",
+    "pipeline": "ingest.py c76edf3",
+    "picture_date": "2026-12-26T17:35Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-6"
+  },
+  "photo_generated": true
+}

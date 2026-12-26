@@ -1,0 +1,128 @@
+{
+  "id": "breakfast-casserole",
+  "title": "Breakfast Casserole",
+  "description": "Overnight egg casserole with English muffins, ham and cheddar.",
+  "cuisine": "American",
+  "type": "Casserole",
+  "uploaded_by": "Paula",
+  "author": "",
+  "source": "Handwritten card",
+  "source_url": null,
+  "yield": "",
+  "prep_time": "",
+  "cook_time": "40 min",
+  "total_time": "",
+  "oven": "400°F",
+  "tags": [
+    "make-ahead",
+    "pork"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "3",
+          "unit": "",
+          "item": "english muffins",
+          "note": "split"
+        },
+        {
+          "amount": "12",
+          "unit": "",
+          "item": "large eggs",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "cup",
+          "item": "milk",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "tsp",
+          "item": "salt",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "tsp",
+          "item": "pepper",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "tsp",
+          "item": "garlic",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "tsp",
+          "item": "onion powder",
+          "note": ""
+        },
+        {
+          "amount": "1/4",
+          "unit": "tsp",
+          "item": "dry mustard",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "ham",
+          "note": "diced"
+        },
+        {
+          "amount": "1 1/2",
+          "unit": "cup",
+          "item": "cheddar",
+          "note": "divided"
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "onions",
+          "note": "chopped"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Spray the pan with Pam and arrange the muffins in a single layer.",
+        "Whisk the eggs and dry ingredients and pour over the muffins.",
+        "Sprinkle the ham and 1 cup of the cheese on top.",
+        "Cover with foil and refrigerate overnight.",
+        "Preheat the oven to 400°F. Bake for 40 minutes.",
+        "Put the remaining cheese and the chopped green onions on top."
+      ]
+    }
+  ],
+  "notes": [],
+  "altitude": "",
+  "altitudes": [],
+  "altitude_oven": [],
+  "photo": "images/breakfast-casserole-dish.jpg",
+  "images": [
+    "images/breakfast-casserole.jpg",
+    "images/breakfast-casserole-2.jpg"
+  ],
+  "originals": [
+    "originals/breakfast-casserole-page1.jpg",
+    "originals/breakfast-casserole-page2.jpg"
+  ],
+  "added": "2026-12-26",
+  "made": {
+    "card_date": "2026-12-26T17:34Z",
+    "card_by": "claude-opus-5-6",
+    "pipeline": "ingest.py c76edf3",
+    "picture_date": "2026-12-26T17:35Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-6"
+  },
+  "photo_generated": true
+}

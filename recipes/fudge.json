@@ -1,0 +1,103 @@
+{
+  "id": "fudge",
+  "title": "Fudge",
+  "description": "Chocolate fudge with marshmallow cream and nuts.",
+  "cuisine": "American",
+  "type": "Candy",
+  "uploaded_by": "Paula",
+  "author": "",
+  "source": "Handwritten card",
+  "source_url": null,
+  "yield": "Two 13x9 pans",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "",
+  "tags": [
+    "chocolate",
+    "nuts"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "6",
+          "unit": "cup",
+          "item": "sugar",
+          "note": ""
+        },
+        {
+          "amount": "1 1/3",
+          "unit": "cup",
+          "item": "evaporated milk",
+          "note": ""
+        },
+        {
+          "amount": "14",
+          "unit": "oz",
+          "item": "marshmallow cream",
+          "note": "jar"
+        },
+        {
+          "amount": "2",
+          "unit": "tsp",
+          "item": "vanilla",
+          "note": ""
+        },
+        {
+          "amount": "1 1/2",
+          "unit": "cup",
+          "item": "margarine",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "package",
+          "item": "chocolate chips",
+          "note": "12 oz each (4 cups)"
+        },
+        {
+          "amount": "2",
+          "unit": "cup",
+          "item": "nuts",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Combine the sugar, margarine and milk.",
+        "Bring to a full rolling boil, stirring constantly. Cook for approximately 10 minutes.",
+        "Remove from the heat and stir in the chips until melted.",
+        "Add the marshmallow cream, nuts and vanilla.",
+        "Blend and pour into two 13x9 pans. Cool."
+      ]
+    }
+  ],
+  "notes": [],
+  "altitude": "",
+  "altitudes": [],
+  "altitude_oven": [],
+  "photo": "images/fudge-dish.jpg",
+  "images": [
+    "images/fudge.jpg",
+    "images/fudge-2.jpg"
+  ],
+  "originals": [
+    "originals/fudge-page1.jpeg",
+    "originals/fudge-page2.jpeg"
+  ],
+  "added": "2026-12-26",
+  "made": {
+    "card_date": "2026-12-26T17:34Z",
+    "card_by": "claude-opus-5-6",
+    "pipeline": "ingest.py c76edf3",
+    "picture_date": "2026-12-26T17:35Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-6"
+  },
+  "photo_generated": true
+}
