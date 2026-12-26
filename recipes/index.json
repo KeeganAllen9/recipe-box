@@ -1,5 +1,58 @@
 [
  {
+  "id": "rugelach",
+  "title": "Rugelach",
+  "description": "Bite-sized rolled cream-cheese pastries with a poppy seed filling and a cinnamon-nut filling.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": "Keegan",
+  "tags": [
+   "cinnamon",
+   "nuts",
+   "poppy seed"
+  ],
+  "total_time": "",
+  "photo": "images/rugelach-dish.jpg",
+  "added": "2026-12-26",
+  "altitude": "",
+  "altitude_chart": true,
+  "search": "rugelach bite-sized rolled cream-cheese pastries with a poppy seed filling and a cinnamon-nut filling. american cookie keegan  cinnamon nuts poppy seed philadelphia regular cream cheese unsalted butter all-purpose flour salt poppy seeds brown sugar granulated sugar walnuts or almonds granulated sugar ground cinnamon ground nutmeg large egg water granulated sugar"
+ },
+ {
+  "id": "mom-s-blueberry-muffins",
+  "title": "Mom's Blueberry Muffins",
+  "description": "Classic blueberry muffins with a sugar-sprinkled top, with amounts and baking adjusted for altitudes up to 10,000 feet.",
+  "cuisine": "American",
+  "type": "Muffin",
+  "uploaded_by": "Keegan",
+  "tags": [
+   "berries"
+  ],
+  "total_time": "",
+  "photo": "images/mom-s-blueberry-muffins-dish.jpg",
+  "added": "2026-12-26",
+  "altitude": "",
+  "altitude_chart": true,
+  "search": "mom's blueberry muffins classic blueberry muffins with a sugar-sprinkled top, with amounts and baking adjusted for altitudes up to 10,000 feet. american muffin keegan  berries blueberries large eggs milk unsalted butter all-purpose flour baking powder salt granulated sugar granulated sugar"
+ },
+ {
+  "id": "colorado-chocolate-chip-cookies",
+  "title": "Colorado Chocolate Chip Cookies",
+  "description": "Chocolate chip cookies made with all-purpose and cake flour, written for baking at high altitude in Colorado.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": "Kim",
+  "tags": [
+   "chocolate"
+  ],
+  "total_time": "",
+  "photo": "images/colorado-chocolate-chip-cookies-dish.jpg",
+  "added": "2026-12-26",
+  "altitude": "High altitude (Colorado)",
+  "altitude_chart": false,
+  "search": "colorado chocolate chip cookies chocolate chip cookies made with all-purpose and cake flour, written for baking at high altitude in colorado. american cookie kim  chocolate flour cake flour water baking powder baking soda butter sugar brown sugar eggs vanilla chocolate chips"
+ },
+ {
   "id": "chocolate-scotcheroos",
   "title": "Chocolate Scotcheroos",
   "description": "Peanut butter Rice Krispies bars with a melted chocolate and butterscotch topping.",
@@ -13,6 +66,8 @@
   "total_time": "",
   "photo": "images/chocolate-scotcheroos-dish.jpg",
   "added": "2026-12-26",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "chocolate scotcheroos peanut butter rice krispies bars with a melted chocolate and butterscotch topping. american bar chris elizabeth (deboer) hansen chocolate peanut butter sugar light corn syrup peanut butter rice krispies chocolate morsels butterscotch morsels"
  },
  {
@@ -30,6 +85,8 @@
   "total_time": "",
   "photo": "images/elevated-christmas-morning-cinnamon-rolls-dish.jpg",
   "added": "2026-12-14",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "elevated christmas morning cinnamon rolls canned cinnamon rolls baked in heavy cream with a buttery brown sugar and cinnamon topping, for an easy christmas morning breakfast. american breakfast chris @carolinegliles cinnamon holiday quick pillsbury grands cinnamon rolls heavy cream butter brown sugar cinnamon"
  },
  {
@@ -46,6 +103,8 @@
   "total_time": "",
   "photo": "images/traditional-cheesecake-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "traditional cheesecake classic baked cheesecake on a graham cracker crust, with an optional homemade raspberry sauce. american cake kim taste of home test kitchen make-ahead sea level graham cracker crumbs sugar cold butter cream cheese sugar lemon juice vanilla extract large eggs homemade raspberry sauce sugar cornstarch water fresh or frozen raspberries lemon juice"
  },
  {
@@ -62,6 +121,8 @@
   "total_time": "35 min",
   "photo": "images/thai-basil-beef-with-coconut-rice-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "thai basil beef with coconut rice ground beef stir-fried with red bell pepper, garlic and basil in a lime-soy sauce, served with lemongrass coconut rice and a cucumber salad. thai main dish kim  beef rice unsweetened coconut milk stalk lemongrass jasmine rice low-sodium soy sauce juice of 2 limes sugar persian cucumbers packed fresh basil vegetable oil ground beef red bell pepper garlic"
  },
  {
@@ -78,6 +139,8 @@
   "total_time": "",
   "photo": "images/strawberry-rhubarb-pie-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "strawberry-rhubarb pie lattice-topped pie with a sweet-tart strawberry and rhubarb filling in a homemade butter crust. american pie kim  berries sea level recipes basic pie dough quartered fresh strawberries chopped fresh rhubarb granulated sugar tapioca flour kosher salt all-purpose flour granulated sugar kosher salt cold unsalted butter ice water"
  },
  {
@@ -95,6 +158,8 @@
   "total_time": "",
   "photo": "images/slow-cooker-tuscan-beef-and-white-bean-ragu-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "slow-cooker tuscan beef and white bean ragù slow-cooked short rib ragù in a red wine tomato sauce with kale and white beans, served over pappardelle with pesto and mozzarella. italian pasta kim  beef pasta slow cooker whole peeled san marzano tomatoes sweet onion garlic oil-packed sun-dried tomatoes tomato paste red wine dried basil dried oregano fresh thyme kosher salt freshly ground pepper beef short ribs tuscan kale white beans pappardelle or other egg pasta salted butter handful of fresh basil basil pesto buffalo mozzarella or regular mozzarella"
  },
  {
@@ -111,6 +176,8 @@
   "total_time": "40 min",
   "photo": "images/singapore-noodles-with-tofu-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "singapore noodles with tofu curried thin rice noodles tossed with golden tofu, scallions, celery and bell pepper, topped with bean sprouts and lime. asian main dish kim  curry stir-fry thin rice noodles vegetable oil firm tofu kosher salt scallions stalks celery red bell pepper madras curry powder soy sauce low-sodium chicken or vegetable broth juice of 1/2 lime mung bean sprouts"
  },
  {
@@ -127,6 +194,8 @@
   "total_time": "40 min",
   "photo": "images/sheet-pan-pork-and-potatoes-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "sheet-pan pork and potatoes sheet-pan pork tenderloin with roasted red-skinned potatoes and bell peppers, topped with a garlicky cilantro sauce. american main dish kim  one-pan pork small red-skinned potatoes yellow and/or red bell peppers fresh cilantro extra-virgin olive oil dried oregano kosher salt and freshly ground pepper pork tenderloin garlic ground cumin grated lemon zest sliced scallions"
  },
  {
@@ -142,6 +211,8 @@
   "total_time": "",
   "photo": "images/savory-parmesan-chicken-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "saucy parmesan chicken boneless chicken breasts marinated in italian dressing and parmesan, then baked. american main dish kim  chicken boneless chicken breasts zesty italian or italian dressing grated parmesan cheese"
  },
  {
@@ -159,6 +230,8 @@
   "total_time": "",
   "photo": "images/pull-apart-bread-dough-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "pull-apart bread dough a soft, buttery yeast dough with honey and eggs, folded as it rises and chilled overnight. american bread kim  make-ahead yeast sea level warm milk active dry yeast large eggs honey granulated sugar salt plus 2 tbsp all-purpose flour unsalted butter"
  },
  {
@@ -176,6 +249,8 @@
   "total_time": "",
   "photo": "images/peanut-butter-temptations-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "peanut butter temptations peanut butter cookies baked in mini muffin tins with a mini reese's cup pressed into each. american cookie kim sue traux chocolate peanut butter sea level butter peanut butter sugar brown sugar egg vanilla flour baking soda salt"
  },
  {
@@ -194,6 +269,8 @@
   "total_time": "",
   "photo": "images/peanut-butter-banana-chocolate-chip-muffins-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "peanut butter banana chocolate chip muffins banana muffins made with peanut butter and milk chocolate chips. american muffin kim  banana chocolate peanut butter sea level all-purpose flour sugar brown sugar salt baking powder cinnamon large ripe bananas milk peanut butter canola oil vanilla large egg milk chocolate chips"
  },
  {
@@ -210,6 +287,8 @@
   "total_time": "",
   "photo": "images/lemon-crinkle-cookies-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "lemon crinkle cookies soft lemon cookies with zest and fresh juice, rolled in powdered sugar so they crinkle as they bake. american cookie kim  lemon sea level butter granulated sugar vanilla extract whole egg lemon zest fresh lemon juice salt baking powder baking soda all-purpose flour powdered sugar"
  },
  {
@@ -227,6 +306,8 @@
   "total_time": "25 min",
   "photo": "images/instant-pot-chicken-taco-bowls-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "instant pot chicken taco bowls an all-in-one dinner: chicken, rice, black beans, corn, salsa and taco seasoning cooked together in the instant pot. mexican-american main dish kim lauren allen chicken instant pot rice low-sodium chicken broth boneless skinless chicken breasts taco seasoning can black beans corn salsa long grain white rice cheese fresh cilantro avocado green onion sour cream lettuce tortillas"
  },
  {
@@ -242,6 +323,8 @@
   "total_time": "",
   "photo": "images/gyros-with-roasted-garlic-tzatziki-and-feta-fries-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "gyros with roasted garlic tzatziki and feta fries marinated roasted chicken stuffed into warm pitas with tzatziki, pickled red onions and radishes, served with garlicky baked feta fries. greek main dish kim  chicken plain full-fat greek yogurt extra-virgin olive oil fresh lemon juice garlic cloves smoked paprika fresh oregano kosher salt and freshly ground pepper boneless, skinless chicken breast extra-virgin olive oil garlic cloves fresh oregano cayenne kosher salt and freshly ground pepper medium russet potatoes crumbled feta cheese fresh pitas roasted garlic tzatziki pickled red onions sliced radishes"
  },
  {
@@ -259,6 +342,8 @@
   "total_time": "",
   "photo": "images/cowboy-cookies-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "cowboy cookies oatmeal cookies made with shortening and loaded with chocolate chips or m&m's. american cookie kim colleen heimes chocolate oats sea level shortening white sugar brown sugar eggs flour chocolate chips or m&m's salt baking powder oatmeal vanilla baking soda"
  },
  {
@@ -276,6 +361,8 @@
   "total_time": "",
   "photo": "images/cinnamon-roll-cheesecake-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "cinnamon roll cheesecake a mash-up of warm cinnamon rolls and cheesecake: a graham crust, a cinnamon-brown sugar swirled filling and cream cheese frosting. american cheesecake kim  cinnamon make-ahead sea level graham cracker crumbs sugar butter packed brown sugar all-purpose flour butter ground cinnamon cream cheese packed brown sugar sugar sour cream vanilla extract salt large eggs cream cheese butter vanilla extract salt confectioners' sugar ground cinnamon"
  },
  {
@@ -294,6 +381,8 @@
   "total_time": "",
   "photo": "images/chocolate-peanut-butter-swirl-cookies-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "chocolate peanut butter swirl cookies two soft-baked cookies in one: thick chocolate and peanut butter cookie doughs rolled together into swirled cookies. american cookie kim  chocolate make-ahead peanut butter sea level unsalted butter granulated sugar packed light or dark brown sugar large egg pure vanilla extract all-purpose flour natural unsweetened cocoa powder baking soda salt milk semi-sweet chocolate chips unsalted butter packed light or dark brown sugar granulated sugar large egg creamy peanut butter pure vanilla extract all-purpose flour baking soda salt semi-sweet chocolate chips"
  },
  {
@@ -310,6 +399,8 @@
   "total_time": "",
   "photo": "images/chicken-stroganoff-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "chicken stroganoff slow cooker chicken simmered with mushrooms, cream of mushroom soup and soy sauce, finished with sour cream and served over egg noodles. american main dish kim  chicken slow cooker boneless, skinless chicken breasts mushroom pieces condensed cream of mushroom soup soy sauce sour cream wide egg noodles"
  },
  {
@@ -327,6 +418,8 @@
   "total_time": "",
   "photo": "images/blueberry-muffins-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "blueberry muffins sugar-topped muffins filled with fresh blueberries. american muffin kim martha stewart berries make-ahead sea level unsalted butter all-purpose flour baking powder salt sugar large egg large egg yolks pure vanilla extract milk blueberries"
  },
  {
@@ -345,6 +438,8 @@
   "total_time": "",
   "photo": "images/blood-orange-poppy-seed-pull-apart-bread-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "blood orange poppy seed pull-apart bread a layered yeast loaf filled with blood orange zest, sugar and poppy seeds, finished with a blood orange icing. american bread kim  orange poppy seed yeast sea level granulated sugar blood orange zest poppy seeds salt all-purpose flour recipe pull-apart bread dough unsalted butter blood orange juice unsalted butter triple sec pure vanilla extract salt confectioners' sugar warm milk active dry yeast large eggs honey granulated sugar salt all-purpose flour unsalted butter"
  },
  {
@@ -362,6 +457,8 @@
   "total_time": "",
   "photo": "images/banana-nut-bread-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "banana nut bread a loaf of banana bread made with sour cream and chopped nuts. american bread kim  banana nuts sea level sugar butter eggs bananas sour cream flour salt baking soda nuts"
  },
  {
@@ -379,6 +476,8 @@
   "total_time": "",
   "photo": "images/banana-crumb-pudding-dish.jpg",
   "added": "2026-12-02",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "banana crumb pudding layered vanilla pudding with vanilla wafers and sliced bananas, topped with whipped cream. southern dessert kim yvonnia butner, pinnacle, nc banana make-ahead sea level sugar cornstarch 2% milk large egg yolks butter vanilla extract kosher salt vanilla wafers medium bananas heavy whipping cream sugar"
  },
  {
@@ -394,6 +493,8 @@
   "total_time": "",
   "photo": "images/roasted-garlic-tzatziki-dish.jpg",
   "added": "2026-12-01",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "roasted garlic tzatziki a greek yogurt sauce with roasted garlic, cucumber, lemon, dill and mint. greek dip kim  vegetarian garlic extra-virgin olive oil plain full-fat greek yogurt lemon small persian cucumber or zucchini fresh dill fresh mint kosher salt and freshly ground pepper"
  },
  {
@@ -411,6 +512,8 @@
   "total_time": "",
   "photo": "images/one-pot-jambalaya-dish.jpg",
   "added": "2026-12-01",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "one pot jambalaya andouille sausage, chicken and rice cooked together in one skillet with tomatoes and cajun seasoning. cajun main dish kim  chicken one-pan rice oil andouille sausage boneless skinless chicken breasts all-purpose flour butter yellow or white onion green onions garlic ribs celery green bell pepper dried basil cajun seasoning kosher salt fresh ground black pepper cayenne pepper diced tomatoes low-sodium chicken broth long-grain white rice"
  },
  {
@@ -427,6 +530,8 @@
   "total_time": "10 min",
   "photo": "images/olive-garden-alfredo-sauce-dish.jpg",
   "added": "2026-12-01",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "olive garden alfredo sauce a copycat alfredo sauce made with heavy cream, butter, cream cheese and parmesan. italian sauce kim  copycat quick heavy cream butter cream cheese fresh parmesan cheese garlic powder salt and pepper"
  },
  {
@@ -443,6 +548,8 @@
   "total_time": "",
   "photo": "images/chocolate-chip-cookies-dish.jpg",
   "added": "2026-12-01",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "chocolate chip cookies crunchy cookies made with melted butter and mini chocolate chips. american cookie kim  chocolate sea level all-purpose flour cornstarch baking soda salt unsalted butter granulated sugar packed brown sugar large egg yolk nonfat milk vanilla extract mini chocolate chips"
  },
  {
@@ -459,6 +566,8 @@
   "total_time": "",
   "photo": "images/ambrosia-chocolate-chip-cookies-dish.jpg",
   "added": "2026-12-01",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "ambrosia chocolate chip cookies classic chocolate chip cookies made with ambrosia semi-sweet chocolate chips. american cookie kim  chocolate sea level butter brown sugar granulated sugar egg vanilla flour baking soda salt ambrosia semi-sweet chocolate chips"
  },
  {
@@ -474,6 +583,8 @@
   "total_time": "",
   "photo": "images/watermelon-rind-stir-fry-dish.jpg",
   "added": "2026-11-30",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "watermelon rind stir-fry julienned watermelon rind and carrots stir-fried in a honey-soy-ginger sauce, tossed with chives, basil, mint and cilantro. asian side keegan  stir-fry watermelon rind julienned carrots inch piece of ginger garlic chives honey soy sauce fish sauce sesame oil fresh basil leaves mint leaves cilantro leaves crushed red pepper flakes"
  },
  {
@@ -491,6 +602,8 @@
   "total_time": "",
   "photo": "images/lemon-poppy-seed-muffins-dish.jpg",
   "added": "2026-11-30",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "lemon poppy seed muffins tall, bakery-style lemon poppy seed muffins brushed with a lemon simple syrup while warm. american muffin kim  lemon poppy seed sea level all purpose flour granulated sugar baking powder baking soda salt poppy seeds unsalted butter vegetable oil large eggs sour cream vanilla extract almond extract lemon zest lemon juice milk fresh lemon juice granulated sugar lemon peel"
  },
  {
@@ -508,6 +621,8 @@
   "total_time": "",
   "photo": "images/cinnamon-sugar-biscuit-balls-dish.jpg",
   "added": "2026-11-30",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "cinnamon sugar biscuit balls canned biscuit pieces dipped in butter, rolled in cinnamon sugar, baked and topped with a vanilla glaze. american breakfast kim  cinnamon quick sea level sugar cinnamon biscuits butter powdered sugar milk vanilla"
  },
  {
@@ -526,6 +641,8 @@
   "total_time": "20 min",
   "photo": "images/chocolate-peanut-butter-pie-dish.jpg",
   "added": "2026-11-30",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "chocolate peanut butter pie super easy no-bake pie: an oreo cookie crust layered with a peanut butter filling and chocolate ganache. american pie kim  chocolate no-bake peanut butter sea level oreos unsalted butter creamy peanut butter unsalted butter powdered sugar vanilla extract semi-sweet chocolate chips creamy peanut butter heavy whipping cream"
  },
  {
@@ -542,6 +659,8 @@
   "total_time": "",
   "photo": "images/chicken-parmesan-dish.jpg",
   "added": "2026-11-30",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "chicken parmesan breaded chicken breast pieces browned in butter and olive oil, simmered in pasta sauce under melted parmesan, served over spaghetti. italian-american main dish kim michele magner chicken pasta boneless skinless chicken breasts spaghetti pasta sauce plain panko breadcrumbs italian seasoning egg butter olive oil grated parmesan"
  },
  {
@@ -559,6 +678,8 @@
   "total_time": "45 min",
   "photo": "images/butter-chicken-dish.jpg",
   "added": "2026-11-30",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "butter chicken creamy, easy one-pan butter chicken: golden marinated chicken pieces in a rich, creamy spiced tomato curry sauce. indian main dish kim karina chicken curry one-pan boneless, skinless chicken thighs or breasts plain yogurt garlic ginger garam masala turmeric ground cumin red chili powder salt olive oil ghee large onion garlic ginger ground cumin garam masala ground coriander crushed tomatoes red chili powder salt heavy or thickened cream sugar kasoori methi"
  },
  {
@@ -576,6 +697,8 @@
   "total_time": "44 min",
   "photo": "images/brown-butter-snickerdoodle-cookies-dish.jpg",
   "added": "2026-11-30",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "brown butter snickerdoodle cookies easy, no-chill brown butter snickerdoodles: chewy, buttery cookies rolled in cinnamon sugar, with crisp edges. american cookie kim  brown butter cinnamon sea level all-purpose flour cream of tartar cornstarch baking soda baking powder salt unsalted butter white granulated sugar large eggs pure vanilla extract white granulated sugar ground cinnamon"
  },
  {
@@ -593,6 +716,8 @@
   "total_time": "",
   "photo": "images/beef-with-broccoli-dish.jpg",
   "added": "2026-11-30",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "beef with broccoli thin strips of rump steak stir-fried with broccoli and ginger in a soy sauce mixture. chinese main dish kim  beef quick stir-fry rump steak dark soy sauce cornstarch dry sherry sugar fresh broccoli ginger oil salt and pepper"
  },
  {
@@ -610,6 +735,8 @@
   "total_time": "",
   "photo": "images/spicy-stir-fried-chicken-and-shredded-brussels-bowls-dish.jpg",
   "added": "2026-11-29",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "spicy stir-fried chicken and shredded brussels bowls low-carb ground chicken stir-fry with browned shredded brussels sprouts, carrots, bell pepper and shiitake mushrooms. chinese main dish kim  chicken gluten-free stir-fry grapeseed or canola oil 93% ground chicken reduced-sodium soy sauce crushed red pepper flakes small onion garlic grated fresh ginger shredded brussels sprouts shredded carrots sliced red bell pepper sliced shiitake mushrooms shaoxing (chinese rice wine), mirin, or dry sherry toasted sesame oil medium scallion"
  },
  {
@@ -625,6 +752,8 @@
   "total_time": "",
   "photo": "images/chicken-pot-pie-dish.jpg",
   "added": "2026-11-29",
+  "altitude": null,
+  "altitude_chart": false,
   "search": "chicken pot pie a lighter chicken pot pie: tender chicken and vegetables in a velvety sauce thickened with toasted flour, under a flaky puff pastry top. american main dish kim  chicken sheet puff pastry all-purpose flour canola oil onion celery rib salt and pepper unsalted chicken broth low-sodium soy sauce boneless, skinless chicken breasts carrots 1 percent low-fat milk frozen peas fresh parsley lemon juice"
  }
 ]

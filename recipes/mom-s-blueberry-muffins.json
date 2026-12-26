@@ -1,0 +1,198 @@
+{
+  "id": "mom-s-blueberry-muffins",
+  "title": "Mom's Blueberry Muffins",
+  "description": "Classic blueberry muffins with a sugar-sprinkled top, with amounts and baking adjusted for altitudes up to 10,000 feet.",
+  "cuisine": "American",
+  "type": "Muffin",
+  "uploaded_by": "Keegan",
+  "author": "",
+  "source": "Pie in the Sky (cookbook), pages 45-46",
+  "source_url": null,
+  "yield": "12 muffins",
+  "prep_time": "",
+  "cook_time": "20 to 22 min",
+  "total_time": "",
+  "oven": "400°F",
+  "tags": [
+    "berries"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1 1/2",
+          "unit": "cup",
+          "item": "blueberries",
+          "note": "fresh or frozen",
+          "by_altitude": [
+            "1 1/2 cups",
+            "1 1/2 cups",
+            "1 1/2 cups",
+            "1 1/2 cups",
+            "1 1/2 cups"
+          ]
+        },
+        {
+          "amount": "2",
+          "unit": "",
+          "item": "large eggs",
+          "note": "at room temperature",
+          "by_altitude": [
+            "2",
+            "2",
+            "2",
+            "2",
+            "1"
+          ]
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "milk",
+          "note": "plus 2 tablespoons",
+          "by_altitude": [
+            "1/2 cup plus 2 tablespoons",
+            "1/2 cup plus 2 tablespoons",
+            "3/4 cup",
+            "3/4 cup",
+            "1 cup"
+          ]
+        },
+        {
+          "amount": "4",
+          "unit": "tbsp",
+          "item": "unsalted butter",
+          "note": "1/4 cup, melted and cooled, or canola oil",
+          "by_altitude": [
+            "4 tablespoons (1/4 cup)",
+            "4 tablespoons (1/4 cup)",
+            "4 tablespoons (1/4 cup)",
+            "4 tablespoons (1/4 cup)",
+            "4 tablespoons (1/4 cup)"
+          ]
+        },
+        {
+          "amount": "2",
+          "unit": "cup",
+          "item": "all-purpose flour",
+          "note": "",
+          "by_altitude": [
+            "2 cups",
+            "2 cups",
+            "2 cups",
+            "2 cups",
+            "2 cups"
+          ]
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "baking powder",
+          "note": "",
+          "by_altitude": [
+            "1 tablespoon",
+            "1 tablespoon",
+            "1 tablespoon",
+            "1 tablespoon",
+            "2 teaspoons"
+          ]
+        },
+        {
+          "amount": "1/2",
+          "unit": "tsp",
+          "item": "salt",
+          "note": "",
+          "by_altitude": [
+            "1/2 teaspoon",
+            "1/2 teaspoon",
+            "1/2 teaspoon",
+            "1/2 teaspoon",
+            "3/4 teaspoon"
+          ]
+        },
+        {
+          "amount": "2/3",
+          "unit": "cup",
+          "item": "granulated sugar",
+          "note": "",
+          "by_altitude": [
+            "2/3 cup",
+            "2/3 cup",
+            "2/3 cup",
+            "2/3 cup",
+            "1/2 cup minus 1 tablespoon"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Topping",
+      "items": [
+        {
+          "amount": "3",
+          "unit": "tbsp",
+          "item": "granulated sugar",
+          "note": "",
+          "by_altitude": [
+            "3 tablespoons",
+            "3 tablespoons",
+            "3 tablespoons",
+            "3 tablespoons",
+            "3 tablespoons"
+          ]
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Position the rack and preheat the oven as indicated for your altitude in the chart.",
+        "Prepare the pan: coat 2 1/2-inch muffin cups with nonstick vegetable spray (then wipe the top of the pan with a paper towel) or coat with solid shortening, or use paper muffin cup liners. At 10,000 feet, coat with nonstick spray, then dust with flour and tap out the excess flour.",
+        "If using fresh berries, pick them over and remove the stems, rinse, and gently blot dry on paper towels. If using frozen berries, remove any ice particles. Set aside.",
+        "In a large bowl, whisk together the egg(s), milk, and melted butter or oil.",
+        "Place a sifter over the bowl and measure the flour, baking powder, salt, and sugar into it. Stir or sift the dry ingredients onto the wet, add the berries, and stir everything together just to blend; don't overbeat.",
+        "Divide the batter evenly among the muffin cups, filling them nearly full. Half-fill any empty cups with water. Generously sprinkle sugar on top of each muffin.",
+        "Bake for the time indicated for your altitude in the chart, or until the muffins are golden brown and well risen and a cake tester inserted in the center comes out clean. Muffins made with frozen berries will take a few more minutes to bake through.",
+        "Cool slightly on a wire rack, and serve warm."
+      ]
+    }
+  ],
+  "notes": [
+    "Try combining different types of berries, or use blueberries and peach or nectarine slices, or sliced plums and raspberries.",
+    "At 3,000 feet and above, increase the milk as the elevation climbs. At 10,000 feet, omit 1 egg, reduce the sugar and leavening, and increase the salt (the chart has the amounts)."
+  ],
+  "altitude": "",
+  "altitudes": [
+    "Sea level",
+    "3,000 ft",
+    "5,000 ft",
+    "7,000 ft",
+    "10,000 ft"
+  ],
+  "altitude_oven": [
+    "Rack in center; bake at 400°F for 20 to 22 minutes",
+    "Rack in center; bake at 400°F for 22 to 25 minutes",
+    "Rack in center; bake at 425°F for 22 to 25 minutes",
+    "Rack in center; bake at 400°F for 23 to 25 minutes",
+    "Rack in lower third of oven; bake at 425°F for 23 to 25 minutes"
+  ],
+  "photo": "images/mom-s-blueberry-muffins-dish.jpg",
+  "images": [
+    "images/mom-s-blueberry-muffins.jpg"
+  ],
+  "originals": [
+    "originals/mom-s-blueberry-muffins.jpeg"
+  ],
+  "added": "2026-12-26",
+  "made": {
+    "card_date": "2026-12-26T17:04Z",
+    "card_by": "claude-opus-5-5",
+    "pipeline": "ingest.py 8b40881",
+    "picture_date": "2026-12-26T17:07Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-5"
+  },
+  "photo_generated": true
+}

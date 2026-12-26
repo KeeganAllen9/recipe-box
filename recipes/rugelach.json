@@ -1,0 +1,290 @@
+{
+  "id": "rugelach",
+  "title": "Rugelach",
+  "description": "Bite-sized rolled cream-cheese pastries with a poppy seed filling and a cinnamon-nut filling.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": "Keegan",
+  "author": "",
+  "source": "Pie in the Sky (cookbook), pages 253-255",
+  "source_url": null,
+  "yield": "About 64 bite-sized cookies or 48 large crescents",
+  "prep_time": "",
+  "cook_time": "15 to 20 min",
+  "total_time": "",
+  "oven": "375°F",
+  "tags": [
+    "cinnamon",
+    "nuts",
+    "poppy seed"
+  ],
+  "ingredients": [
+    {
+      "section": "Cream-Cheese Pastry",
+      "items": [
+        {
+          "amount": "1",
+          "unit": "package",
+          "item": "philadelphia regular cream cheese",
+          "note": "8 oz, not low-fat",
+          "by_altitude": [
+            "One 8-ounce package",
+            "One 8-ounce package",
+            "One 8-ounce package",
+            "One 8-ounce package",
+            "One 8-ounce package"
+          ]
+        },
+        {
+          "amount": "1/2",
+          "unit": "lb",
+          "item": "unsalted butter",
+          "note": "2 sticks, at room temperature",
+          "by_altitude": [
+            "1/2 pound (2 sticks)",
+            "1/2 pound (2 sticks)",
+            "1/2 pound (2 sticks)",
+            "1/2 pound (2 sticks)",
+            "1/2 pound (2 sticks)"
+          ]
+        },
+        {
+          "amount": "2",
+          "unit": "cup",
+          "item": "all-purpose flour",
+          "note": "or as needed",
+          "by_altitude": [
+            "2 cups, or as needed",
+            "2 cups, or as needed",
+            "2 cups, or as needed",
+            "2 cups, or as needed",
+            "2 cups, or as needed"
+          ]
+        },
+        {
+          "amount": "1/4",
+          "unit": "tsp",
+          "item": "salt",
+          "note": "",
+          "by_altitude": [
+            "1/4 teaspoon",
+            "1/4 teaspoon",
+            "1/4 teaspoon",
+            "1/4 teaspoon",
+            "1/4 teaspoon"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Poppy Seed Filling (for half the dough)",
+      "items": [
+        {
+          "amount": "1/3",
+          "unit": "cup",
+          "item": "poppy seeds",
+          "note": "",
+          "by_altitude": [
+            "1/3 cup",
+            "1/3 cup",
+            "1/3 cup",
+            "1/3 cup",
+            "1/3 cup"
+          ]
+        },
+        {
+          "amount": "2",
+          "unit": "tbsp",
+          "item": "brown sugar",
+          "note": "",
+          "by_altitude": [
+            "2 tablespoons",
+            "2 tablespoons",
+            "2 tablespoons",
+            "2 tablespoons",
+            "2 tablespoons"
+          ]
+        },
+        {
+          "amount": "3",
+          "unit": "tbsp",
+          "item": "granulated sugar",
+          "note": "",
+          "by_altitude": [
+            "3 tablespoons",
+            "3 tablespoons",
+            "3 tablespoons",
+            "3 tablespoons",
+            "3 tablespoons"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Cinnamon-Nut Filling (for half the dough)",
+      "items": [
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "walnuts or almonds",
+          "note": "finely chopped, 2 oz",
+          "by_altitude": [
+            "1/2 cup (2 ounces)",
+            "1/2 cup (2 ounces)",
+            "1/2 cup (2 ounces)",
+            "1/2 cup (2 ounces)",
+            "1/2 cup (2 ounces)"
+          ]
+        },
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "granulated sugar",
+          "note": "",
+          "by_altitude": [
+            "1/4 cup",
+            "1/4 cup",
+            "1/4 cup",
+            "1/4 cup",
+            "1/4 cup"
+          ]
+        },
+        {
+          "amount": "1/2",
+          "unit": "tsp",
+          "item": "ground cinnamon",
+          "note": "",
+          "by_altitude": [
+            "1/2 teaspoon",
+            "1/2 teaspoon",
+            "1/2 teaspoon",
+            "1/2 teaspoon",
+            "1/2 teaspoon"
+          ]
+        },
+        {
+          "amount": "1/2",
+          "unit": "tsp",
+          "item": "ground nutmeg",
+          "note": "",
+          "by_altitude": [
+            "1/2 teaspoon",
+            "1/2 teaspoon",
+            "1/2 teaspoon",
+            "1/2 teaspoon",
+            "1/2 teaspoon"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Glaze",
+      "items": [
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "large egg",
+          "note": "white or whole",
+          "by_altitude": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "water",
+          "note": "",
+          "by_altitude": [
+            "1 tablespoon",
+            "1 tablespoon",
+            "1 tablespoon",
+            "1 tablespoon",
+            "1 tablespoon"
+          ]
+        }
+      ]
+    },
+    {
+      "section": "Topping",
+      "items": [
+        {
+          "amount": "1/4",
+          "unit": "cup",
+          "item": "granulated sugar",
+          "note": "",
+          "by_altitude": [
+            "1/4 cup",
+            "1/4 cup",
+            "1/4 cup",
+            "1/4 cup",
+            "1/4 cup"
+          ]
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Position the rack and preheat the oven as indicated for your altitude in the chart. Line the cookie sheets with baking parchment or nonstick mats, or lightly coat with nonstick vegetable spray.",
+        "Prepare the pastry: in the large bowl of an electric mixer, preferably with a paddle attachment, or in a food processor, beat or process the cream cheese and butter until very smooth.",
+        "Add the flour and salt and beat or pulse just to combine; don't overwork, or the dough will be tough.",
+        "Turn the dough out onto a lightly floured piece of wax paper or plastic wrap and pat it into a flat disk about 8 inches in diameter. Refrigerate for at least 20 minutes, or overnight.",
+        "In very hot weather, you may need to refrigerate longer, or add up to 2 tablespoons more flour as the dough is shaped.",
+        "While the dough chills, prepare the fillings: toss together the ingredients for each one in a small bowl (or prepare a double recipe of one filling).",
+        "Divide the dough into quarters. Work with one piece at a time, keeping the rest refrigerated.",
+        "On a lightly floured counter, roll the dough into a 9-inch circle about 1/8 inch thick.",
+        "Use a chef's knife or pizza cutter dipped in flour to cut the dough. To make 16 bite-sized crescents, cut the circle into quarters, then cut each wedge into 4 equal pieces. To make bigger crescents, cut the circle into only 8 equal wedges.",
+        "To make straight roll-ups, shape the dough into an elongated rectangle, then cut out 4 1/2-inch-long, slightly tapered strips, about 1 1/2 inches at the wider end.",
+        "Brush some egg glaze all over each piece of dough. Spread the dough with filling, covering the surface using about 3/4 teaspoon per small wedge, a little more for larger pieces.",
+        "Roll each piece up, starting at the wide end, and place seam side down on a prepared cookie sheet. Brush the tops with more glaze and sprinkle with 1 tablespoon of the topping sugar. Repeat with the remaining dough and filling.",
+        "Bake for the time indicated for your altitude in the chart, or until the pastry is golden brown.",
+        "Cool the rugelach on a wire rack. If they were baked on parchment or a nonstick mat, simply slide it off the cookie sheet onto the wire rack to cool.",
+        "When the rugelach are completely cool, store in an airtight container, separated by layers of wax paper or plastic wrap."
+      ]
+    }
+  ],
+  "notes": [
+    "Handwritten note: add an extra 1/4 tsp cinnamon and 3/4 tsp vanilla to the cinnamon-nut filling.",
+    "Instead of the fillings, you can coat the pastry with a commercially prepared poppy seed paste or nut butter before rolling up.",
+    "Each filling is enough for half the dough; to make only one type, double the filling quantities.",
+    "At 7,000 feet and above, use a whole egg glaze for better browning, because an egg white glaze looks too pale.",
+    "The ingredients don't change with elevation, but the oven rack position, temperature and baking time do."
+  ],
+  "altitude": "",
+  "altitudes": [
+    "Sea level",
+    "3,000 ft",
+    "5,000 ft",
+    "7,000 ft",
+    "10,000 ft"
+  ],
+  "altitude_oven": [
+    "Rack in center; bake at 375°F for 15 to 20 minutes",
+    "Rack in center; bake at 350°F for 18 to 22 minutes",
+    "Rack in center; bake at 350°F for 20 to 22 minutes",
+    "Rack in lower third of oven; bake at 375°F for 15 to 20 minutes",
+    "Rack in lower third of oven; bake at 350°F for 22 to 25 minutes"
+  ],
+  "photo": "images/rugelach-dish.jpg",
+  "images": [
+    "images/rugelach.jpg"
+  ],
+  "originals": [
+    "originals/rugelach.heic"
+  ],
+  "added": "2026-12-26",
+  "made": {
+    "card_date": "2026-12-26T17:03Z",
+    "card_by": "claude-opus-5-5",
+    "pipeline": "ingest.py 8b40881",
+    "picture_date": "2026-12-26T17:07Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-5"
+  },
+  "photo_generated": true
+}

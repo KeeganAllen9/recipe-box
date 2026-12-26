@@ -1,0 +1,125 @@
+{
+  "id": "colorado-chocolate-chip-cookies",
+  "title": "Colorado Chocolate Chip Cookies",
+  "description": "Chocolate chip cookies made with all-purpose and cake flour, written for baking at high altitude in Colorado.",
+  "cuisine": "American",
+  "type": "Cookie",
+  "uploaded_by": "Kim",
+  "author": "",
+  "source": "Handwritten card",
+  "source_url": null,
+  "yield": "",
+  "prep_time": "",
+  "cook_time": "11-12 min",
+  "total_time": "",
+  "oven": "350°F",
+  "tags": [
+    "chocolate"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "2 1/2",
+          "unit": "cup",
+          "item": "flour",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "cake flour",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "tsp",
+          "item": "water",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "baking powder",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tsp",
+          "item": "baking soda",
+          "note": ""
+        },
+        {
+          "amount": "1 1/2",
+          "unit": "cup",
+          "item": "butter",
+          "note": "Land O'Lakes"
+        },
+        {
+          "amount": "2/3",
+          "unit": "cup",
+          "item": "sugar",
+          "note": ""
+        },
+        {
+          "amount": "2/3",
+          "unit": "cup",
+          "item": "brown sugar",
+          "note": ""
+        },
+        {
+          "amount": "3",
+          "unit": "",
+          "item": "eggs",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "vanilla",
+          "note": ""
+        },
+        {
+          "amount": "2",
+          "unit": "cup",
+          "item": "chocolate chips",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Preheat the oven to 350°F.",
+        "Combine the flour, cake flour, water, baking powder and salt, and set aside.",
+        "Combine the butter and sugar in a bowl and beat at medium speed.",
+        "Add the eggs and vanilla and beat until mixed.",
+        "Add the flour mixture and chocolate chips.",
+        "Bake for 11-12 minutes or until golden brown."
+      ]
+    }
+  ],
+  "notes": [],
+  "altitude": "High altitude (Colorado)",
+  "altitudes": [],
+  "altitude_oven": [],
+  "photo": "images/colorado-chocolate-chip-cookies-dish.jpg",
+  "images": [
+    "images/colorado-chocolate-chip-cookies.jpg"
+  ],
+  "originals": [
+    "originals/colorado-chocolate-chip-cookies.pdf"
+  ],
+  "added": "2026-12-26",
+  "made": {
+    "card_date": "2026-12-26T17:02Z",
+    "card_by": "claude-opus-5-5",
+    "pipeline": "ingest.py 8b40881",
+    "picture_date": "2026-12-26T17:07Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-5"
+  },
+  "photo_generated": true
+}
