@@ -53,7 +53,7 @@
   "title": "Thai Basil Beef with Coconut Rice",
   "description": "Ground beef stir-fried with red bell pepper, garlic and basil in a lime-soy sauce, served with lemongrass coconut rice and a cucumber salad.",
   "cuisine": "Thai",
-  "type": "Main",
+  "type": "Main dish",
   "uploaded_by": null,
   "tags": [
    "beef",
@@ -62,7 +62,7 @@
   "total_time": "35 min",
   "photo": "images/thai-basil-beef-with-coconut-rice-dish.jpg",
   "added": "2026-12-02",
-  "search": "thai basil beef with coconut rice ground beef stir-fried with red bell pepper, garlic and basil in a lime-soy sauce, served with lemongrass coconut rice and a cucumber salad. thai main   beef rice unsweetened coconut milk stalk lemongrass jasmine rice low-sodium soy sauce juice of 2 limes sugar persian cucumbers packed fresh basil vegetable oil ground beef red bell pepper garlic"
+  "search": "thai basil beef with coconut rice ground beef stir-fried with red bell pepper, garlic and basil in a lime-soy sauce, served with lemongrass coconut rice and a cucumber salad. thai main dish   beef rice unsweetened coconut milk stalk lemongrass jasmine rice low-sodium soy sauce juice of 2 limes sugar persian cucumbers packed fresh basil vegetable oil ground beef red bell pepper garlic"
  },
  {
   "id": "strawberry-rhubarb-pie",
@@ -102,7 +102,7 @@
   "title": "Singapore Noodles with Tofu",
   "description": "Curried thin rice noodles tossed with golden tofu, scallions, celery and bell pepper, topped with bean sprouts and lime.",
   "cuisine": "Asian",
-  "type": "Main",
+  "type": "Main dish",
   "uploaded_by": null,
   "tags": [
    "curry",
@@ -111,14 +111,14 @@
   "total_time": "40 min",
   "photo": "images/singapore-noodles-with-tofu-dish.jpg",
   "added": "2026-12-02",
-  "search": "singapore noodles with tofu curried thin rice noodles tossed with golden tofu, scallions, celery and bell pepper, topped with bean sprouts and lime. asian main   curry stir-fry thin rice noodles vegetable oil firm tofu kosher salt scallions stalks celery red bell pepper madras curry powder soy sauce low-sodium chicken or vegetable broth juice of 1/2 lime mung bean sprouts"
+  "search": "singapore noodles with tofu curried thin rice noodles tossed with golden tofu, scallions, celery and bell pepper, topped with bean sprouts and lime. asian main dish   curry stir-fry thin rice noodles vegetable oil firm tofu kosher salt scallions stalks celery red bell pepper madras curry powder soy sauce low-sodium chicken or vegetable broth juice of 1/2 lime mung bean sprouts"
  },
  {
   "id": "sheet-pan-pork-and-potatoes",
   "title": "Sheet-Pan Pork and Potatoes",
   "description": "Sheet-pan pork tenderloin with roasted red-skinned potatoes and bell peppers, topped with a garlicky cilantro sauce.",
   "cuisine": "American",
-  "type": "Main",
+  "type": "Main dish",
   "uploaded_by": null,
   "tags": [
    "one-pan",
@@ -127,14 +127,14 @@
   "total_time": "40 min",
   "photo": "images/sheet-pan-pork-and-potatoes-dish.jpg",
   "added": "2026-12-02",
-  "search": "sheet-pan pork and potatoes sheet-pan pork tenderloin with roasted red-skinned potatoes and bell peppers, topped with a garlicky cilantro sauce. american main   one-pan pork small red-skinned potatoes yellow and/or red bell peppers fresh cilantro extra-virgin olive oil dried oregano kosher salt and freshly ground pepper pork tenderloin garlic ground cumin grated lemon zest sliced scallions"
+  "search": "sheet-pan pork and potatoes sheet-pan pork tenderloin with roasted red-skinned potatoes and bell peppers, topped with a garlicky cilantro sauce. american main dish   one-pan pork small red-skinned potatoes yellow and/or red bell peppers fresh cilantro extra-virgin olive oil dried oregano kosher salt and freshly ground pepper pork tenderloin garlic ground cumin grated lemon zest sliced scallions"
  },
  {
   "id": "savory-parmesan-chicken",
   "title": "Saucy Parmesan Chicken",
   "description": "Boneless chicken breasts marinated in Italian dressing and Parmesan, then baked.",
   "cuisine": "American",
-  "type": "Main",
+  "type": "Main dish",
   "uploaded_by": null,
   "tags": [
    "chicken"
@@ -142,7 +142,7 @@
   "total_time": "",
   "photo": "images/savory-parmesan-chicken-dish.jpg",
   "added": "2026-12-02",
-  "search": "saucy parmesan chicken boneless chicken breasts marinated in italian dressing and parmesan, then baked. american main   chicken boneless chicken breasts zesty italian or italian dressing grated parmesan cheese"
+  "search": "saucy parmesan chicken boneless chicken breasts marinated in italian dressing and parmesan, then baked. american main dish   chicken boneless chicken breasts zesty italian or italian dressing grated parmesan cheese"
  },
  {
   "id": "pull-apart-bread-dough",
@@ -401,7 +401,7 @@
   "title": "One Pot Jambalaya",
   "description": "Andouille sausage, chicken and rice cooked together in one skillet with tomatoes and Cajun seasoning.",
   "cuisine": "Cajun",
-  "type": "Main",
+  "type": "Main dish",
   "uploaded_by": null,
   "tags": [
    "chicken",
@@ -411,7 +411,7 @@
   "total_time": "",
   "photo": "images/one-pot-jambalaya-dish.jpg",
   "added": "2026-12-01",
-  "search": "one pot jambalaya andouille sausage, chicken and rice cooked together in one skillet with tomatoes and cajun seasoning. cajun main   chicken one-pan rice oil andouille sausage boneless skinless chicken breasts all-purpose flour butter yellow or white onion green onions garlic ribs celery green bell pepper dried basil cajun seasoning kosher salt fresh ground black pepper cayenne pepper diced tomatoes low-sodium chicken broth long-grain white rice"
+  "search": "one pot jambalaya andouille sausage, chicken and rice cooked together in one skillet with tomatoes and cajun seasoning. cajun main dish   chicken one-pan rice oil andouille sausage boneless skinless chicken breasts all-purpose flour butter yellow or white onion green onions garlic ribs celery green bell pepper dried basil cajun seasoning kosher salt fresh ground black pepper cayenne pepper diced tomatoes low-sodium chicken broth long-grain white rice"
  },
  {
   "id": "olive-garden-alfredo-sauce",
@@ -583,7 +583,7 @@
   "title": "Beef with Broccoli",
   "description": "Thin strips of rump steak stir-fried with broccoli and ginger in a soy sauce mixture.",
   "cuisine": "Chinese",
-  "type": "Main",
+  "type": "Main dish",
   "uploaded_by": null,
   "tags": [
    "beef",
@@ -593,14 +593,14 @@
   "total_time": "",
   "photo": "images/beef-with-broccoli-dish.jpg",
   "added": "2026-11-30",
-  "search": "beef with broccoli thin strips of rump steak stir-fried with broccoli and ginger in a soy sauce mixture. chinese main   beef quick stir-fry rump steak dark soy sauce cornstarch dry sherry sugar fresh broccoli ginger oil salt and pepper"
+  "search": "beef with broccoli thin strips of rump steak stir-fried with broccoli and ginger in a soy sauce mixture. chinese main dish   beef quick stir-fry rump steak dark soy sauce cornstarch dry sherry sugar fresh broccoli ginger oil salt and pepper"
  },
  {
   "id": "spicy-stir-fried-chicken-and-shredded-brussels-bowls",
   "title": "Spicy Stir-Fried Chicken and Shredded Brussels Bowls",
   "description": "Low-carb ground chicken stir-fry with browned shredded Brussels sprouts, carrots, bell pepper and shiitake mushrooms.",
   "cuisine": "Chinese",
-  "type": "Main",
+  "type": "Main dish",
   "uploaded_by": "Kim",
   "tags": [
    "chicken",
@@ -610,7 +610,7 @@
   "total_time": "",
   "photo": "images/spicy-stir-fried-chicken-and-shredded-brussels-bowls-dish.jpg",
   "added": "2026-11-29",
-  "search": "spicy stir-fried chicken and shredded brussels bowls low-carb ground chicken stir-fry with browned shredded brussels sprouts, carrots, bell pepper and shiitake mushrooms. chinese main kim  chicken gluten-free stir-fry grapeseed or canola oil 93% ground chicken reduced-sodium soy sauce crushed red pepper flakes small onion garlic grated fresh ginger shredded brussels sprouts shredded carrots sliced red bell pepper sliced shiitake mushrooms shaoxing (chinese rice wine), mirin, or dry sherry toasted sesame oil medium scallion"
+  "search": "spicy stir-fried chicken and shredded brussels bowls low-carb ground chicken stir-fry with browned shredded brussels sprouts, carrots, bell pepper and shiitake mushrooms. chinese main dish kim  chicken gluten-free stir-fry grapeseed or canola oil 93% ground chicken reduced-sodium soy sauce crushed red pepper flakes small onion garlic grated fresh ginger shredded brussels sprouts shredded carrots sliced red bell pepper sliced shiitake mushrooms shaoxing (chinese rice wine), mirin, or dry sherry toasted sesame oil medium scallion"
  },
  {
   "id": "chicken-pot-pie",

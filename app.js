@@ -4,6 +4,28 @@
   const DOT = ' \u00b7 ';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const uniq = k => [...new Set(S.all.map(r => r[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  // Types nest: picking a group also shows the types under it (Dessert shows cookies, Cookie shows only cookies).
+  // New types go in tools/ingest.py TYPES too.
+  const TYPE_GROUPS = {
+    'Dessert': ['Cake', 'Cheesecake', 'Pie', 'Cookie', 'Bar', 'Pastry', 'Candy'],
+    'Main dish': ['Pasta', 'Casserole', 'Soup', 'Stew', 'Chili', 'Sandwich'],
+    'Breakfast': ['Muffin'],
+    'Sides & sauces': ['Side', 'Salad', 'Sauce', 'Dip'],
+    'Snacks & appetizers': ['Snack', 'Appetizer'],
+  };
+  const typeMatches = (t, f) => t === f || (TYPE_GROUPS[f] || []).includes(t);
+  function typeOptions() {
+    const have = new Set(S.all.map(r => r.type).filter(Boolean));
+    const opts = [], used = new Set();
+    Object.entries(TYPE_GROUPS).sort(([a], [b]) => a.localeCompare(b)).forEach(([g, kids]) => {
+      const present = kids.filter(k => have.has(k)).sort((a, b) => a.localeCompare(b));
+      if (!present.length && !have.has(g)) return;
+      opts.push([g, g]); used.add(g);
+      present.forEach(k => { opts.push([k, '\u00a0\u00a0\u00a0' + k]); used.add(k); });
+    });
+    [...have].filter(t => !used.has(t)).sort((a, b) => a.localeCompare(b)).forEach(t => opts.push([t, t]));
+    return opts;
+  }
   let wakeLock = null;
 
   async function init() {
@@ -28,7 +50,7 @@
       app.innerHTML = '<div class="empty"><h1>The box is empty</h1><p>No recipes yet. <a href="add.html">Send one in</a>.</p></div>';
       return;
     }
-    const select = (k, label) => `<select data-k="${k}" aria-label="${label}"><option value="">${label}</option>${uniq(k).map(v => `<option value="${esc(v)}"${v === S.f[k] ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+    const select = (k, label) => `<select data-k="${k}" aria-label="${label}"><option value="">${label}</option>${(k === 'type' ? typeOptions() : uniq(k).map(v => [v, v])).map(([v, text]) => `<option value="${esc(v)}"${v === S.f[k] ? ' selected' : ''}>${esc(text)}</option>`).join('')}</select>`;
     const tags = [...new Set(S.all.flatMap(r => r.tags || []))].sort();
     app.innerHTML = `
       <div class="controls">
@@ -56,7 +78,7 @@
   function renderGrid() {
     const words = S.q.toLowerCase().split(/\s+/).filter(Boolean);
     const list = S.all.filter(r =>
-      Object.entries(S.f).every(([k, v]) => !v || r[k] === v) &&
+      Object.entries(S.f).every(([k, v]) => !v || (k === 'type' ? typeMatches(r[k], v) : r[k] === v)) &&
       [...S.tags].every(t => (r.tags || []).includes(t)) &&
       words.every(w => (r.search || '').includes(w)));
     app.querySelector('#count').textContent = `${list.length} of ${S.all.length} recipe${S.all.length === 1 ? '' : 's'}`;

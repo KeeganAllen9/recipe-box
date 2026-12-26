@@ -110,9 +110,13 @@ ALL_EXT = IMG_EXT | TXT_EXT | PDF_EXT | PAGE_EXT
 CUISINES = ["American", "Southern", "Cajun", "Tex-Mex", "Mexican", "Italian", "French", "Spanish", "German",
             "British", "Greek", "Mediterranean", "Middle Eastern", "Indian", "Chinese", "Japanese", "Korean",
             "Thai", "Vietnamese", "Caribbean"]
-TYPES = ["Cake", "Pie", "Cookie", "Bar", "Bread", "Muffin", "Pastry", "Dessert", "Candy", "Casserole", "Bake",
-         "Soup", "Stew", "Chili", "Salad", "Side", "Main", "Pasta", "Sandwich", "Breakfast", "Appetizer", "Dip",
+# The site's type filter nests these (TYPE_GROUPS in app.js): Dessert covers Cake, Cheesecake, Pie, Cookie, Bar,
+# Pastry and Candy; Main dish covers Pasta, Casserole, Soup, Stew, Chili and Sandwich; and so on.
+TYPES = ["Cake", "Cheesecake", "Pie", "Cookie", "Bar", "Bread", "Muffin", "Pastry", "Dessert", "Candy", "Casserole",
+         "Soup", "Stew", "Chili", "Salad", "Side", "Main dish", "Pasta", "Sandwich", "Breakfast", "Appetizer", "Dip",
          "Sauce", "Drink", "Snack"]
+TYPE_ALIASES = {"main": "Main dish", "main course": "Main dish", "entree": "Main dish", "bake": "Casserole",
+                "bars": "Bar", "cookies": "Cookie", "muffins": "Muffin"}
 
 STR = {"type": "string"}
 SCHEMA = {
@@ -1393,6 +1397,8 @@ def clean(d):
     for k in ("cuisine", "type"):
         if r[k].islower():
             r[k] = r[k].title()
+    t = TYPE_ALIASES.get(r["type"].lower(), r["type"])
+    r["type"] = next((x for x in TYPES if x.lower() == t.lower()), t)
     r["title"] = r["title"] or "Untitled Recipe"
     r["tags"] = sorted({s(t).lower() for t in d.get("tags") or [] if s(t).lower() in TAG_VOCAB})[:TAG_MAX]
     r["ingredients"] = []
