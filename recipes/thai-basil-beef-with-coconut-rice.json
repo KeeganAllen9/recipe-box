@@ -129,10 +129,13 @@
     "picture_by": "Gemini (gemini-2.5-flash-image), recreated from the original photo, checked by Claude, cloud session (relay)",
     "tags_date": "2026-12-25",
     "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
-    "card_date": "2026-12-25T20:27Z",
-    "pipeline": "ingest.py 2f6eeec",
+    "card_date": "2026-12-26T17:41Z",
+    "pipeline": "ingest.py 9bd3af5",
     "picture_date": "2026-12-26T02:27Z"
   },
   "photo_generated": "photo",
-  "photo_raw": "images/thai-basil-beef-with-coconut-rice-dish-raw.jpg"
+  "photo_raw": "images/thai-basil-beef-with-coconut-rice-dish-raw.jpg",
+  "altitude": "",
+  "altitudes": [],
+  "altitude_oven": []
 }

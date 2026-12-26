@@ -145,7 +145,7 @@
   "title": "Traditional Cheesecake",
   "description": "Classic baked cheesecake on a graham cracker crust, with an optional homemade raspberry sauce.",
   "cuisine": "American",
-  "type": "Cake",
+  "type": "Cheesecake",
   "uploaded_by": "Kim",
   "tags": [
    "make-ahead",
@@ -154,9 +154,9 @@
   "total_time": "",
   "photo": "images/traditional-cheesecake-dish.jpg",
   "added": "2026-12-02",
-  "altitude": null,
+  "altitude": "",
   "altitude_chart": false,
-  "search": "traditional cheesecake classic baked cheesecake on a graham cracker crust, with an optional homemade raspberry sauce. american cake kim taste of home test kitchen make-ahead sea level graham cracker crumbs sugar cold butter cream cheese sugar lemon juice vanilla extract large eggs homemade raspberry sauce sugar cornstarch water fresh or frozen raspberries lemon juice"
+  "search": "traditional cheesecake classic baked cheesecake on a graham cracker crust, with an optional homemade raspberry sauce. american cheesecake kim taste of home test kitchen make-ahead sea level graham cracker crumbs sugar cold butter cream cheese sugar lemon juice vanilla extract large eggs homemade raspberry sauce sugar cornstarch water fresh or frozen raspberries lemon juice"
  },
  {
   "id": "thai-basil-beef-with-coconut-rice",
@@ -172,7 +172,7 @@
   "total_time": "35 min",
   "photo": "images/thai-basil-beef-with-coconut-rice-dish.jpg",
   "added": "2026-12-02",
-  "altitude": null,
+  "altitude": "",
   "altitude_chart": false,
   "search": "thai basil beef with coconut rice ground beef stir-fried with red bell pepper, garlic and basil in a lime-soy sauce, served with lemongrass coconut rice and a cucumber salad. thai main dish kim  beef rice unsweetened coconut milk stalk lemongrass jasmine rice low-sodium soy sauce juice of 2 limes sugar persian cucumbers packed fresh basil vegetable oil ground beef red bell pepper garlic"
  },
@@ -634,7 +634,7 @@
   "total_time": "",
   "photo": "images/watermelon-rind-stir-fry-dish.jpg",
   "added": "2026-11-30",
-  "altitude": null,
+  "altitude": "",
   "altitude_chart": false,
   "search": "watermelon rind stir-fry julienned watermelon rind and carrots stir-fried in a honey-soy-ginger sauce, tossed with chives, basil, mint and cilantro. asian side keegan  stir-fry watermelon rind julienned carrots inch piece of ginger garlic chives honey soy sauce fish sauce sesame oil fresh basil leaves mint leaves cilantro leaves crushed red pepper flakes"
  },
