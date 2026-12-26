@@ -2022,6 +2022,9 @@ recipe leaves it when it's served. The picture goes on the recipe card, so it mu
 - Show only foods that are in the ingredient list, in the form the steps leave them (baked, sliced, mixed in, melted).
 - No garnishes, sides, sauces, drinks or toppings unless the recipe has them. Plain dishware is fine.
 - If the recipe makes a component (a dough, a sauce, a spice mix), show that component as the steps leave it.
+- Give the dish the shape of the pan or dish the recipe bakes or serves it in: a loaf pan makes a long rectangular
+  loaf (show it from the long side so the length reads), a round springform makes a round cake, a 9x13 pan makes a
+  rectangle. Say that shape in the prompt.
 prompt: 40-80 words of concrete visual description: the food, its colors and textures, how it's cut or plated, in what
 pan or dish, then "food photography, natural light, shallow depth of field, plain neutral background". Describe the
 food literally; no brand names, no text or labels, no people or hands.
@@ -2048,6 +2051,7 @@ PIC_CHECK_PROMPT = """This picture was generated to show the dish on the recipe 
 - Is a defining part missing or clearly wrong (chips missing from chocolate chip cookies, the wrong pasta shape,
   a frosted cake when the recipe has no frosting)?
 - Any text, logos, hands, melted-looking or malformed food, or other obvious AI artifacts?
+- Does the dish have the shape of the pan the recipe uses (a long loaf from a loaf pan, not a square or round one)?
 verdict is "matches" only if nothing is wrong; otherwise list each problem in a few words.
 Must show: {must}
 Must not show: {must_not}
