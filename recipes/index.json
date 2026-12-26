@@ -300,14 +300,14 @@
   "total_time": "",
   "photo": "images/peanut-butter-temptations-dish.jpg",
   "added": "2026-12-02",
-  "altitude": null,
+  "altitude": "",
   "altitude_chart": false,
   "search": "peanut butter temptations peanut butter cookies baked in mini muffin tins with a mini reese's cup pressed into each. american cookie kim sue traux chocolate peanut butter sea level butter peanut butter sugar brown sugar egg vanilla flour baking soda salt"
  },
  {
   "id": "peanut-butter-banana-chocolate-chip-muffins",
   "title": "Peanut Butter Banana Chocolate Chip Muffins",
-  "description": "Banana muffins made with peanut butter and milk chocolate chips.",
+  "description": "Banana muffins with peanut butter and milk chocolate chips.",
   "cuisine": "American",
   "type": "Muffin",
   "uploaded_by": "Kim",
@@ -320,9 +320,9 @@
   "total_time": "",
   "photo": "images/peanut-butter-banana-chocolate-chip-muffins-dish.jpg",
   "added": "2026-12-02",
-  "altitude": null,
+  "altitude": "",
   "altitude_chart": false,
-  "search": "peanut butter banana chocolate chip muffins banana muffins made with peanut butter and milk chocolate chips. american muffin kim  banana chocolate peanut butter sea level all-purpose flour sugar brown sugar salt baking powder cinnamon large ripe bananas milk peanut butter canola oil vanilla large egg milk chocolate chips"
+  "search": "peanut butter banana chocolate chip muffins banana muffins with peanut butter and milk chocolate chips. american muffin kim  banana chocolate peanut butter sea level all-purpose flour sugar brown sugar salt baking powder cinnamon large, ripe bananas milk peanut butter canola oil vanilla large egg milk chocolate chips"
  },
  {
   "id": "lemon-crinkle-cookies",
@@ -551,7 +551,7 @@
  {
   "id": "one-pot-jambalaya",
   "title": "One Pot Jambalaya",
-  "description": "Andouille sausage, chicken and rice cooked together in one skillet with tomatoes and Cajun seasoning.",
+  "description": "Jambalaya with andouille sausage, chicken and rice cooked in one skillet.",
   "cuisine": "Cajun",
   "type": "Main dish",
   "uploaded_by": "Kim",
@@ -563,9 +563,9 @@
   "total_time": "",
   "photo": "images/one-pot-jambalaya-dish.jpg",
   "added": "2026-12-01",
-  "altitude": null,
+  "altitude": "",
   "altitude_chart": false,
-  "search": "one pot jambalaya andouille sausage, chicken and rice cooked together in one skillet with tomatoes and cajun seasoning. cajun main dish kim  chicken one-pan rice oil andouille sausage boneless skinless chicken breasts all-purpose flour butter yellow or white onion green onions garlic ribs celery green bell pepper dried basil cajun seasoning kosher salt fresh ground black pepper cayenne pepper diced tomatoes low-sodium chicken broth long-grain white rice"
+  "search": "one pot jambalaya jambalaya with andouille sausage, chicken and rice cooked in one skillet. cajun main dish kim  chicken one-pan rice oil andouille sausage boneless skinless chicken breasts all-purpose flour butter yellow or white onion green onions garlic celery ribs green bell pepper dried basil cajun seasoning kosher salt fresh ground black pepper cayenne pepper diced tomatoes low-sodium chicken broth long-grain white rice"
  },
  {
   "id": "olive-garden-alfredo-sauce",
@@ -755,21 +755,20 @@
  {
   "id": "beef-with-broccoli",
   "title": "Beef with Broccoli",
-  "description": "Thin strips of rump steak stir-fried with broccoli and ginger in a soy sauce mixture.",
+  "description": "Stir-fried strips of rump steak with broccoli and ginger in a soy and sherry sauce.",
   "cuisine": "Chinese",
   "type": "Main dish",
   "uploaded_by": "Kim",
   "tags": [
    "beef",
-   "quick",
    "stir-fry"
   ],
   "total_time": "",
   "photo": "images/beef-with-broccoli-dish.jpg",
   "added": "2026-11-30",
-  "altitude": null,
+  "altitude": "",
   "altitude_chart": false,
-  "search": "beef with broccoli thin strips of rump steak stir-fried with broccoli and ginger in a soy sauce mixture. chinese main dish kim  beef quick stir-fry rump steak dark soy sauce cornstarch dry sherry sugar fresh broccoli ginger oil salt and pepper"
+  "search": "beef with broccoli stir-fried strips of rump steak with broccoli and ginger in a soy and sherry sauce. chinese main dish kim  beef stir-fry rump steak dark soy sauce cornstarch dry sherry sugar fresh broccoli ginger oil salt and pepper"
  },
  {
   "id": "spicy-stir-fried-chicken-and-shredded-brussels-bowls",

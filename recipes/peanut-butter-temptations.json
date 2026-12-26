@@ -83,13 +83,12 @@
     {
       "section": "",
       "steps": [
-        "Preheat oven to 375°F.",
+        "Preheat the oven to 375°F.",
         "Cream together the butter, peanut butter, sugar and brown sugar. Beat in the egg and vanilla.",
         "In a large mixing bowl, mix the flour, baking soda and salt. Mix in the creamed ingredients.",
         "Shape the dough into 1-inch balls. Place in ungreased mini muffin tins.",
-        "Bake for 8-10 minutes. Remove from the oven.",
-        "Immediately press a mini Reese's cup into each until only the top shows.",
-        "Let set awhile before removing from the tins."
+        "Bake 8-10 minutes. Remove from the oven immediately.",
+        "Press a mini Reese's cup into each until only the top shows. Let set awhile before removing from the tins."
       ]
     }
   ],
@@ -108,10 +107,13 @@
     "card_last_commit": "Add 21 recipes",
     "tags_date": "2026-12-25",
     "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
-    "card_date": "2026-12-25T20:20Z",
-    "pipeline": "ingest.py 4e6c26d",
+    "card_date": "2026-12-26T17:38Z",
+    "pipeline": "ingest.py c76edf3",
     "picture_date": "2026-12-25T20:23Z",
     "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-6"
   },
-  "photo_generated": true
+  "photo_generated": true,
+  "altitude": "",
+  "altitudes": [],
+  "altitude_oven": []
 }

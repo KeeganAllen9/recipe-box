@@ -1,7 +1,7 @@
 {
   "id": "one-pot-jambalaya",
   "title": "One Pot Jambalaya",
-  "description": "Andouille sausage, chicken and rice cooked together in one skillet with tomatoes and Cajun seasoning.",
+  "description": "Jambalaya with andouille sausage, chicken and rice cooked in one skillet.",
   "cuisine": "Cajun",
   "type": "Main dish",
   "uploaded_by": "Kim",
@@ -73,7 +73,7 @@
         {
           "amount": "3",
           "unit": "",
-          "item": "ribs celery",
+          "item": "celery ribs",
           "note": "chopped"
         },
         {
@@ -113,10 +113,10 @@
           "note": "optional, add more for spice, if desired"
         },
         {
-          "amount": "14.5 oz",
-          "unit": "can",
+          "amount": "14.5",
+          "unit": "oz",
           "item": "diced tomatoes",
-          "note": ""
+          "note": "1 can"
         },
         {
           "amount": "2 1/2",
@@ -137,15 +137,14 @@
     {
       "section": "",
       "steps": [
-        "In a large skillet with a fitted lid, add the oil over medium-high heat.",
-        "Once hot, add the chicken and cook, flipping once or twice to brown on all sides (don't cook the chicken through). Remove to a bowl.",
+        "In a large skillet with a fitted lid, add the oil over medium-high heat. Once hot, add the chicken and cook, flipping once or twice to brown on all sides (don't cook the chicken through). Remove to a bowl.",
         "Add the sausage and cook until browned on both sides. Add to the bowl with the chicken.",
-        "Reduce heat to medium, add the butter and flour to the pan and stir well, scraping up any leftover browned bits from the pan.",
+        "Reduce the heat to medium and add the butter and flour to the pan. Stir well, scraping up any leftover browned bits from the pan.",
         "Add the onion, garlic, celery and bell peppers and sauté for 3 minutes.",
         "Add the basil, Cajun seasoning, diced tomatoes, salt and pepper and stir well to combine.",
         "Add the chicken broth and rice and bring the mixture to a gentle boil.",
-        "Add the reserved meat to the pan. Reduce heat, cover the pan with the fitted lid and cook for 20 minutes.",
-        "Remove from heat and rest with the lid on for 10 minutes. Then gently fluff with a fork and rest again for 5 minutes before serving."
+        "Add the reserved meat to the pan. Reduce the heat, cover the pan with the fitted lid and cook for 20 minutes.",
+        "Remove from the heat and rest with the lid on for 10 minutes. Then gently fluff with a fork and rest again for 5 minutes before serving."
       ]
     }
   ],
@@ -164,10 +163,13 @@
     "card_last_commit": "Add 4 recipes",
     "tags_date": "2026-12-25",
     "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
-    "card_date": "2026-12-25T20:19Z",
-    "pipeline": "ingest.py 4e6c26d",
+    "card_date": "2026-12-26T17:38Z",
+    "pipeline": "ingest.py c76edf3",
     "picture_date": "2026-12-25T20:22Z",
     "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-6"
   },
-  "photo_generated": true
+  "photo_generated": true,
+  "altitude": "",
+  "altitudes": [],
+  "altitude_oven": []
 }

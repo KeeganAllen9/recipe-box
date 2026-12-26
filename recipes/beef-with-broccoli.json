@@ -1,7 +1,7 @@
 {
   "id": "beef-with-broccoli",
   "title": "Beef with Broccoli",
-  "description": "Thin strips of rump steak stir-fried with broccoli and ginger in a soy sauce mixture.",
+  "description": "Stir-fried strips of rump steak with broccoli and ginger in a soy and sherry sauce.",
   "cuisine": "Chinese",
   "type": "Main dish",
   "uploaded_by": "Kim",
@@ -15,7 +15,6 @@
   "oven": "",
   "tags": [
     "beef",
-    "quick",
     "stir-fry"
   ],
   "ingredients": [
@@ -44,7 +43,7 @@
           "amount": "1",
           "unit": "tbsp",
           "item": "dry sherry",
-          "note": "handwritten: Marsala / rice wine vinegar"
+          "note": "handwritten: Marsala/rice wine vinegar"
         },
         {
           "amount": "1",
@@ -59,10 +58,10 @@
           "note": ""
         },
         {
-          "amount": "1-inch",
+          "amount": "1",
           "unit": "piece",
           "item": "ginger",
-          "note": "peeled and shredded"
+          "note": "1-inch, peeled and shredded"
         },
         {
           "amount": "6",
@@ -86,9 +85,8 @@
         "Trim any fat from the meat and cut into very thin strips across the grain. Strips should be about 3 inches long.",
         "Combine the meat with the soy sauce, cornstarch, sherry and sugar. Stir well and leave long enough for the meat to completely defrost.",
         "Trim the florets from the stalks of the broccoli and cut them into even-sized pieces. Peel the stalks of the broccoli and cut into thin, diagonal slices.",
-        "Slice the ginger into shreds.",
-        "Heat a wok and add 2 tbsp of the oil to it. Add the broccoli and sprinkle with salt and pepper.",
-        "Stir-fry, turning constantly, until the broccoli is dark green. Do not cook for longer than 2 minutes. Remove from the wok and set aside.",
+        "Slice the ginger into shreds. Heat a wok and add 2 tbsp of the oil to it.",
+        "Add the broccoli and sprinkle with salt and pepper. Stir-fry, turning constantly, until the broccoli is dark green. Do not cook for longer than 2 minutes. Remove from the wok and set aside.",
         "Place the remaining oil in the wok and add the ginger and beef. Stir-fry, turning constantly, for about 2 minutes.",
         "Return the broccoli to the pan and mix well. Heat through for 30 seconds and serve immediately."
       ]
@@ -112,10 +110,13 @@
     "card_last_commit": "Re-read 13 recipes with Claude (Sonnet), checked against their originals",
     "tags_date": "2026-12-25",
     "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
-    "card_date": "2026-12-25T20:18Z",
-    "pipeline": "ingest.py 4e6c26d",
+    "card_date": "2026-12-26T17:37Z",
+    "pipeline": "ingest.py c76edf3",
     "picture_date": "2026-12-25T20:22Z",
     "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-6"
   },
-  "photo_generated": true
+  "photo_generated": true,
+  "altitude": "",
+  "altitudes": [],
+  "altitude_oven": []
 }

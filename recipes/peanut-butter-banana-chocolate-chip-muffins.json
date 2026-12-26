@@ -1,7 +1,7 @@
 {
   "id": "peanut-butter-banana-chocolate-chip-muffins",
   "title": "Peanut Butter Banana Chocolate Chip Muffins",
-  "description": "Banana muffins made with peanut butter and milk chocolate chips.",
+  "description": "Banana muffins with peanut butter and milk chocolate chips.",
   "cuisine": "American",
   "type": "Muffin",
   "uploaded_by": "Kim",
@@ -62,7 +62,7 @@
         {
           "amount": "3",
           "unit": "",
-          "item": "large ripe bananas",
+          "item": "large, ripe bananas",
           "note": "mashed"
         },
         {
@@ -112,7 +112,7 @@
         "In a large bowl, combine the flour, sugar, brown sugar, baking powder, salt and cinnamon and set aside.",
         "In another large bowl, combine the mashed bananas, milk, peanut butter, egg, oil and vanilla and mix well.",
         "Gradually mix in the dry ingredients until just moistened, then fold in the chocolate chips.",
-        "Bake for 22-25 minutes, or until the muffins are slightly golden and a toothpick comes out clean.",
+        "Bake for 22-25 minutes or until the muffins are slightly golden and a toothpick comes out clean.",
         "Allow to cool a bit before removing from the tins, then either serve warm or allow to finish cooling."
       ]
     }
@@ -134,10 +134,13 @@
     "picture_by": "Gemini (gemini-2.5-flash-image), recreated from the original photo, checked by Claude, cloud session (relay)",
     "tags_date": "2026-12-25",
     "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
-    "card_date": "2026-12-25T20:19Z",
-    "pipeline": "ingest.py 4e6c26d",
+    "card_date": "2026-12-26T17:38Z",
+    "pipeline": "ingest.py c76edf3",
     "picture_date": "2026-12-26T02:27Z"
   },
   "photo_generated": "photo",
-  "photo_raw": "images/peanut-butter-banana-chocolate-chip-muffins-dish-raw.jpg"
+  "photo_raw": "images/peanut-butter-banana-chocolate-chip-muffins-dish-raw.jpg",
+  "altitude": "",
+  "altitudes": [],
+  "altitude_oven": []
 }
