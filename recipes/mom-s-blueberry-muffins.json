@@ -50,7 +50,7 @@
           "amount": "1/2",
           "unit": "cup",
           "item": "milk",
-          "note": "plus 2 tablespoons",
+          "note": "",
           "by_altitude": [
             "1/2 cup plus 2 tablespoons",
             "1/2 cup plus 2 tablespoons",
@@ -63,7 +63,7 @@
           "amount": "4",
           "unit": "tbsp",
           "item": "unsalted butter",
-          "note": "1/4 cup, melted and cooled, or canola oil",
+          "note": "melted and cooled, or canola oil",
           "by_altitude": [
             "4 tablespoons (1/4 cup)",
             "4 tablespoons (1/4 cup)",

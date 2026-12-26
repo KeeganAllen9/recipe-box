@@ -114,14 +114,14 @@
       return;
     }
     document.title = `${r.title} - Recipe Box`;
-    const facts = [['Makes', r.yield], ['Prep', r.prep_time], ['Cook', r.cook_time], ['Total', r.total_time], ['Oven', (levels.length && (r.altitude_oven || [])[Math.max(0, Math.min(levels.length - 1, +(localStorage.getItem('altitude') || 0)))]) || r.oven],
+    const levels = r.altitudes || [];
+    let lv = Math.max(0, Math.min(levels.length - 1, +(localStorage.getItem('altitude') || 0)));
+    const facts = [['Makes', r.yield], ['Prep', r.prep_time], ['Cook', levels.length ? '' : r.cook_time], ['Total', r.total_time], ['Oven', (levels.length && (r.altitude_oven || [])[lv]) || r.oven],
       ['Recipe by', r.author], ['Source', r.source || (r.source_url ? new URL(r.source_url).hostname.replace(/^www\./, '') : ''), r.source_url], ['Added by', r.uploaded_by]].filter(([, v]) => v);
     const link = u => /^https?:\/\//i.test(u || '') ? u : '';
     const PLURAL = new Set(['cup', 'stick', 'clove', 'can', 'package', 'slice', 'piece', 'pinch', 'dash']);
     const many = a => a && !/^(1|one|a|an|\d+\/\d+)$/i.test(a.trim());
     const unit = i => i.unit && PLURAL.has(i.unit) && many(i.amount) ? i.unit + (/(ch|sh)$/.test(i.unit) ? 'es' : 's') : i.unit;
-    const levels = r.altitudes || [];
-    let lv = Math.max(0, Math.min(levels.length - 1, +(localStorage.getItem('altitude') || 0)));
     const amt = i => (levels.length && (i.by_altitude || [])[lv]) || [i.amount, unit(i)].filter(Boolean).join(' ');
     const ing = (r.ingredients || []).map(s => `
       ${s.section ? `<h3 class="sec">${esc(s.section)}</h3>` : ''}
@@ -143,7 +143,7 @@
           <p class="kicker">${esc([r.cuisine, r.type].filter(Boolean).join(DOT))}</p>
           <h1>${esc(r.title)}</h1>
           ${r.description ? `<p class="desc">${esc(r.description)}</p>` : ''}
-          ${r.altitude ? `<p class="alt-flag">\u26f0 Written for ${esc(r.altitude)}: the amounts and baking are already adjusted for altitude.</p>` : ''}
+          ${r.altitude ? `<p class="alt-flag">\u26f0 ${esc(r.altitude)}: this recipe is written for baking at altitude, so the amounts and baking are already adjusted.</p>` : ''}
           ${levels.length ? `<div class="alt-pick" role="group" aria-label="Your altitude"><span>Your altitude</span>${levels.map((l, k) => `<button class="chip${k === lv ? ' on' : ''}" data-lv="${k}" aria-pressed="${k === lv}">${esc(l)}</button>`).join('')}</div>` : ''}
           ${(r.tags || []).length ? `<div class="tags">${r.tags.map(t => `<span class="chip static">${esc(t)}</span>`).join('')}</div>` : ''}
           ${facts.length ? `<dl class="facts">${facts.map(([k, v, u]) => `<div><dt>${k}</dt><dd>${link(u) ? `<a href="${esc(link(u))}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)}</dd></div>`).join('')}</dl>` : ''}
