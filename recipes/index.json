@@ -1,5 +1,21 @@
 [
  {
+  "id": "chocolate-scotcheroos",
+  "title": "Chocolate Scotcheroos",
+  "description": "Peanut butter Rice Krispies bars with a melted chocolate and butterscotch topping.",
+  "cuisine": "American",
+  "type": "Bar",
+  "uploaded_by": "Keegan",
+  "tags": [
+   "chocolate",
+   "peanut butter"
+  ],
+  "total_time": "",
+  "photo": "images/chocolate-scotcheroos-dish.jpg",
+  "added": "2026-12-26",
+  "search": "chocolate scotcheroos peanut butter rice krispies bars with a melted chocolate and butterscotch topping. american bar keegan elizabeth (deboer) hansen chocolate peanut butter sugar light corn syrup peanut butter rice krispies chocolate morsels butterscotch morsels"
+ },
+ {
   "id": "elevated-christmas-morning-cinnamon-rolls",
   "title": "Elevated Christmas Morning Cinnamon Rolls",
   "description": "Canned cinnamon rolls baked in heavy cream with a buttery brown sugar and cinnamon topping, for an easy Christmas morning breakfast.",

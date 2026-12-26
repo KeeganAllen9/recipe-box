@@ -1,0 +1,99 @@
+{
+  "id": "chocolate-scotcheroos",
+  "title": "Chocolate Scotcheroos",
+  "description": "Peanut butter Rice Krispies bars with a melted chocolate and butterscotch topping.",
+  "cuisine": "American",
+  "type": "Bar",
+  "uploaded_by": "Keegan",
+  "author": "Elizabeth (DeBoer) Hansen",
+  "source": "Cookbook page",
+  "source_url": null,
+  "yield": "48 (2 x 1-inch) bars",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "",
+  "tags": [
+    "chocolate",
+    "peanut butter"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "sugar",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "light corn syrup",
+          "note": ""
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "peanut butter",
+          "note": ""
+        },
+        {
+          "amount": "6",
+          "unit": "cup",
+          "item": "rice Krispies",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "section": "Topping",
+      "items": [
+        {
+          "amount": "1",
+          "unit": "package",
+          "item": "chocolate morsels",
+          "note": "6 oz"
+        },
+        {
+          "amount": "1",
+          "unit": "cup",
+          "item": "butterscotch morsels",
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Combine the sugar and syrup in a 3-quart pan.",
+        "Cook over moderate heat, stirring often, until the mixture begins to bubble.",
+        "Remove from heat and stir in the peanut butter. Mix well.",
+        "Add the Rice Krispies and stir until well blended.",
+        "Press the mixture into a well buttered 9 x 13-inch pan.",
+        "Melt the chocolate and butterscotch morsels over very low heat, stirring until well blended.",
+        "Spread over the Rice Krispies mixture, then cool until firm and cut into bars."
+      ]
+    }
+  ],
+  "notes": [],
+  "photo": "images/chocolate-scotcheroos-dish.jpg",
+  "images": [
+    "images/chocolate-scotcheroos.jpg"
+  ],
+  "originals": [
+    "originals/chocolate-scotcheroos.jpg"
+  ],
+  "added": "2026-12-26",
+  "made": {
+    "card_date": "2026-12-26T00:18Z",
+    "card_by": "claude-opus-5-6",
+    "pipeline": "ingest.py af2abdf",
+    "picture_date": "2026-12-26T00:18Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-6"
+  },
+  "photo_generated": true
+}
