@@ -141,3 +141,13 @@ h3.sec { margin: 1.1rem 0 .2rem; font-size: .82rem; letter-spacing: .08em; text-
 .alt-flag { margin: .6rem 0; padding: .55rem .8rem; border-left: 4px solid #b07a2a; background: #f8efe0; color: #5a3d14; font-weight: 600; border-radius: 4px; }
 .alt-pick { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .8rem 0; }
 .alt-pick > span { font-weight: 600; margin-right: .3rem; }
+
+.done-pop { border: 0; border-radius: 18px; padding: 2.2rem 2rem 1.8rem; max-width: 440px; width: calc(100% - 2rem); text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+.done-pop::backdrop { background: rgba(30,20,10,.55); }
+.done-pop[open] { animation: pop .25s ease-out; }
+@keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.done-check { width: 96px; height: 96px; margin: 0 auto 1rem; border-radius: 50%; background: #2f8f4e; color: #fff; font-size: 3.4rem; line-height: 96px; font-weight: 700; }
+.done-pop h2 { font-size: 2rem; margin: 0 0 .5rem; }
+.done-pop p { color: var(--muted); margin: .4rem 0; }
+#done-what { color: inherit; font-weight: 600; word-break: break-word; }
+.done-btns { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin-top: 1.3rem; }
