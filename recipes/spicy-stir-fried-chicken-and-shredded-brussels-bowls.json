@@ -142,10 +142,13 @@
     "card_last_commit": "Checker confirms amounts before failing, safer ingredient cleanup, prompt tweaks; corrections to both recipes after audit",
     "tags_date": "2026-12-25",
     "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
-    "card_date": "2026-12-25T20:26Z",
-    "pipeline": "ingest.py 2f6eeec",
+    "card_date": "2026-12-26T17:40Z",
+    "pipeline": "ingest.py 9e78a5e",
     "picture_date": "2026-12-25T20:29Z",
     "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-6"
   },
-  "photo_generated": true
+  "photo_generated": true,
+  "altitude": "",
+  "altitudes": [],
+  "altitude_oven": []
 }
