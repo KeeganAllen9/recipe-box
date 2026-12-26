@@ -5,7 +5,7 @@
   "cuisine": "American",
   "type": "Breakfast",
   "uploaded_by": null,
-  "author": "carolinegiles",
+  "author": "@carolinegliles",
   "source": "Instagram",
   "source_url": null,
   "yield": "",
@@ -83,10 +83,11 @@
     "card_by": "claude-opus-5-5",
     "card_last_changed": "2026-12-14",
     "card_last_commit": "Add Elevated Christmas Morning Cinnamon Rolls",
-    "picture_by": "photo from the original (details not recorded)",
+    "picture_by": "photo from the original (Instagram video still); app buttons and text removed with Gemini (gemini-2.5-flash-image), checked by claude-opus-5-5",
     "tags_date": "2026-12-25",
     "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
-    "card_date": "2026-12-25T18:06Z",
-    "pipeline": "ingest.py 643cb31"
+    "card_date": "2026-12-26T01:51Z",
+    "pipeline": "ingest.py 643cb31",
+    "picture_date": "2026-12-26T01:51Z"
   }
 }
