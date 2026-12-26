@@ -144,13 +144,18 @@
           <h1>${esc(r.title)}</h1>
           ${r.description ? `<p class="desc">${esc(r.description)}</p>` : ''}
           ${r.altitude ? `<p class="alt-flag">\u26f0 ${esc(r.altitude)}: this recipe is written for baking at altitude, so the amounts and baking are already adjusted.</p>` : ''}
-          ${levels.length ? `<div class="alt-pick" role="group" aria-label="Your altitude"><span>Your altitude</span>${levels.map((l, k) => `<button class="chip${k === lv ? ' on' : ''}" data-lv="${k}" aria-pressed="${k === lv}">${esc(l)}</button>`).join('')}</div>` : ''}
           ${(r.tags || []).length ? `<div class="tags">${r.tags.map(t => `<span class="chip static">${esc(t)}</span>`).join('')}</div>` : ''}
           ${facts.length ? `<dl class="facts">${facts.map(([k, v, u]) => `<div><dt>${k}</dt><dd>${link(u) ? `<a href="${esc(link(u))}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)}</dd></div>`).join('')}</dl>` : ''}
           <div class="tools"><button class="btn" id="wake">Keep screen on</button><button class="btn" id="print">Print</button></div>
         </header>
+        ${levels.length ? `<section class="alt-pick" role="group" aria-label="Your altitude">
+          <h2>\u26f0 Pick your altitude</h2>
+          <p>This recipe changes with elevation. Choose yours and the ingredients, oven, rack and baking time below switch to match.</p>
+          <div class="alt-btns">${levels.map((l, k) => `<button class="${k === lv ? 'on' : ''}" data-lv="${k}" aria-pressed="${k === lv}">${esc(l)}</button>`).join('')}</div>
+          ${(r.altitude_oven || [])[lv] ? `<p class="alt-oven"><strong>At ${esc(levels[lv])}:</strong> ${esc(r.altitude_oven[lv])}</p>` : ''}
+        </section>` : ''}
         <div class="cols">
-          <section class="ing"><h2>Ingredients</h2>${ing}</section>
+          <section class="ing"><h2>Ingredients${levels.length ? ` <span class="alt-at">at ${esc(levels[lv])}</span>` : ''}</h2>${ing}</section>
           <section class="steps"><h2>Instructions</h2>${steps}</section>
         </div>
         ${notes}${imgs}
