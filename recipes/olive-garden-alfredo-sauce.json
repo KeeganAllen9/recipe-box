@@ -88,13 +88,13 @@
     "card_by": "claude-opus-5-6",
     "card_last_changed": "2026-12-01",
     "card_last_commit": "Add Olive Garden Alfredo Sauce",
-    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-5",
+    "picture_by": "Gemini (gemini-2.5-flash-image), recreated from the original photo, checked by Claude, cloud session (relay)",
     "tags_date": "2026-12-25",
     "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
     "card_date": "2026-12-25T20:18Z",
     "pipeline": "ingest.py 4e6c26d",
-    "picture_date": "2026-12-26T02:02Z"
+    "picture_date": "2026-12-26T02:31Z"
   },
-  "photo_generated": true,
+  "photo_generated": "photo",
   "photo_raw": "images/olive-garden-alfredo-sauce-dish-raw.jpg"
 }
