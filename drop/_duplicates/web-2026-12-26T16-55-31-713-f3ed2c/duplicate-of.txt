@@ -1,0 +1,2 @@
+Not published: this repeats recipes/brown-butter-snickerdoodle-cookies.json (the same file).
+If it really is a different recipe, move it back to drop/ and run with --allow-duplicates.
