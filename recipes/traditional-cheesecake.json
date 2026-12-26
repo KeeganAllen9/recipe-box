@@ -154,15 +154,16 @@
     "originals/traditional-cheesecake.heic"
   ],
   "added": "2026-12-02",
-  "photo_raw": "images/traditional-cheesecake-dish-raw.jpg",
   "made": {
     "card_by": "claude-opus-5-6",
     "card_last_changed": "2026-12-02",
     "card_last_commit": "Add 21 recipes",
-    "picture_by": "photo from the original, AI touch-up on the desktop (details not recorded)",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-5",
     "tags_date": "2026-12-25",
     "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
     "card_date": "2026-12-25T20:27Z",
-    "pipeline": "ingest.py 2f6eeec"
-  }
+    "pipeline": "ingest.py 2f6eeec",
+    "picture_date": "2026-12-26T01:59Z"
+  },
+  "photo_generated": true
 }

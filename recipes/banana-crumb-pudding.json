@@ -124,15 +124,16 @@
     "originals/banana-crumb-pudding.pdf"
   ],
   "added": "2026-12-02",
-  "photo_raw": "images/banana-crumb-pudding-dish-raw.jpg",
   "made": {
     "card_by": "claude-opus-5-5",
     "card_last_changed": "2026-12-08",
     "card_last_commit": "Re-read 13 recipes with Claude (Sonnet), checked against their originals",
-    "picture_by": "photo from the original, AI touch-up on the desktop (details not recorded)",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-5",
     "tags_date": "2026-12-25",
     "tags_by": "claude-opus-5-5, picked from the short tag list by reading the card",
     "card_date": "2026-12-25T17:37Z",
-    "pipeline": "ingest.py ad3b538"
-  }
+    "pipeline": "ingest.py ad3b538",
+    "picture_date": "2026-12-26T02:01Z"
+  },
+  "photo_generated": true
 }
