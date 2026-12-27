@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <header class="top">
@@ -19,12 +19,17 @@
     <h1>Add a recipe</h1>
     <p class="lede">Send a photo, scan, PDF or text file of a recipe. It gets turned into a standard card and shows up in the box once it's been looked over.</p>
     <form id="f">
-      <label class="drop" id="drop">
-        <input type="file" name="files" id="files" multiple accept="image/*,.heic,.heif,.pdf,.txt,.md">
-        <span id="droptext"></span>
-      </label>
-      <ul class="picked" id="picked"></ul>
-      <label>Or a link to a recipe online <small>(instead of files)</small><input type="url" name="link" id="link" maxlength="2000" placeholder="https://"></label>
+      <div class="sources">
+        <div>
+          <label class="drop" id="drop">
+            <input type="file" name="files" id="files" multiple accept="image/*,.heic,.heif,.pdf,.txt,.md">
+            <span id="droptext"></span>
+          </label>
+          <ul class="picked" id="picked"></ul>
+        </div>
+        <div class="or" aria-hidden="true">or</div>
+        <label class="linkbox">A link to a recipe online <small>(instead of files)</small><input type="url" name="link" id="link" maxlength="2000" placeholder="https://"></label>
+      </div>
       <label class="drop small" id="dishdrop">
         <input type="file" name="dish" id="dish" accept="image/*,.heic,.heif">
         <span id="dishtext"></span>

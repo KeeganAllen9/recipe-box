@@ -175,3 +175,9 @@ h3.sec { margin: 1.1rem 0 .2rem; font-size: .82rem; letter-spacing: .08em; text-
 .sea-flag { display: inline-block; margin: .5rem 0; padding: .3rem .7rem; font-size: .9rem; font-weight: 600; color: #3d5566; background: #e6eef3; border-radius: 8px; }
 .sea-flag small { font-weight: 400; }
 .alt-btns button small { font-weight: 400; font-size: .8em; }
+
+.sources { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: start; }
+.sources .or { align-self: center; font-style: italic; color: var(--muted); }
+.sources .drop { margin: 0; }
+.linkbox { align-self: center; }
+@media (max-width: 560px) { .sources { grid-template-columns: 1fr; } .sources .or { justify-self: center; } }
