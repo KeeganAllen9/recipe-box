@@ -2497,6 +2497,12 @@ def handle(job, args):
         print("  Nothing readable here, leaving it.")
         return None
     note = s(meta.get("note"))
+    # The upload form puts the uploader's altitude choice at the front of the note: "[Altitude: 5,000 ft (Denver)]".
+    m = re.match(r"\[Altitude: ([^\]]+)\]\s*", note)
+    chosen_alt = s(m.group(1)) if m else ""
+    note = note[m.end():] if m else note
+    if chosen_alt:
+        print(f"  Uploader's altitude: {chosen_alt}")
     if note:
         print(f"  Sender's note: {note}")
     for notes in ([*path.glob("*review-notes.log")] if path.is_dir() else [path.with_name(path.stem + ".review-notes.log")]):
@@ -2579,6 +2585,8 @@ def handle(job, args):
             view(photo)
         elif a == "x":
             photo, where = None, ""
+    if chosen_alt and not r.get("altitude") and not r.get("altitudes") and not chosen_alt.lower().startswith("sea level"):
+        r["altitude"] = chosen_alt  # sea level is what the site shows when no altitude is set
     dup = None if args.allow_duplicates else find_duplicate(r)
     if dup:
         if args.auto:

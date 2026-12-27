@@ -13,6 +13,9 @@
     'Sides & sauces': ['Side', 'Salad', 'Sauce', 'Dip'],
     'Snacks & appetizers': ['Snack', 'Appetizer'],
   };
+  // Where each chart altitude is, for people who don't know their elevation.
+  const ALT_PLACES = { 'sea level': 'Nebraska', '5,000 ft': 'Denver' };
+  const altName = l => { const p = ALT_PLACES[String(l).toLowerCase()]; return `${esc(l)}${p ? ` <small>(${p})</small>` : ''}`; };
   const typeMatches = (t, f) => t === f || (TYPE_GROUPS[f] || []).includes(t);
   function typeOptions() {
     const have = new Set(S.all.map(r => r.type).filter(Boolean));
@@ -98,7 +101,7 @@
       <div class="body">
         <div class="meta">${esc(meta)}</div>
         <h3>${esc(r.title)}</h3>
-        ${r.altitude ? `<span class="alt-badge">\u26f0 ${esc(r.altitude)}</span>` : r.altitude_chart ? `<span class="alt-badge">\u26f0 Any altitude</span>` : ''}
+        ${r.altitude ? `<span class="alt-badge">\u26f0 ${esc(r.altitude)}</span>` : r.altitude_chart ? `<span class="alt-badge">\u26f0 Any altitude</span>` : `<span class="alt-badge sea">Sea level</span>`}
         <p>${esc(r.description || '')}</p>
         ${r.uploaded_by ? `<span class="by">from ${esc(r.uploaded_by)}</span>` : ''}
       </div>
@@ -146,6 +149,7 @@
           <p class="kicker">${esc([r.cuisine, r.type].filter(Boolean).join(DOT))}</p>
           <h1>${esc(r.title)}</h1>
           ${r.description ? `<p class="desc">${esc(r.description)}</p>` : ''}
+          ${!r.altitude && !levels.length ? `<p class="sea-flag">Sea level recipe <small>(like Nebraska). At high altitude it may need adjusting.</small></p>` : ''}
           ${r.altitude ? `<p class="alt-flag">\u26f0 ${esc(r.altitude)}: this recipe is written for baking at altitude, so the amounts and baking are already adjusted.</p>` : ''}
           ${(r.tags || []).length ? `<div class="tags">${r.tags.map(t => `<span class="chip static">${esc(t)}</span>`).join('')}</div>` : ''}
           ${facts.length ? `<dl class="facts">${facts.map(([k, v, u]) => `<div><dt>${k}</dt><dd>${link(u) ? `<a href="${esc(link(u))}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)}</dd></div>`).join('')}</dl>` : ''}
@@ -154,11 +158,11 @@
         ${levels.length ? `<section class="alt-pick" role="group" aria-label="Your altitude">
           <h2>\u26f0 Pick your altitude</h2>
           <p>This recipe changes with elevation. Choose yours and the ingredients, oven, rack and baking time below switch to match.</p>
-          <div class="alt-btns">${levels.map((l, k) => `<button class="${k === lv ? 'on' : ''}" data-lv="${k}" aria-pressed="${k === lv}">${esc(l)}</button>`).join('')}</div>
-          ${(r.altitude_oven || [])[lv] ? `<p class="alt-oven"><strong>At ${esc(levels[lv])}:</strong> ${esc(r.altitude_oven[lv])}</p>` : ''}
+          <div class="alt-btns">${levels.map((l, k) => `<button class="${k === lv ? 'on' : ''}" data-lv="${k}" aria-pressed="${k === lv}">${altName(l)}</button>`).join('')}</div>
+          ${(r.altitude_oven || [])[lv] ? `<p class="alt-oven"><strong>At ${altName(levels[lv])}:</strong> ${esc(r.altitude_oven[lv])}</p>` : ''}
         </section>` : ''}
         <div class="cols">
-          <section class="ing"><h2>Ingredients${levels.length ? ` <span class="alt-at">at ${esc(levels[lv])}</span>` : ''}</h2>${ing}</section>
+          <section class="ing"><h2>Ingredients${levels.length ? ` <span class="alt-at">at ${altName(levels[lv])}</span>` : ''}</h2>${ing}</section>
           <section class="steps"><h2>Instructions</h2>${steps}</section>
         </div>
         ${notes}${imgs}

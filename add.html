@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Karla:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <header class="top">
@@ -31,6 +31,16 @@
       </label>
       <ul class="picked" id="dishpicked"></ul>
       <label>Your name <small>(optional)</small><input name="name" maxlength="60" autocomplete="name"></label>
+      <label>What altitude is this recipe for? <small>(optional)</small>
+        <select name="altitude" id="altitude">
+          <option value="">Not sure / doesn't say</option>
+          <option>Sea level (Nebraska)</option>
+          <option>3,000 ft</option>
+          <option>5,000 ft (Denver)</option>
+          <option>7,000 ft</option>
+          <option>10,000 ft</option>
+        </select>
+      </label>
       <label>Anything to know about it? <small>(optional)</small><textarea name="note" rows="3" maxlength="500"></textarea></label>
       <label id="codewrap" hidden>Upload code<input name="code" autocomplete="off"></label>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -148,7 +158,11 @@
     if (big) return say(`${big.name} is over 10 MB.`, true);
     send.disabled = true; say(`Sending ${fs.length ? (fs.length === 1 ? '1 file' : fs.length + ' files') : 'the link'}...`);
     try {
-      const res = await fetch(cfg.uploadUrl, { method: 'POST', body: new FormData(form) });
+      const fd = new FormData(form);
+      const alt = fd.get('altitude');  // the upload service keeps the note, so the altitude rides along at its front
+      fd.delete('altitude');
+      if (alt) fd.set('note', `[Altitude: ${alt}] ${fd.get('note') || ''}`.trim().slice(0, 500));
+      const res = await fetch(cfg.uploadUrl, { method: 'POST', body: fd });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.ok) throw new Error(out.error || `Upload failed (${res.status})`);
       const what = link && !files.files.length ? 'The link' : (files.files.length === 1 ? files.files[0].name : `${files.files.length} files`);
