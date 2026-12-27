@@ -160,3 +160,13 @@ h3.sec { margin: 1.1rem 0 .2rem; font-size: .82rem; letter-spacing: .08em; text-
 .alt-at { font-size: .8em; font-weight: 600; color: #b07a2a; }
 .alt-badge { font-size: .85rem; padding: .2rem .65rem; }
 @media print { .alt-btns button:not(.on) { display: none; } }
+
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+  .card .body { padding: .6rem .7rem 1.8rem; }
+  .card .meta { font-size: .66rem; letter-spacing: .04em; }
+  .card h3 { font-size: 1.02rem; }
+  .card p { font-size: .8rem; line-height: 22px; background: repeating-linear-gradient(transparent 0 21px, var(--rule) 21px 22px); }
+  .card .by { right: .7rem; bottom: .5rem; font-size: .72rem; }
+  .alt-badge { font-size: .7rem; padding: .1rem .45rem; }
+}

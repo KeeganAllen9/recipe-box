@@ -77,10 +77,13 @@
 
   function renderGrid() {
     const words = S.q.toLowerCase().split(/\s+/).filter(Boolean);
-    const list = S.all.filter(r =>
+    const base = S.all.filter(r =>
       Object.entries(S.f).every(([k, v]) => !v || (k === 'type' ? typeMatches(r[k], v) : r[k] === v)) &&
-      [...S.tags].every(t => (r.tags || []).includes(t)) &&
       words.every(w => (r.search || '').includes(w)));
+    const list = base.filter(r => [...S.tags].every(t => (r.tags || []).includes(t)));
+    // Only offer tags that would still leave something to show (selected ones always stay, so they can be undone).
+    const avail = new Set(list.flatMap(r => r.tags || []));
+    app.querySelectorAll('#tags .chip[data-t]').forEach(c => { c.hidden = !S.tags.has(c.dataset.t) && !avail.has(c.dataset.t); });
     app.querySelector('#count').textContent = `${list.length} of ${S.all.length} recipe${S.all.length === 1 ? '' : 's'}`;
     app.querySelector('#grid').innerHTML = list.map(card).join('') || '<p class="none">Nothing matches that.</p>';
   }
