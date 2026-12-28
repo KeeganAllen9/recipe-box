@@ -68,12 +68,13 @@ batches of 8 so each batch publishes as soon as it's done.
 >    gradients, shading, highlights and texture, matching the recipe exactly.
 > 4. When it exits, read the end of logs/cloud.log. If it says recipes are still waiting or still queued, delete
 >    /tmp/recipe-relay and start step 2 again. Repeat until nothing is left.
-> 5. Keep the list of uncertain readings. While answering questions, note every spot you had to read as a best
->    guess: a smudged amount, an unclear word, anything the card shows as [?]. For each one on a recipe this run
->    published, add a line under "## Open" in the project memory file /channel_private/recipe-readings-to-check.md
->    with the memory tools (replace "(none)" if it's there): date, recipe, the spot, what the card shows now. Read
->    the file first and don't list the same spot twice. If there are no uncertain readings, leave it alone.
+> 5. Keep the list of questions for Corn, only for things you are really unsure about: a spot you couldn't read, or
+>    where two readings are about equally likely and it would change the recipe. If you're fairly confident, go with
+>    your reading and don't list it; most runs add nothing. For each real question on a recipe this run published,
+>    add a line under "## Open" in the project memory file /channel_private/recipe-readings-to-check.md with the
+>    memory tools (replace "(none)" if it's there): date, recipe, the question, what the card shows now. Read the
+>    file first and don't ask the same thing twice.
 > 6. Then, if nothing was waiting at the start, end without a message. Otherwise say in a few lines what was
->    published, held for review (with the reasons) or left for the next run, and name the uncertain readings so
->    they can be checked against the paper. If the memory file couldn't be updated, say so.
+>    published, held for review (with the reasons) or left for the next run, plus any question you added. If the
+>    memory file couldn't be updated, say so.
 > Don't change code, don't push anything yourself (the script publishes), and don't touch recipes it didn't add.
