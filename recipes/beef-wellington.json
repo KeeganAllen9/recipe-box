@@ -1,0 +1,136 @@
+{
+  "id": "beef-wellington",
+  "title": "Beef Wellington",
+  "description": "Beef fillet topped with liver pate and mushrooms, wrapped in pastry and baked.",
+  "cuisine": "British",
+  "type": "Main dish",
+  "uploaded_by": "Roseanne",
+  "author": "",
+  "source": "Typewritten page (Menu 7)",
+  "source_url": null,
+  "yield": "Serves 6",
+  "prep_time": "",
+  "cook_time": "",
+  "total_time": "",
+  "oven": "425°F",
+  "tags": [
+    "beef",
+    "make-ahead"
+  ],
+  "ingredients": [
+    {
+      "section": "",
+      "items": [
+        {
+          "amount": "2 1/2",
+          "unit": "lb",
+          "item": "fillet of beef",
+          "note": ""
+        },
+        {
+          "amount": "1/2",
+          "unit": "cup",
+          "item": "butter",
+          "note": "divided"
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "small onion",
+          "note": "finely chopped"
+        },
+        {
+          "amount": "1/4",
+          "unit": "lb",
+          "item": "mushrooms",
+          "note": "sliced"
+        },
+        {
+          "amount": "4",
+          "unit": "oz",
+          "item": "liver pate or pate de foie gras",
+          "note": ""
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "salt and pepper",
+          "note": "to taste"
+        },
+        {
+          "amount": "1",
+          "unit": "clove",
+          "item": "garlic",
+          "note": "crushed"
+        },
+        {
+          "amount": "1",
+          "unit": "tbsp",
+          "item": "flour",
+          "note": "optional"
+        },
+        {
+          "amount": "",
+          "unit": "",
+          "item": "splash of red wine",
+          "note": "optional"
+        },
+        {
+          "amount": "1",
+          "unit": "lb",
+          "item": "puff pastry or pie crust dough",
+          "note": "from package"
+        },
+        {
+          "amount": "1",
+          "unit": "",
+          "item": "egg yolk",
+          "note": "beaten"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "section": "",
+      "steps": [
+        "Rub the fillet with the crushed garlic. Spread the beef with 2 tablespoons of the butter.",
+        "Bake in a 425°F oven for 10 to 15 minutes, or until the fillet is browned. Remove from the oven and allow to cool completely.",
+        "Chop the onion finely and slice the mushrooms. Sauté in 2 tablespoons butter until tender. If desired, add the flour and the splash of red wine.",
+        "Add salt and pepper to taste. Let the mixture cool.",
+        "Spread the liver pate over the top of the beef fillet, then top with the cooled onion and mushroom mixture.",
+        "Prepare the pie crust as directed on the package (enough for 2 crusts), cutting in 1/4 cup butter until the particles are very fine before adding cold water. Roll out the crust very thinly.",
+        "Place the beef fillet, pate side down, on the pie crust in the center of the pastry. Fold the dough over the fillet, enclosing it completely and sealing the edges with beaten egg.",
+        "Make sure any overlapping edges of the pastry are not too thick, or the pastry will not rise well and will not cook through.",
+        "Place the fillet, seam side down, on a greased cookie sheet or in a baking dish. Brush the top with beaten egg.",
+        "Cut scraps of dough with scissors or a knife and make the desired design on top. Brush the design with beaten egg.",
+        "Bake in a preheated 425°F oven for 15 to 20 minutes, or until the crust is richly browned.",
+        "Serve hot with Madeira wine sauce (Menu 6)."
+      ]
+    }
+  ],
+  "notes": [
+    "Beef Wellington may be prepared up to 4 days in advance and refrigerated.",
+    "It may be frozen and stored for up to a month, but should be thawed before baking.",
+    "You may top the fillet with Gourmet Chicken Liver Pate (Menu [?]) instead of pate de foie gras."
+  ],
+  "altitude": "",
+  "altitudes": [],
+  "altitude_oven": [],
+  "photo": "images/beef-wellington-dish.jpg",
+  "images": [
+    "images/beef-wellington.jpg"
+  ],
+  "originals": [
+    "originals/beef-wellington.jpg"
+  ],
+  "added": "2026-12-28",
+  "made": {
+    "card_date": "2026-12-28T03:50Z",
+    "card_by": "claude-opus-5-6",
+    "pipeline": "ingest.py 6c1972e",
+    "picture_date": "2026-12-28T03:51Z",
+    "picture_by": "Gemini (gemini-2.5-flash-image), checked by claude-opus-5-6"
+  },
+  "photo_generated": true
+}

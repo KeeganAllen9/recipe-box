@@ -1,5 +1,23 @@
 [
  {
+  "id": "beef-wellington",
+  "title": "Beef Wellington",
+  "description": "Beef fillet topped with liver pate and mushrooms, wrapped in pastry and baked.",
+  "cuisine": "British",
+  "type": "Main dish",
+  "uploaded_by": "Roseanne",
+  "tags": [
+   "beef",
+   "make-ahead"
+  ],
+  "total_time": "",
+  "photo": "images/beef-wellington-dish.jpg",
+  "added": "2026-12-28",
+  "altitude": "",
+  "altitude_chart": false,
+  "search": "beef wellington beef fillet topped with liver pate and mushrooms, wrapped in pastry and baked. british main dish roseanne  beef make-ahead fillet of beef butter small onion mushrooms liver pate or pate de foie gras salt and pepper garlic flour splash of red wine puff pastry or pie crust dough egg yolk"
+ },
+ {
   "id": "rugelach",
   "title": "Rugelach",
   "description": "Bite-sized rolled cream-cheese pastries with a poppy seed filling and a cinnamon-nut filling.",
