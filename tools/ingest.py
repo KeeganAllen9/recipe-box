@@ -185,6 +185,10 @@ Rules:
   sentence. The story or intro paragraph above a recipe isn't a note, except for a concrete cooking tip inside it.
   Never add your own tips, and never comment on the recipe itself. Nutrition facts and calorie counts are not
   notes. Usually this is [].
+- References to something that isn't in the input (another page, menu, recipe or photo): drop the pointer but keep
+  the information around it. "Serve with Madeira wine sauce (Menu 6)" is "Serve with Madeira wine sauce", and
+  "homemade pesto (page 101)" is "homemade pesto". Never add a note saying something wasn't included. Keep a
+  reference to something that is in the input ("recipe follows" when it does), and the recipe's own page in source.
 - Before answering, go through the original line by line and make sure every ingredient line is in ingredients,
   including repeated items (salt in both the crust and the filling is two lines), optional parts and sub-recipes.
 - altitude: if the whole recipe is written for one high altitude (it says high altitude, a place like Colorado or
@@ -323,7 +327,8 @@ Then compare:
 - other_problems: a wrong title, oven temperature, time or yield, or notes that are not on the original.
 These are NOT problems: rewording, splitting a step into several, writing out abbreviations ("c." as cup,
 "w/" as with, "350" as 350\u00b0F), standardizing units (tablespoon as tbsp), lowercase ingredient names, and
-moving prep words like "chopped" into a note.
+moving prep words like "chopped" into a note. Neither is leaving out a pointer to a page, menu, recipe or photo that
+isn't part of the original ("(Menu 6)", "see page 101"), as long as the food or advice it was attached to is kept.
 verdict: "correct" if nothing is wrong, "minor_issues" for small things only, "wrong" if anything is missing or invented."""
 SERIOUS = ("missing_ingredients", "invented_ingredients", "wrong_amounts", "missing_steps", "invented_steps")
 
